@@ -1,0 +1,41 @@
+{
+  "_about": "Green Eye plant library, part 2: sprouting, light and water temperature. Every value has a source key. Collected 7 Dec 2026. Temperatures converted from °F to °C and rounded.",
+  "sources": {
+    "ORST": { "title": "Soil temperature conditions for vegetable seed germination. J. F. Harrington, Oregon State University Extension (2013, reviewed 2024)", "url": "https://extension.oregonstate.edu/catalog/soil-temperature-conditions-vegetable-seed-germination" },
+    "MSU_DLI": { "title": "E. Runkle, Michigan State University: suggested daily light integral (DLI) targets, GPN May 2019, Table 1", "url": "https://www.canr.msu.edu/floriculture/uploads/files/dli%20requirements.pdf" },
+    "STRAW_DLI": { "title": "Ohio State University CEAC: DLI for strawberry, minimum 10-12, optimum 20-25 mol/m2/d", "url": "https://ohceac.osu.edu/CEBPI-Photosynthetic-Lighting" },
+    "LET_DLI": { "title": "Scientific Reports (2023): optimal DLI 11.5 mol/m2/d for iceberg lettuce in an indoor vertical system", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10322904/" },
+    "ROOT_LET": { "title": "Hicklenton (1987), J. Amer. Soc. Hort. Sci. 112(6): lettuce production guidelines, root-zone 19-24 °C", "url": "https://journals.ashs.org/downloadpdf/view/journals/jashs/112/6/article-p932.pdf" },
+    "PURDUE_ROOT": { "title": "Purdue CEA (Nemali lab): butterhead lettuce, maximum growth at solution temperature 71.5 °F (22 °C)", "url": "https://www.purdue.edu/hla/sites/cea/article/growing-hydroponic-lettuce-using-heated-nutrient-solution-under-cooler-air-temperature/" },
+    "OSU_DAILY": { "title": "Oklahoma State University HLA-6722: check pH and EC daily, at the same time of day; water 72-75 °F", "url": "https://extension.okstate.edu/fact-sheets/electrical-conductivity-and-ph-guide-for-hydroponics.html" }
+  },
+  "germination": {
+    "_note": "Days until seedlings appear, seed at 1/2 inch, at 20 °C and 25 °C; temperature range in °C. Plants not in the table have no value (no source yet).",
+    "lettuce":     { "days_20C": 3,  "days_25C": 2, "min_C": 2,  "best_C": [4, 27],  "max_C": 35, "src": "ORST" },
+    "spinach":     { "days_20C": 6,  "days_25C": 5, "min_C": 2,  "best_C": [7, 24],  "max_C": 29, "src": "ORST" },
+    "parsley":     { "days_20C": 14, "days_25C": 13, "min_C": 4, "best_C": [10, 29], "max_C": 32, "src": "ORST" },
+    "green_onion": { "days_20C": 5,  "days_25C": 4, "min_C": 2,  "best_C": [10, 35], "max_C": 35, "src": "ORST", "note": "onion" },
+    "tomato":      { "days_20C": 8,  "days_25C": 6, "min_C": 10, "best_C": [16, 29], "max_C": 35, "src": "ORST" },
+    "pepper":      { "days_20C": 12, "days_25C": 8, "min_C": 16, "best_C": [18, 35], "max_C": 35, "src": "ORST" },
+    "cucumber":    { "days_20C": 6,  "days_25C": 4, "min_C": 16, "best_C": [16, 35], "max_C": 41, "src": "ORST" },
+    "chard":       { "min_C": 4, "best_C": [10, 29], "max_C": 35, "src": "ORST", "note": "no days-to-sprout figure in the source" },
+    "kale":        { "days_20C": 6,  "days_25C": 4, "src": "ORST", "note": "cabbage family figure" }
+  },
+  "light_dli": {
+    "_note": "Daily light integral in mol/m2/day.",
+    "seedlings_early": { "range": [6, 10], "src": "MSU_DLI" },
+    "seedlings_late":  { "range": [10, 15], "src": "MSU_DLI" },
+    "leafy_and_herbs": { "min": 12, "src": "MSU_DLI" },
+    "fruiting":        { "min": 15, "src": "MSU_DLI" },
+    "lettuce_indoor_vertical": { "best": 11.5, "src": "LET_DLI" },
+    "strawberry":      { "min": [10, 12], "best": [20, 25], "src": "STRAW_DLI" }
+  },
+  "water_temperature": {
+    "lettuce_root_zone_C": { "range": [19, 24], "src": "ROOT_LET" },
+    "lettuce_best_growth_C": { "value": 22, "src": "PURDUE_ROOT" },
+    "general_C": { "range": [22, 24], "src": "OSU_DAILY", "note": "72-75 °F" }
+  },
+  "routine": {
+    "check_ec_ph": { "text": "Check pH and EC daily, at the same time of day. Check pH after EC is in range.", "src": "OSU_DAILY" }
+  }
+}

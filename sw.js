@@ -1,9 +1,15 @@
 // Green Eye Project — offline cache.
 // Bump VERSION whenever any app file changes, so phones pick up the new version.
-const VERSION = 'gep-v10';
+const VERSION = 'gep-v11';
 const FILES = [
   './',
   './index.html',
+  './classic.html',
+  './data/plants_ec_ph.json',
+  './data/growing_conditions.json',
+  './img/hero-home.jpg',
+  './img/hero-tower.jpg',
+  './img/hero-nursery.jpg',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -49,10 +55,16 @@ self.addEventListener('fetch', e => {
       fetch(req)
         .then(res => {
           const copy = res.clone();
-          caches.open(VERSION).then(c => c.put('./index.html', copy));
+          caches.open(VERSION).then(c => c.put('./index.html',
+  './classic.html',
+  './data/plants_ec_ph.json',
+  './data/growing_conditions.json',
+  './img/hero-home.jpg',
+  './img/hero-tower.jpg',
+  './img/hero-nursery.jpg', copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html')))
     );
     return;
   }

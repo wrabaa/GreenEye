@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Green Eye">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1A12">
+<title>Green Eye Project</title>
+<style>
+/* Fonts are self-hosted so the app works fully offline (SIL OFL, see fonts/OFL.txt) */
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/hanken-grotesk-latin-800-normal.woff2) format('woff2')}
+
+/* Palette: Forest #10251B · Botanical #1D3B2A · Electric Lime #B7E64B · Sage Mist #E8E9D9 · Warm White #F5F3E9 · Charcoal #26332B */
+:root{
+  --forest:#10251B;--botanical:#1D3B2A;--lime:#B7E64B;--sage:#E8E9D9;--white:#F5F3E9;--charcoal:#26332B;
+  --bg:#070D08;
+  --card:rgba(17,24,18,.88);--card-hi:rgba(27,36,29,.9);
+  --edge:rgba(255,255,255,.09);--edge-lime:rgba(183,230,75,.32);
+  --muted:rgba(232,233,217,.64);--faint:rgba(232,233,217,.40);
+  --good:#B7E64B;--warn:#F2B544;--bad:#FF6B5B;--cyan:#5FD3E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+input::placeholder{color:rgba(232,233,217,.28);font-weight:600}
+input[type=date]{-webkit-appearance:none;appearance:none;color-scheme:dark}
+select{-webkit-appearance:none;appearance:none}
+button{font-family:inherit}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+
+html{background:var(--bg)}
+body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text',sans-serif;color:var(--white);-webkit-font-smoothing:antialiased;
+  height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);position:relative}
+
+/* Ambient background: soft blurred "leaf bokeh" instead of a heavy photo */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 55% at 50% -8%,#1E3A22 0%,transparent 60%),linear-gradient(180deg,#0C170E,#080F09 55%,#060B07)}
+.ambient i{position:absolute;border-radius:50%;filter:blur(40px)}
+.ambient i:nth-child(1){display:none}
+.ambient i:nth-child(2){width:300px;height:300px;left:-150px;top:38%;background:rgba(50,100,45,.30)}
+.ambient i:nth-child(3){width:220px;height:220px;right:-90px;bottom:8%;background:rgba(120,170,50,.16)}
+.ambient i:nth-child(4){width:120px;height:120px;left:40%;top:18%;background:rgba(183,230,75,.06)}
+
+/* SPLASH */
+.splash{position:fixed;inset:0;z-index:50;background:#07110B url(splash.jpg) center 42%/cover no-repeat;animation:splashOut .5s ease 1.6s forwards}
+
+/* LAYOUT */
+.scroll{position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.page{display:none;position:relative;padding:max(env(safe-area-inset-top),22px) 18px 30px}
+.page > *{position:relative;z-index:1}
+/* blurred plant photo behind each screen's title, fading into the dark (like the mockup) */
+.page > .pbg{position:absolute;z-index:0;left:0;right:0;top:0;height:440px;background:center/cover no-repeat;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%)}
+.page.show{display:block;animation:up .3s ease}
+
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 2px 18px}
+.top h1{font-size:32px;font-weight:800;letter-spacing:-.6px;line-height:1.05}
+.top p{font-size:15px;color:var(--muted);margin-top:5px;font-weight:500}
+.top .logo{width:44px;height:44px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px var(--edge-lime),0 6px 18px rgba(0,0,0,.4)}
+.top .logo img{width:100%;height:100%;display:block}
+
+.card{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:16px;margin-bottom:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.lbl{font-size:15px;color:var(--sage);font-weight:600}
+.sub{font-size:13px;color:var(--muted);font-weight:500}
+.sec{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin:22px 4px 10px}
+
+/* Segmented pills */
+.seg{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(17,24,18,.88);border:1px solid var(--edge);margin-bottom:16px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sage);font-size:14.5px;font-weight:700;padding:10px 6px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.seg button.on{background:var(--lime);color:#0E2016;box-shadow:0 4px 16px rgba(183,230,75,.35)}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-weight:800;
+  background:linear-gradient(180deg,#CBF266,#A5D63A);color:#0E2016;box-shadow:0 0 0 1px rgba(183,230,75,.5),0 10px 30px rgba(183,230,75,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(183,230,75,.06);color:var(--lime);box-shadow:0 0 0 1.5px var(--lime),0 0 22px rgba(183,230,75,.18)}
+
+/* HOME */
+.hero{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:14px;border:1px solid var(--edge-lime);box-shadow:0 12px 30px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(6,16,9,.82) 100%),url(img/tower.jpg) center 40%/cover no-repeat #1D3B2A}
+.hero .htxt{position:absolute;left:18px;bottom:16px;right:18px}
+.hero .htxt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.hero .htxt span{display:block;font-size:13.5px;color:var(--sage);margin-top:4px;line-height:1.4}
+.hero .chip{position:absolute;left:18px;top:16px;font-size:12px;font-weight:800;color:#0E2016;background:var(--lime);padding:5px 11px;border-radius:999px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:15px;display:flex;gap:12px;align-items:flex-start;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.stat .si{width:26px;flex-shrink:0;padding-top:2px}
+.stat .sl{font-size:14px;color:var(--sage);font-weight:600}
+.stat .sv{white-space:nowrap;font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .sv small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat .sd{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px;vertical-align:middle}
+.grow{display:flex;align-items:center;gap:14px}
+.grow .gi{width:76px;height:76px;border-radius:16px;flex-shrink:0;overflow:hidden;border:1px solid var(--edge-lime)}
+.grow .gi img{width:100%;height:100%;object-fit:cover;display:block}
+.grow .gt{flex:1;min-width:0}
+.grow .gt b{font-size:18px;font-weight:800}
+.grow .gt b span{font-size:14px;font-weight:600;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:rgba(232,233,217,.12);margin:10px 0 7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8FC93A,var(--lime));box-shadow:0 0 12px rgba(183,230,75,.6);transition:width .5s ease}
+
+/* NUTRIENTS */
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cropl{display:flex;align-items:center;gap:12px}
+.cropl img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--edge)}
+.sel{position:relative}
+.sel select{background:var(--card-hi);border:1px solid var(--edge);color:var(--white);font-size:16px;font-weight:700;padding:11px 38px 11px 16px;border-radius:14px;font-family:inherit;cursor:pointer}
+.sel select:focus{outline:none;border-color:var(--lime)}
+.sel:after{content:'';position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.step-btn{width:54px;height:54px;border-radius:14px;border:1px solid var(--edge);background:var(--card-hi);color:var(--white);font-size:28px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:0;padding-bottom:3px}
+.step-btn:active{border-color:var(--lime)}
+.vol{display:flex;align-items:baseline;justify-content:center;gap:4px;flex:1}
+#volInput{width:96px;text-align:right;border:none;background:transparent;font-family:inherit;font-variant-numeric:tabular-nums;font-size:40px;font-weight:800;color:var(--white);letter-spacing:-1px;padding:0}
+#volInput:focus{outline:none}
+.vol span{font-size:17px;font-weight:700;color:var(--muted)}
+.tgt{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:16px;text-align:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tgt .tl{font-size:14.5px;color:var(--sage);font-weight:600}
+.tgt .tv{font-size:25px;font-weight:800;margin-top:6px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--sage);line-height:1.55}
+.note b{color:var(--lime)}
+
+.mixhead{position:relative;display:flex;align-items:center;margin:22px 0 6px;min-height:150px;padding:18px;border-radius:22px;overflow:hidden;border:1px solid var(--edge-lime);
+  background:linear-gradient(90deg,rgba(6,16,9,.9) 0%,rgba(6,16,9,.55) 45%,rgba(6,16,9,0) 75%),url(img/flask.jpg) right center/cover no-repeat #0B1A12;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.mixhead h2{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.1;max-width:60%}
+.mixhead h2 small{display:block;font-size:17px;font-weight:600;color:var(--sage);margin-top:4px;letter-spacing:0}
+.part{display:flex;align-items:center;gap:10px;margin:16px 4px 8px}
+.part b{font-size:12px;font-weight:800;letter-spacing:.8px;padding:5px 11px;border-radius:999px}
+.part .pb{background:rgba(183,230,75,.14);color:var(--lime);border:1px solid var(--edge-lime)}
+.part .pa{background:rgba(232,233,217,.1);color:var(--white);border:1px solid var(--edge)}
+.part span{font-size:13px;color:var(--muted);font-weight:600}
+.salt{display:flex;align-items:center;gap:14px;padding:15px 16px;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.salt .n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;background:var(--lime);color:#0E2016;box-shadow:0 0 14px rgba(183,230,75,.45)}
+.salt.a .n{background:var(--sage);box-shadow:none}
+.salt .nm{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.3}
+.salt .nm span{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}
+.salt .v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.4px}
+.salt .v small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+
+.age-top{display:flex;align-items:center;gap:16px}
+.age-left{flex:1;min-width:0}
+input[type=date]{width:100%;min-height:50px;margin-top:9px;padding:12px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--card-hi);font-family:inherit;font-size:16px;font-weight:700;color:var(--white)}
+input[type=date]:focus{outline:none;border-color:var(--lime)}
+.ring{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .rbar{transition:stroke-dashoffset .5s ease;filter:drop-shadow(0 0 6px rgba(183,230,75,.55))}
+.ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .rt span{font-size:12px;font-weight:700;color:var(--muted)}
+.ring .rt b{font-size:27px;font-weight:800;line-height:1;margin-top:2px;font-variant-numeric:tabular-nums}
+.age-res{margin-top:14px;padding:13px 15px;border-radius:14px;background:rgba(183,230,75,.08);border:1px solid var(--edge-lime);font-size:14.5px;color:var(--sage);line-height:1.5;display:none}
+.age-res b{color:var(--lime);font-weight:700}
+.age-res .tip{margin-top:5px;color:var(--muted)}
+.age-res.warn{background:rgba(242,181,68,.1);border-color:rgba(242,181,68,.38)}
+.age-res.warn b{color:var(--warn)}
+
+.tu-row{display:flex;align-items:center;gap:12px}
+.tu-row .lbl{flex:1}
+#curVol{width:92px;min-height:50px;padding:10px;border:1px solid var(--edge);border-radius:14px;font-family:inherit;font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;color:var(--lime);text-align:center;background:var(--card-hi)}
+#curVol:focus{outline:none;border-color:var(--lime)}
+.tu-res{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
+.tu-lead{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.tu-lead b{color:var(--lime);font-weight:800}
+.tu-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:15px;color:var(--sage)}
+.tu-item:last-child{border-bottom:none}
+.tu-item b{font-variant-numeric:tabular-nums;color:var(--white);white-space:nowrap}
+.foot{text-align:center;padding:20px 12px 0;font-size:12.5px;color:var(--faint);line-height:1.55}
+.hidden{display:none!important}
+
+/* MONITOR */
+.mon{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.mon .ml{flex:0 0 auto;min-width:112px}
+.mon .ml span{font-size:15px;color:var(--sage);font-weight:600}
+.mon .ml b{display:block;font-size:30px;font-weight:800;margin-top:3px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1}
+.mon .ml b small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.mon .ml em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px}
+.mon svg{flex:1;height:58px;min-width:0}
+.logf{display:flex;gap:10px}
+.logf div{flex:1}
+.logf label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:0 0 7px 4px}
+.logf input{width:100%;min-height:58px;padding:10px;border:1px solid var(--edge);border-radius:16px;font-family:inherit;font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;color:var(--white);text-align:center;background:var(--card-hi)}
+.logf input:focus{outline:none;border-color:var(--lime)}
+.err{font-size:14px;color:var(--bad);text-align:center;margin-top:10px;font-weight:600;display:none}
+.hint{font-size:12.5px;color:var(--faint);text-align:center;margin-top:12px;line-height:1.5}
+.hist{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--edge);margin-bottom:9px}
+.hist .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.hist .hm{flex:1;min-width:0}
+.hist .hm b{display:block;font-size:14px;font-weight:600;color:var(--sage)}
+.hist .hm span{display:block;font-size:11.5px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.hist .hv{font-variant-numeric:tabular-nums;font-weight:800;font-size:15.5px;white-space:nowrap}
+.hist .hv i{font-style:normal;color:var(--faint)}
+.hist .del{border:none;background:transparent;color:var(--faint);font-size:24px;line-height:0;cursor:pointer;padding:6px 0 6px 6px}
+.empty{text-align:center;padding:30px 18px;border:1px dashed rgba(232,233,217,.18);border-radius:20px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.empty b{display:block;color:var(--sage);font-size:15.5px;margin-bottom:4px}
+.secrow{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 10px}
+.secrow .sec{margin:0}
+.mini{border:1px solid var(--edge-lime);background:rgba(183,230,75,.08);color:var(--lime);font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer}
+.mini:disabled{opacity:.35}
+
+/* LIBRARY */
+.lib{padding:0;overflow:hidden}
+.lib > button{display:flex;align-items:center;gap:16px;width:100%;padding:18px;border:none;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.lib .li{width:46px;height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.lib .lt{flex:1;min-width:0}
+.lib .lt b{display:block;font-size:18px;font-weight:800}
+.lib .lt span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.lib .chev{width:9px;height:9px;border-right:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.lib.open .chev{transform:rotate(45deg)}
+.lib .lbody{display:none;padding:0 18px 16px}
+.lib.open .lbody{display:block;animation:up .25s ease}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--edge);font-size:15px;color:var(--sage)}
+.kv b{font-variant-numeric:tabular-nums;color:var(--lime);font-weight:800;white-space:nowrap}
+.rules{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:12px 0 12px 36px;border-top:1px solid var(--edge);font-size:14.5px;color:var(--sage);line-height:1.5}
+.rules li:before{content:counter(r);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:rgba(183,230,75,.14);color:var(--lime);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rules b{color:var(--white)}
+
+/* TAB BAR */
+.tabbar{position:relative;z-index:2;flex:none;display:flex;padding:9px 8px max(env(safe-area-inset-bottom),12px);background:rgba(10,14,11,.94);border-top:1px solid var(--edge);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:transparent;cursor:pointer;padding:5px 0}
+.tab span{font-size:12px;font-weight:700;color:var(--faint)}
+.tab svg *{stroke:var(--faint)}
+.tab.on span{color:var(--lime)}
+.tab.on svg *{stroke:var(--lime)}
+.tab.on svg{filter:drop-shadow(0 0 6px rgba(183,230,75,.6))}
+</style>
+</head>
+<body>
+<a href="./" style="position:fixed;z-index:80;left:12px;top:calc(env(safe-area-inset-top) + 10px);padding:8px 14px;border-radius:999px;background:rgba(10,16,11,.6);border:1px solid rgba(183,230,75,.4);color:#B7E64B;font:800 13px 'Hanken Grotesk',sans-serif;text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">‹ New app</a>
+
+<div class="ambient"><i></i><i></i><i></i><i></i></div>
+
+<div class="splash" id="splash" role="img" aria-label="Green Eye Hydroponics. Smart growing at your fingertips."></div>
+
+<div class="scroll" id="scroll">
+
+  <!-- ================= HOME ================= -->
+  <section class="page show" id="pageHome">
+    <div class="pbg" style="background-image:url(img/bg-home.jpg)"></div>
+    <div class="top">
+      <div><h1>Hello</h1><p>Your Garden Today</p></div>
+      <div class="logo"><img src="icon-192.png" alt="Green Eye"></div>
+    </div>
+
+    <div class="hero">
+      <span class="chip" id="heroChip">Seedling</span>
+      <div class="htxt"><b>Green Eye</b><span id="heroSub">Hoagland-based A/B feed</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="stat"><div class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3S5.5 11 5.5 15.5a6.5 6.5 0 0 0 13 0C18.5 11 12 3 12 3Z" stroke="#B7E64B" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div><div class="sl">EC</div><div class="sv" id="hEc">–</div></div></div>
+      <div class="stat"><div class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10 3v5.5L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 8.5V3" stroke="#F2B544" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" stroke="#F2B544" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div><div class="sl">pH</div><div class="sv" id="hPh">–</div></div></div>
+      <div class="stat"><div class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2-1.5 4.5-1.5S19 9 21 9M3 14c2 0 2-1.5 4.5-1.5S10 14 12 14s2-1.5 4.5-1.5S19 14 21 14M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19" stroke="#5FD3E8" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <div><div class="sl">Tank</div><div class="sv" id="hVol">30<small>L</small></div></div></div>
+      <div class="stat"><div class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3" stroke="#B7E64B" stroke-width="1.7"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#B7E64B" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <div><div class="sl">Plant age</div><div class="sv" id="hAge">–</div></div></div>
+    </div>
+
+    <div class="card grow">
+      <div class="gi"><img id="gImg" src="img/leafy.jpg" alt=""></div>
+      <div class="gt">
+        <b id="gTitle">Seedling</b>
+        <div class="bar"><i id="gBar" style="width:0%"></i></div>
+        <div class="sub" id="gSub">Set a germination date in Nutrients</div>
+      </div>
+    </div>
+
+    <button class="btn" data-go="nutrients" style="margin-top:6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10 3v5.5L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 8.5V3" stroke="#0E2016" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Mix a tank
+    </button>
+    <button class="btn ghost" data-go="monitor" style="margin-top:12px">Log EC &amp; pH</button>
+  </section>
+
+  <!-- ================= NUTRIENTS ================= -->
+  <section class="page" id="pageNutrients">
+    <div class="pbg" style="background-image:url(img/bg-nutrients.jpg)"></div>
+    <div class="top"><div><h1>Nutrients</h1></div></div>
+    <div class="seg" id="nutSeg">
+      <button data-v="calc" class="on">Calculator</button>
+      <button data-v="topup">Top-up</button>
+      <button data-v="age">Plant age</button>
+    </div>
+
+    <!-- calculator -->
+    <div id="vCalc">
+      <div class="card row">
+        <div class="cropl"><img id="cropImg" src="img/seedling.jpg" alt=""><span class="lbl">Crop Stage</span></div>
+        <div class="sel"><select id="cropSel">
+          <option value="seedling">Seedling</option>
+          <option value="leafy">Leafy</option>
+          <option value="herbs">Herbs / Veg</option>
+          <option value="fruiting">Fruiting</option>
+        </select></div>
+      </div>
+      <div class="card">
+        <span class="lbl">Reservoir Volume</span>
+        <div class="stepper">
+          <button class="step-btn" id="decVol" aria-label="Less">−</button>
+          <div class="vol"><input type="number" inputmode="decimal" id="volInput" value="30"><span>L</span></div>
+          <button class="step-btn" id="incVol" aria-label="More">+</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="tgt"><div class="tl">EC Target</div><div class="tv" id="ecT">0.6–0.8</div></div>
+        <div class="tgt"><div class="tl">pH Target</div><div class="tv">5.8–6.2</div></div>
+      </div>
+      <div class="card note" id="cnote"></div>
+
+      <div class="mixhead">
+        <h2 id="mixTitle">Seedling Mix<small id="mixSub">(30 L)</small></h2>
+      </div>
+      <div class="part"><b class="pb">PART B</b><span>Add first · steps 1–4</span></div>
+      <div id="partB"></div>
+      <div class="part"><b class="pa">PART A</b><span>Add last · calcium side · steps 5–7</span></div>
+      <div id="partA"></div>
+      <button class="btn ghost" id="rulesBtn" style="margin-top:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z" fill="#B7E64B"/></svg>
+        Mixing Steps
+      </button>
+      <div class="foot">Mix, then check with an EC meter and trim to land inside the target. Source water and salt purity vary.</div>
+    </div>
+
+    <!-- top-up -->
+    <div id="vTopup" class="hidden">
+      <div class="card">
+        <div class="tu-row">
+          <span class="lbl">Reservoir dropped to</span>
+          <input type="number" inputmode="decimal" id="curVol" placeholder="22">
+          <span class="sub">L</span>
+        </div>
+        <div class="tu-res" id="tuRes"></div>
+      </div>
+      <div class="foot">Refills the tank back to <b id="tuFull">30 L</b> using the <b id="tuCrop">Seedling</b> recipe.</div>
+    </div>
+
+    <!-- plant age -->
+    <div id="vAge" class="hidden">
+      <div class="card">
+        <div class="age-top">
+          <div class="age-left">
+            <span class="lbl">Germination date</span>
+            <input type="date" id="gdate">
+          </div>
+          <div class="ring">
+            <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(232,233,217,.1)" stroke-width="8"/><circle class="rbar" id="ringBar" cx="48" cy="48" r="40" fill="none" stroke="#B7E64B" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg>
+            <div class="rt"><span>Day</span><b id="ringDay">–</b></div>
+          </div>
+        </div>
+        <div class="age-res" id="ageRes"></div>
+      </div>
+      <div class="foot">Days 0–13 use the Seedling feed. After that, the crop you picked.<br>Plant age never changes the crop type.</div>
+    </div>
+  </section>
+
+  <!-- ================= MONITOR ================= -->
+  <section class="page" id="pageMonitor">
+    <div class="pbg" style="background-image:url(img/bg-monitor.jpg)"></div>
+    <div class="top"><div><h1>Monitoring</h1></div></div>
+    <div class="seg" id="monSeg">
+      <button data-r="all" class="on">All</button>
+      <button data-r="7">7d</button>
+      <button data-r="30">30d</button>
+    </div>
+    <div class="card mon">
+      <div class="ml"><span>EC</span><b id="mEc">–</b><em id="mEcS"></em></div>
+      <svg id="sparkEc" viewBox="0 0 160 58" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="card mon">
+      <div class="ml"><span>pH</span><b id="mPh">–</b><em id="mPhS"></em></div>
+      <svg id="sparkPh" viewBox="0 0 160 58" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="sec">New reading</div>
+    <div class="card">
+      <div class="logf">
+        <div><label>EC (mS/cm)</label><input type="number" inputmode="decimal" step="0.1" placeholder="1.5" id="logEc"></div>
+        <div><label>pH</label><input type="number" inputmode="decimal" step="0.1" placeholder="6.0" id="logPh"></div>
+      </div>
+      <button class="btn" id="addLogBtn" style="margin-top:14px">Save Reading</button>
+      <div class="err" id="logErr"></div>
+      <div class="hint">EC is graded against the crop selected when you save (now <span id="ecTargetInline">0.6–0.8</span>). pH against 5.8–6.2.</div>
+    </div>
+
+    <div class="secrow"><div class="sec">History</div><button id="exportBtn" class="mini">Export CSV</button></div>
+    <div id="logList"></div>
+  </section>
+
+  <!-- ================= LIBRARY ================= -->
+  <section class="page" id="pageLibrary">
+    <div class="pbg" style="background-image:url(img/bg-library.jpg)"></div>
+    <div class="top"><div><h1>Library</h1></div></div>
+
+    <div class="card lib" id="libRules">
+      <button><div class="li"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10 3v5.5L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 8.5V3" stroke="#B7E64B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" stroke="#B7E64B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="lt"><b>Mixing Steps</b><span>Order, two-tank rule, pH last</span></div><i class="chev"></i></button>
+      <div class="lbody"><ol class="rules">
+        <li>Fill the tank with <b>RO / low-ppm water</b>.</li>
+        <li>Add in order, dissolving each fully: <b>1 Epsom · 2 K₂SO₄ · 3 MKP · 4 micro stock · 5 KNO₃ · 6 calcium nitrate · 7 iron</b>.</li>
+        <li><b>Calcium nitrate goes in last and slowly.</b> Never pour it next to a sulfate while concentrated.</li>
+        <li>Making concentrates? Keep <b>Part A and Part B in separate bottles</b>. Mixed concentrated they form white sludge (calcium sulfate). Diluted in the full tank they are fine.</li>
+        <li>Micros: <b>never weigh the powders straight into the tank</b>. Make the 1 L stock once and dose the mL.</li>
+        <li>Read EC. If low or high, adjust the salts. <b>Set pH to 5.8–6.2 last.</b></li>
+        <li>Iron assumes <b>13% Fe-EDTA</b>. Greenhouse 15.5-0-0 calcium nitrate works in place of pure at about the same weight.</li>
+      </ol></div>
+    </div>
+
+    <div class="card lib" id="libMicro">
+      <button><div class="li"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="10" height="14" rx="2.5" stroke="#B7E64B" stroke-width="1.5"/><path d="M9 3h6v4H9zM7 13h10" stroke="#B7E64B" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="lt"><b>Micro Stock</b><span>Make 1 L once · lasts ~10,000 L</span></div><i class="chev"></i></button>
+      <div class="lbody">
+        <div class="kv"><span>Boric acid (H₃BO₃)</span><b>23.0 g</b></div>
+        <div class="kv"><span>Manganese sulfate (MnSO₄·H₂O)</span><b>16.0 g</b></div>
+        <div class="kv"><span>Zinc sulfate (ZnSO₄·7H₂O)</span><b>4.5 g</b></div>
+        <div class="kv"><span>Copper sulfate (CuSO₄·5H₂O)</span><b>2.0 g</b></div>
+        <div class="kv"><span>Sodium molybdate (Na₂MoO₄·2H₂O)</span><b>1.3 g</b></div>
+        <div class="note" style="margin-top:10px">Dissolve all in <b>1 L RO / distilled water</b>, store in a dark bottle, dose the mL shown as step 4.</div>
+      </div>
+    </div>
+
+    <div class="card lib" id="libTargets">
+      <button><div class="li"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15Z" stroke="#B7E64B" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 19l7-7" stroke="#B7E64B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="lt"><b>Crop Targets</b><span>EC and pH by stage</span></div><i class="chev"></i></button>
+      <div class="lbody">
+        <div class="kv"><span>Seedling · days 0–13</span><b>0.6–0.8</b></div>
+        <div class="kv"><span>Leafy · lettuce, arugula, spinach, basil</span><b>1.2–1.6</b></div>
+        <div class="kv"><span>Herbs / Veg · mint, dill, chard</span><b>1.8–2.2</b></div>
+        <div class="kv"><span>Fruiting · tomato, pepper, cucumber</span><b>2.2–2.8</b></div>
+        <div class="kv"><span>pH · all stages</span><b>5.8–6.2</b></div>
+      </div>
+    </div>
+
+    <div class="card lib" id="libTrouble">
+      <button><div class="li"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B7E64B" stroke-width="1.5"/><path d="M12 7.5v5.5" stroke="#B7E64B" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.1" fill="#B7E64B"/></svg></div>
+        <div class="lt"><b>Reading the Log</b><span>What the colours mean</span></div><i class="chev"></i></button>
+      <div class="lbody">
+        <div class="kv"><span><b style="color:var(--good)">Green</b> · inside the target band</span><b style="color:var(--good)">OK</b></div>
+        <div class="kv"><span><b style="color:var(--warn)">Amber</b> · within 0.3 of the band</span><b style="color:var(--warn)">Adjust</b></div>
+        <div class="kv"><span><b style="color:var(--bad)">Red</b> · more than 0.3 outside</span><b style="color:var(--bad)">Fix now</b></div>
+        <div class="note" style="margin-top:10px">A reading's colour is the worse of its EC and pH grades.</div>
+      </div>
+    </div>
+
+    <div class="foot">Green Eye Project · Beirut · by <b style="color:var(--sage)">Wassim Rabaa</b></div>
+  </section>
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+  <button class="tab on" data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Home</span></button>
+  <button class="tab" data-tab="nutrients"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10 3v5.5L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 8.5V3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h10" stroke-width="1.7" stroke-linecap="round"/></svg><span>Nutrients</span></button>
+  <button class="tab" data-tab="monitor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 13h4l2.5-6 4 11 2.5-5H21" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monitor</span></button>
+  <button class="tab" data-tab="library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Library</span></button>
+</nav>
+
+<script>
+const ORDER=['seedling','leafy','herbs','fruiting'];
+const LABELS={seedling:'Seedling',leafy:'Leafy',herbs:'Herbs / Veg',fruiting:'Fruiting'};
+const SEEDLING_DAYS=14; // seedling feed for the first 2 weeks, then the crop's own column
+const PH_LO=5.8,PH_HI=6.2;
+// rough cycle length (days from germination to harvest) for the Home progress bar only
+const CYCLE={seedling:45,leafy:45,herbs:60,fruiting:120};
+const NOTES={
+  seedling:{lead:'Seedlings',body:'gentle, Hoagland-scaled start. Fragile roots, low EC. Run days 0–13 for every crop.'},
+  leafy:{lead:'Leafy greens',body:'high nitrogen, moderate EC. Lettuce, arugula, spinach, basil, parsley.'},
+  herbs:{lead:'Herbs / Veg',body:'stronger feed for stem veg and culinary herbs at production. Mint, dill, cilantro, chard.'},
+  fruiting:{lead:'Fruiting',body:'Hoagland-strength mix, higher K and P for flowering and fruit set. Tomato, pepper, cucumber, eggplant. Before the first flowers, run these crops on Herbs / Veg.'}
+};
+// recipe rates: g per litre (micro stock: mL per litre). Same numbers as Hydroponic_MASTER_Feed_Chart.xlsx
+const C={
+  seedling:{ec:'0.6–0.8',
+    B:[{n:'Magnesium sulfate',d:'Epsom',r:0.23,o:1,u:'g'},{n:'Potassium sulfate',d:'K₂SO₄',r:0.09,o:2,u:'g'},{n:'Monopotassium phosphate',d:'MKP',r:0.09,o:3,u:'g'},{n:'Micro stock',d:'from stock bottle',r:0.05,o:4,u:'mL'}],
+    A:[{n:'Potassium nitrate',d:'KNO₃',r:0.06,o:5,u:'g'},{n:'Calcium nitrate',d:'slowly, last',r:0.40,o:6,u:'g'},{n:'Iron chelate',d:'Fe-EDTA 13% · alone',r:0.012,o:7,u:'g'}]},
+  leafy:{ec:'1.2–1.6',
+    B:[{n:'Magnesium sulfate',d:'Epsom',r:0.46,o:1,u:'g'},{n:'Potassium sulfate',d:'K₂SO₄',r:0.18,o:2,u:'g'},{n:'Monopotassium phosphate',d:'MKP',r:0.18,o:3,u:'g'},{n:'Micro stock',d:'from stock bottle',r:0.10,o:4,u:'mL'}],
+    A:[{n:'Potassium nitrate',d:'KNO₃',r:0.12,o:5,u:'g'},{n:'Calcium nitrate',d:'slowly, last',r:0.80,o:6,u:'g'},{n:'Iron chelate',d:'Fe-EDTA 13% · alone',r:0.025,o:7,u:'g'}]},
+  herbs:{ec:'1.8–2.2',
+    B:[{n:'Magnesium sulfate',d:'Epsom',r:0.51,o:1,u:'g'},{n:'Potassium sulfate',d:'K₂SO₄',r:0.22,o:2,u:'g'},{n:'Monopotassium phosphate',d:'MKP',r:0.22,o:3,u:'g'},{n:'Micro stock',d:'from stock bottle',r:0.10,o:4,u:'mL'}],
+    A:[{n:'Potassium nitrate',d:'KNO₃',r:0.23,o:5,u:'g'},{n:'Calcium nitrate',d:'slowly, last',r:1.00,o:6,u:'g'},{n:'Iron chelate',d:'Fe-EDTA 13% · alone',r:0.028,o:7,u:'g'}]},
+  fruiting:{ec:'2.2–2.8',
+    B:[{n:'Magnesium sulfate',d:'Epsom',r:0.51,o:1,u:'g'},{n:'Potassium sulfate',d:'K₂SO₄',r:0.24,o:2,u:'g'},{n:'Monopotassium phosphate',d:'MKP',r:0.22,o:3,u:'g'},{n:'Micro stock',d:'from stock bottle',r:0.10,o:4,u:'mL'}],
+    A:[{n:'Potassium nitrate',d:'KNO₃',r:0.41,o:5,u:'g'},{n:'Calcium nitrate',d:'slowly, last',r:1.12,o:6,u:'g'},{n:'Iron chelate',d:'Fe-EDTA 13% · alone',r:0.030,o:7,u:'g'}]}
+};
+const STATUS={good:'#B7E64B',warn:'#F2B544',bad:'#FF6B5B'};
+const STATUS_TXT={good:'In range',warn:'Adjust',bad:'Out of range'};
+
+// crop = feed column in use; mainCrop = what is actually growing (leafy / herbs / fruiting)
+let state={tab:'home',crop:'seedling',mainCrop:'',vol:30,gdate:'',log:[],range:'all',nut:'calc'};
+
+function g(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function save(){try{localStorage.setItem('gep_state_v1',JSON.stringify({crop:state.crop,mainCrop:state.mainCrop,vol:state.vol,gdate:state.gdate,log:state.log}))}catch(e){}}
+function load(){
+  try{
+    const raw=localStorage.getItem('gep_state_v1');
+    if(raw){
+      const s=JSON.parse(raw);
+      if(ORDER.includes(s.crop))state.crop=s.crop;
+      if(ORDER.includes(s.mainCrop)&&s.mainCrop!=='seedling')state.mainCrop=s.mainCrop;
+      else if(state.crop!=='seedling')state.mainCrop=state.crop;
+      if(Number.isFinite(s.vol))state.vol=s.vol;
+      if(typeof s.gdate==='string')state.gdate=s.gdate;
+      if(Array.isArray(s.log))state.log=s.log.filter(l=>l&&typeof l==='object');
+    }
+  }catch(e){}
+}
+// grading: 'good' inside band, 'warn' within 0.3 of it, 'bad' beyond
+function gradeEc(ec,crop){
+  if(ec==null||!C[crop])return null;
+  const[lo,hi]=C[crop].ec.split('–').map(Number);
+  if(ec<lo-0.3||ec>hi+0.3)return'bad';
+  if(ec<lo||ec>hi)return'warn';
+  return'good';
+}
+function gradePh(ph){
+  if(ph==null)return null;
+  if(ph<PH_LO-0.3||ph>PH_HI+0.3)return'bad';
+  if(ph<PH_LO||ph>PH_HI)return'warn';
+  return'good';
+}
+const RANK={good:0,warn:1,bad:2};
+function entryGrades(l){
+  // older entries (before crop was stored) keep their saved EC grade
+  const ecS=l.crop?gradeEc(l.ec,l.crop):(l.ec!=null?(l.status||'good'):null);
+  const phS=gradePh(l.ph);
+  const overall=[ecS,phS].filter(Boolean).reduce((a,b)=>RANK[b]>RANK[a]?b:a,'good');
+  return{ecS,phS,overall};
+}
+function volNum(){const v=parseFloat(state.vol);return(!isFinite(v)||v<=0)?0:v}
+function fmt(v,u){if(u==='mL')return v.toFixed(2);if(v<1)return v.toFixed(3);if(v<10)return v.toFixed(2);return v.toFixed(1)}
+function daysSince(gdate){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(gdate||'');
+  if(!m)return null;
+  const start=new Date(+m[1],+m[2]-1,+m[3]);
+  if(isNaN(start.getTime()))return null;
+  const now=new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((today-start)/864e5);
+}
+// Plant age only decides seedling phase vs crop phase. It never changes WHAT is growing:
+// a 6-week lettuce stays on the Leafy column, it does not jump to Fruiting.
+function agePhase(gdate){
+  const days=daysSince(gdate);
+  if(days==null||days<0)return null;
+  return days<SEEDLING_DAYS?'seed':'crop';
+}
+function entryTime(l){if(l.iso)return Date.parse(l.iso);const t=Math.floor(Number(l.ts));return isFinite(t)?t:0}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const last=state.log.find(l=>l.ec!=null), lastPh=state.log.find(l=>l.ph!=null);
+  g('hEc').innerHTML=last?`${last.ec}<small>mS/cm</small><i class="sd" style="background:${STATUS[entryGrades(last).ecS]}"></i>`:'–';
+  g('hPh').innerHTML=lastPh?`${Number(lastPh.ph).toFixed(1)}<i class="sd" style="background:${STATUS[entryGrades(lastPh).phS]}"></i>`:'–';
+  const vn=volNum();
+  g('hVol').innerHTML=vn?`${+vn.toFixed(1)}<small>L</small>`:'–';
+  const days=daysSince(state.gdate);
+  g('hAge').innerHTML=(days!=null&&days>=0)?`${days}<small>days</small>`:'–';
+  g('heroChip').textContent=LABELS[state.crop];
+  g('heroSub').textContent=`EC target ${C[state.crop].ec} · pH 5.8–6.2`;
+  const growing=state.mainCrop||state.crop;
+  g('gImg').src='img/'+(agePhase(state.gdate)==='seed'?'seedling':growing)+'.jpg';
+  if(days!=null&&days>=0){
+    const wk=Math.floor(days/7), cyc=CYCLE[growing], pct=Math.min(100,Math.round(days/cyc*100));
+    g('gTitle').innerHTML=`${esc(LABELS[growing])} <span>· ${wk} week${wk===1?'':'s'}</span>`;
+    g('gBar').style.width=pct+'%';
+    g('gSub').textContent=`Growth ${pct}% of a ~${cyc}-day cycle · feeding ${LABELS[state.crop]}`;
+  }else{
+    g('gTitle').innerHTML=esc(LABELS[growing]);
+    g('gBar').style.width='0%';
+    g('gSub').textContent='Set a germination date in Nutrients → Plant age';
+  }
+}
+
+/* ---------- NUTRIENTS ---------- */
+function renderCalc(){
+  const cr=C[state.crop],vn=volNum();
+  g('cropSel').value=state.crop;
+  g('cropImg').src='img/'+state.crop+'.jpg';
+  g('volInput').value=state.vol;
+  g('ecT').textContent=cr.ec;
+  g('ecTargetInline').textContent=cr.ec;
+  g('cnote').innerHTML='<b>'+NOTES[state.crop].lead+'</b> · '+NOTES[state.crop].body;
+  g('mixTitle').firstChild.nodeValue=LABELS[state.crop]+' Mix';
+  g('mixSub').textContent=vn?`(${+vn.toFixed(1)} L)`:'(set tank volume)';
+  const row=(s,cls)=>`<div class="salt ${cls}"><div class="n">${s.o}</div><div class="nm">${s.n}<span>${s.d}</span></div><div class="v">${fmt(s.r*vn,s.u)}<small>${s.u}</small></div></div>`;
+  g('partB').innerHTML=cr.B.map(s=>row(s,'b')).join('');
+  g('partA').innerHTML=cr.A.map(s=>row(s,'a')).join('');
+}
+function renderTopup(){
+  const vn=volNum(),cur=parseFloat(g('curVol').value),cr=C[state.crop],res=g('tuRes');
+  g('tuFull').textContent=(vn?+vn.toFixed(1):0)+' L';
+  g('tuCrop').textContent=LABELS[state.crop];
+  if(isFinite(cur)&&cur>0&&cur<vn){
+    const delta=vn-cur;
+    res.style.display='block';
+    res.innerHTML=`<div class="tu-lead">Refilling <b>${delta.toFixed(1)} L</b>, add only:</div>`+
+      [...cr.B,...cr.A].map(s=>`<div class="tu-item"><span>${s.o}. ${s.n}</span><b>${fmt(s.r*delta,s.u)} ${s.u}</b></div>`).join('');
+  }else res.style.display='none';
+}
+function renderRing(days){
+  const C2=251.33,bar=g('ringBar');
+  if(days==null||days<0){g('ringDay').textContent='–';bar.style.strokeDashoffset=C2;return}
+  g('ringDay').textContent=days;
+  // the ring fills toward day 14 (end of seedling feed), then stays full
+  bar.style.strokeDashoffset=(C2*(1-Math.min(1,days/SEEDLING_DAYS))).toFixed(1);
+}
+function renderAge(){
+  const phase=agePhase(state.gdate), days=daysSince(state.gdate), res=g('ageRes');
+  renderRing(state.gdate?days:null);
+  g('gdate').value=state.gdate;
+  res.classList.remove('warn');
+  if(!state.gdate||days==null){res.style.display='none';return}
+  res.style.display='block';
+  if(days<0){res.classList.add('warn');res.innerHTML='<b>Date is in the future.</b> Check the germination date.';return}
+  const wk=Math.floor(days/7);
+  let head=`<b>${days} days old</b> · ${wk} week${wk===1?'':'s'}`, tip='';
+  if(phase==='seed'){
+    const left=SEEDLING_DAYS-days;
+    head+=' → <b>Seedling feed</b>';
+    if(state.crop!=='seedling'){res.classList.add('warn');tip=`Still a seedling. Use the <b>Seedling</b> feed for ${left} more day${left===1?'':'s'}.`}
+    else tip=`Switch to the crop feed in ${left} day${left===1?'':'s'}.`;
+  }else{
+    head+=' → <b>Crop feed</b>';
+    if(state.crop==='seedling'){res.classList.add('warn');tip='Seedling phase is over. Pick your crop in Calculator: <b>Leafy</b>, <b>Herbs / Veg</b> or <b>Fruiting</b>.'}
+    else if(state.crop==='fruiting')tip='Fruiting crops: use <b>Herbs / Veg</b> until the first flowers, then <b>Fruiting</b>.';
+    else tip=`Feeding <b>${LABELS[state.crop]}</b>. Stay on this feed for the rest of the crop.`;
+  }
+  res.innerHTML=head+`<div class="tip">${tip}</div>`;
+}
+function showNut(v){
+  state.nut=v;
+  document.querySelectorAll('#nutSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  g('vCalc').classList.toggle('hidden',v!=='calc');
+  g('vTopup').classList.toggle('hidden',v!=='topup');
+  g('vAge').classList.toggle('hidden',v!=='age');
+}
+
+/* ---------- MONITOR ---------- */
+function inRange(l){
+  if(state.range==='all')return true;
+  return entryTime(l)>=Date.now()-Number(state.range)*864e5;
+}
+function spark(svgId,vals,color,lo,hi){
+  const svg=g(svgId),W=160,H=58,P=6;
+  if(vals.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2+4}" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(232,233,217,.4)" font-family="inherit">${vals.length?'1 reading':'no readings'}</text>`;return}
+  let mn=Math.min(...vals,lo),mx=Math.max(...vals,hi);const pad=(mx-mn)*.12||.1;mn-=pad;mx+=pad;
+  const x=i=>P+i*(W-2*P)/(vals.length-1), y=v=>H-P-(v-mn)/(mx-mn)*(H-2*P);
+  let d=`M${x(0)},${y(vals[0])}`;
+  for(let i=1;i<vals.length;i++){const cx=(x(i-1)+x(i))/2;d+=` C${cx},${y(vals[i-1])} ${cx},${y(vals[i])} ${x(i)},${y(vals[i])}`}
+  const id=svgId+'g';
+  svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="${y(hi)}" width="${W}" height="${Math.max(1,y(lo)-y(hi))}" fill="${color}" opacity=".07"/>
+    <path d="${d} L${x(vals.length-1)},${H} L${x(0)},${H}Z" fill="url(#${id})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 4px ${color})"/>
+    <circle cx="${x(vals.length-1)}" cy="${y(vals[vals.length-1])}" r="3.4" fill="${color}"/>`;
+}
+function renderMonitor(){
+  const rows=state.log.filter(inRange);
+  const ecRows=rows.filter(l=>l.ec!=null).slice(0,30).reverse(), phRows=rows.filter(l=>l.ph!=null).slice(0,30).reverse();
+  const lastEc=ecRows[ecRows.length-1], lastPh=phRows[phRows.length-1];
+  if(lastEc){const s=entryGrades(lastEc).ecS;g('mEc').innerHTML=`${lastEc.ec.toFixed(2)}<small>mS/cm</small>`;g('mEcS').textContent=STATUS_TXT[s];g('mEcS').style.color=STATUS[s]}
+  else{g('mEc').textContent='–';g('mEcS').textContent=''}
+  if(lastPh){const s=entryGrades(lastPh).phS;g('mPh').textContent=Number(lastPh.ph).toFixed(2);g('mPhS').textContent=STATUS_TXT[s];g('mPhS').style.color=STATUS[s]}
+  else{g('mPh').textContent='–';g('mPhS').textContent=''}
+  const[lo,hi]=C[state.crop].ec.split('–').map(Number);
+  spark('sparkEc',ecRows.map(l=>l.ec),'#B7E64B',lo,hi);
+  spark('sparkPh',phRows.map(l=>l.ph),'#5FD3E8',PH_LO,PH_HI);
+
+  g('exportBtn').disabled=!state.log.length;
+  const list=g('logList');
+  if(!state.log.length){list.innerHTML='<div class="empty"><b>No readings yet</b>Log your EC and pH above to track drift over time.</div>';return}
+  if(!rows.length){list.innerHTML='<div class="empty"><b>Nothing in this range</b>Pick "All" to see older readings.</div>';return}
+  list.innerHTML=rows.map(l=>{
+    const gr=entryGrades(l);
+    const ec=l.ec!=null?`<span style="color:${STATUS[gr.ecS]}">EC ${l.ec}</span>`:'';
+    const ph=l.ph!=null?`<span style="color:${STATUS[gr.phS]}">pH ${Number(l.ph).toFixed(1)}</span>`:'';
+    return `<div class="hist"><i class="dot" style="background:${STATUS[gr.overall]};box-shadow:0 0 10px ${STATUS[gr.overall]}"></i>
+      <div class="hm"><b>${esc(l.dateLabel||'')}</b>${l.crop?`<span>${LABELS[l.crop]}</span>`:''}</div>
+      <div class="hv">${ec}${ec&&ph?'<i> · </i>':''}${ph}</div>
+      <button class="del" data-del="${esc(l.ts)}" aria-label="Delete reading">×</button></div>`;
+  }).join('');
+}
+
+function renderAll(){renderHome();renderCalc();renderTopup();renderAge();renderMonitor()}
+
+/* ---------- EVENTS ---------- */
+function goTab(t){
+  state.tab=t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  g('page'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('show');
+  g('scroll').scrollTop=0;
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>goTab(t.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.go)));
+g('nutSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showNut(b.dataset.v)});
+g('monSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  state.range=b.dataset.r;
+  document.querySelectorAll('#monSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  renderMonitor();
+});
+
+g('cropSel').addEventListener('change',e=>{
+  state.crop=e.target.value;
+  if(state.crop!=='seedling')state.mainCrop=state.crop;
+  save();renderAll();
+});
+g('volInput').addEventListener('input',e=>{
+  state.vol=e.target.value===''?'':parseFloat(e.target.value);save();
+  const keep=e.target.value;renderHome();renderCalc();renderTopup();e.target.value=keep;
+});
+g('incVol').addEventListener('click',()=>{state.vol=(parseFloat(state.vol)||0)+1;save();renderAll()});
+g('decVol').addEventListener('click',()=>{state.vol=Math.max(1,(parseFloat(state.vol)||0)-1);save();renderAll()});
+g('curVol').addEventListener('input',renderTopup);
+g('gdate').addEventListener('input',e=>{
+  state.gdate=e.target.value;
+  const phase=agePhase(state.gdate);
+  if(phase==='seed')state.crop='seedling';
+  else if(phase==='crop'&&state.crop==='seedling'&&state.mainCrop)state.crop=state.mainCrop;
+  save();renderAll();
+});
+g('rulesBtn').addEventListener('click',()=>{goTab('library');g('libRules').classList.add('open');});
+document.querySelectorAll('.lib > button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+g('addLogBtn').addEventListener('click',()=>{
+  const ec=parseFloat(g('logEc').value),ph=parseFloat(g('logPh').value);
+  const err=g('logErr');err.style.display='none';
+  if(isNaN(ec)&&isNaN(ph)){err.textContent='Enter an EC or a pH reading.';err.style.display='block';return}
+  if(!isNaN(ec)&&(ec<0||ec>10)){err.textContent='EC looks wrong. Expected 0–10 mS/cm.';err.style.display='block';return}
+  if(!isNaN(ph)&&(ph<0||ph>14)){err.textContent='pH must be between 0 and 14.';err.style.display='block';return}
+  const d=new Date();
+  const dateLabel=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const entry={ts:Date.now(),iso:d.toISOString(),dateLabel,crop:state.crop,ec:isNaN(ec)?null:ec,ph:isNaN(ph)?null:ph};
+  entry.status=entryGrades(entry).overall;
+  state.log.unshift(entry);
+  g('logEc').value='';g('logPh').value='';
+  save();renderHome();renderMonitor();
+});
+g('logList').addEventListener('click',e=>{
+  const btn=e.target.closest('.del');if(!btn)return;
+  state.log=state.log.filter(l=>String(l.ts)!==btn.dataset.del);
+  save();renderHome();renderMonitor();
+});
+g('exportBtn').addEventListener('click',()=>{
+  if(!state.log.length)return;
+  const rows=[['Date','Crop','EC (mS/cm)','EC status','pH','pH status','Overall']];
+  state.log.forEach(l=>{const gr=entryGrades(l);rows.push([l.iso||l.dateLabel,l.crop?LABELS[l.crop]:'',l.ec!=null?l.ec:'',gr.ecS||'',l.ph!=null?l.ph:'',gr.phS||'',gr.overall])});
+  const csv=rows.map(r=>r.map(c=>{const s=String(c);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='green-eye-log.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+load();renderAll();
+// splash shows once per session
+try{if(sessionStorage.getItem('gep_splash')){g('splash').remove()}else{sessionStorage.setItem('gep_splash','1');setTimeout(()=>{const s=g('splash');if(s)s.remove()},2200)}}catch(e){setTimeout(()=>{const s=g('splash');if(s)s.remove()},1900)}
+
+// offline support: cache the app on first visit so it opens with no internet
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+</script>
+</body>
+</html>
