@@ -2,17 +2,15 @@
   "name": "Green Eye Project",
   "short_name": "Green Eye",
   "description": "Hydroponic nutrient calculator by Wassim Rabaa",
-  "start_url": "/greeneye/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F5EDD8",
-  "theme_color": "#6B4F35",
   "orientation": "portrait",
+  "background_color": "#F5EFE3",
+  "theme_color": "#4A3727",
   "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any apple-touch-icon"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
