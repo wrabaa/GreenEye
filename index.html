@@ -40,7 +40,7 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 
 /* layout */
 #scroll{position:absolute;inset:0 0 0 0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 18px)}
+  padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 14px)}
 #scroll::-webkit-scrollbar{display:none}
 .page{display:none;animation:up .3s ease}
 .page.show{display:block}
@@ -190,9 +190,9 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .delbtn{background:transparent;border:1px solid rgba(255,107,91,.4);color:var(--bad);border-radius:999px;padding:13px;width:100%;font-weight:800;font-size:15px;margin-top:18px}
 
 /* bottom nav */
-nav{position:fixed;z-index:20;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);height:var(--navh);border-radius:26px;display:flex;
-  background:rgba(10,15,11,.72);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
-  box-shadow:0 14px 40px rgba(0,0,0,.55)}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:calc(var(--navh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:26px 26px 0 0;display:flex;
+  background:rgba(10,15,11,.72);border:1px solid rgba(255,255,255,.09);border-bottom:none;backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  box-shadow:0 -10px 34px rgba(0,0,0,.45)}
 nav button{flex:1;border:none;background:transparent;color:var(--faint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:700;position:relative}
 nav button svg{width:23px;height:23px}
 nav button.on{color:var(--lime)}
