@@ -3,14 +3,15 @@
 Hydroponic nutrient calculator by Wassim Rabaa. A two-part (A/B) individual-salt formula based on Hoagland, tuned for four feed columns: Seedling, Leafy, Herbs / Veg and Fruiting.
 
 ## Files
-- `index.html`: the app (Dose, Log, Reference tabs)
+- `index.html`: the app (Home, Nutrients, Monitor, Library tabs; splash on open)
 - `sw.js`: offline cache. **Bump `VERSION` whenever any file changes**, so phones pick up the update.
 - `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: install-to-home-screen files
 - `fonts/`: self-hosted fonts (SIL OFL, see `fonts/OFL.txt`), so the app works with no internet
+- `img/`, `splash.jpg`, `logo.png`: compressed photos and backgrounds (all cached for offline)
 - `Hydroponic_MASTER_Feed_Chart.xlsx`: the master recipe. Its rates are the same ones used in the app.
 
 ## How the app decides the feed
-- **Crop buttons** pick the feed column.
+- **Crop Stage** (Nutrients tab) picks the feed column.
 - **Germination date**: before day 14 the app uses the Seedling column. After that it switches back to the crop you picked. Plant age never changes the crop type, so a 6-week lettuce stays on Leafy.
 - Fruiting crops (tomato, pepper, cucumber): use Herbs / Veg until the first flowers, then Fruiting.
 

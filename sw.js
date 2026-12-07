@@ -1,6 +1,6 @@
 // Green Eye Project — offline cache.
 // Bump VERSION whenever any app file changes, so phones pick up the new version.
-const VERSION = 'gep-v2';
+const VERSION = 'gep-v10';
 const FILES = [
   './',
   './index.html',
@@ -8,15 +8,23 @@ const FILES = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './fonts/newsreader-latin-wght-normal.woff2',
+  './logo.png',
+  './splash.jpg',
+  './img/tower.jpg',
+  './img/flask.jpg',
+  './img/bg-home.jpg',
+  './img/bg-nutrients.jpg',
+  './img/bg-monitor.jpg',
+  './img/bg-library.jpg',
+  './img/seedling.jpg',
+  './img/leafy.jpg',
+  './img/herbs.jpg',
+  './img/fruiting.jpg',
   './fonts/hanken-grotesk-latin-400-normal.woff2',
   './fonts/hanken-grotesk-latin-500-normal.woff2',
   './fonts/hanken-grotesk-latin-600-normal.woff2',
   './fonts/hanken-grotesk-latin-700-normal.woff2',
-  './fonts/hanken-grotesk-latin-800-normal.woff2',
-  './fonts/jetbrains-mono-latin-500-normal.woff2',
-  './fonts/jetbrains-mono-latin-700-normal.woff2',
-  './fonts/jetbrains-mono-latin-800-normal.woff2'
+  './fonts/hanken-grotesk-latin-800-normal.woff2'
 ];
 
 self.addEventListener('install', e => {
