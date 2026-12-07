@@ -146,6 +146,49 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
   background:linear-gradient(180deg,var(--lime2),#A5D63A);color:#0E2016;box-shadow:0 10px 30px rgba(183,230,75,.3),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn.ghost{background:rgba(183,230,75,.06);color:var(--lime);box-shadow:0 0 0 1.5px var(--lime)}
 
+
+/* towers */
+.tcard{display:block;width:100%;text-align:start;color:var(--white);background:var(--card);border:1px solid var(--edge);border-radius:22px;padding:16px;margin-bottom:12px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tcard:active{border-color:var(--edgeL)}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.thead b{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tstats div{background:rgba(255,255,255,.035);border:1px solid var(--edge);border-radius:14px;padding:9px 10px}
+.tstats small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.tstats b{display:block;font-size:18px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.tstats b.q{color:var(--warn);font-size:15px}
+.thumbs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.thumbs img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid var(--edge)}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.06)}
+.field:first-of-type{border-top:none}
+.field label{font-size:15px;font-weight:600;color:var(--sage)}
+.field label small{display:block;font-size:12px;color:var(--faint);font-weight:500;margin-top:2px}
+.field input{width:130px;background:var(--card2);border:1px solid var(--edge);border-radius:12px;color:var(--white);font:800 17px inherit;font-family:inherit;padding:10px 12px;text-align:center}
+.field input.wide{width:170px}
+.field input:focus{outline:none;border-color:var(--lime)}
+.prow2{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+.prow2:first-of-type{border-top:none}
+.prow2 img,.prow2 .thumb{width:46px;height:46px;border-radius:12px;font-size:18px}
+.prow2 .nm{flex:1;min-width:0;font-weight:800;font-size:16px}
+.prow2 .nm small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:34px;height:34px;border-radius:11px;border:1px solid var(--edge);background:var(--card2);color:var(--white);font-size:20px;font-weight:600;line-height:1}
+.stp span{min-width:26px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.zone div{border-radius:16px;padding:12px;border:1px solid var(--edgeL);background:rgba(183,230,75,.07)}
+.zone div.bad{border-color:rgba(242,181,68,.4);background:rgba(242,181,68,.08)}
+.zone small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.zone b{display:block;font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.zone div.bad b{color:var(--warn);font-size:16px}
+.warnbox{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(242,181,68,.09);border:1px solid rgba(242,181,68,.35);color:var(--sage);font-size:13.5px;line-height:1.5}
+.warnbox b{color:var(--warn)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:56vh;overflow-y:auto;margin-top:14px}
+.pick button{background:var(--card2);border:1px solid var(--edge);border-radius:16px;padding:8px 6px;color:var(--white);font-size:13px;font-weight:700}
+.pick button img,.pick button .thumb{width:100%;height:auto;aspect-ratio:1;border-radius:12px;margin-bottom:6px}
+.pick button.in{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.delbtn{background:transparent;border:1px solid rgba(255,107,91,.4);color:var(--bad);border-radius:999px;padding:13px;width:100%;font-weight:800;font-size:15px;margin-top:18px}
+
 /* bottom nav */
 nav{position:fixed;z-index:20;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);height:var(--navh);border-radius:26px;display:flex;
   background:rgba(10,15,11,.72);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
@@ -189,7 +232,7 @@ nav button.on:before{content:'';position:absolute;top:7px;width:44px;height:36px
       </div>
       <div class="tiles">
         <button class="tile" data-go="plants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1"/></svg><b data-t="nPlants"></b><small id="plantCount"></small></button>
-        <button class="tile soon" data-go="towers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="16" rx="2"/><path d="M5 22h14M8 7H5M19 11h-3M8 14H5"/></svg><b data-t="nTowers"></b><small data-t="soon"></small></button>
+        <button class="tile" data-go="towers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="16" rx="2"/><path d="M5 22h14M8 7H5M19 11h-3M8 14H5"/></svg><b data-t="nTowers"></b><small id="towerCount"></small></button>
         <a class="tile" href="classic.html" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg><b data-t="classic"></b><small data-t="classicS"></small></a>
       </div>
     </div>
@@ -227,8 +270,24 @@ nav button.on:before{content:'';position:absolute;top:7px;width:44px;height:36px
   </section>
 
   <!-- PLACEHOLDERS (built next, one by one) -->
-  <section class="page" id="p-towers"><div class="hero" style="--img:url(img/hero-tower.jpg);--hh:280px"><div class="tools"><button class="glassbtn" data-lang></button></div><div class="ht"><div class="kick" data-t="brand"></div><h1 data-t="nTowers"></h1></div></div>
-    <div class="pad above"><div class="card soonc"><b data-t="soonT"></b><p class="sub" data-t="towersSoon"></p></div></div></section>
+  <section class="page" id="p-towers">
+    <div class="hero" style="--img:url(img/hero-tower.jpg);--hh:320px">
+      <div class="tools"><button class="glassbtn" data-lang></button></div>
+      <div class="ht"><div class="kick" data-t="brand"></div><h1 data-t="nTowers"></h1><div class="hs" data-t="towersSub"></div></div>
+    </div>
+    <div class="pad above">
+      <div id="tlist"></div>
+      <button class="btn ghost" id="addTower" data-t="addTower"></button>
+    </div>
+  </section>
+
+  <section class="page" id="p-tower">
+    <div class="hero" style="--img:url(img/hero-tower.jpg);--hh:260px">
+      <button class="glassbtn back" data-go="towers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="tools"><button class="glassbtn" data-lang></button></div>
+    </div>
+    <div class="pad above" id="tbody"></div>
+  </section>
   <section class="page" id="p-mix"><div class="hero" style="--img:url(img/hero-mix.jpg);--hh:280px"><div class="tools"><button class="glassbtn" data-lang></button></div><div class="ht"><div class="kick" data-t="brand"></div><h1 data-t="nMix"></h1></div></div>
     <div class="pad above"><div class="card soonc"><b data-t="soonT"></b><p class="sub" data-t="mixSoon"></p><a class="btn" href="classic.html" data-t="openClassic"></a></div></div></section>
   <section class="page" id="p-monitor"><div class="hero" style="--img:url(img/hero-monitor.jpg);--hh:280px"><div class="tools"><button class="glassbtn" data-lang></button></div><div class="ht"><div class="kick" data-t="brand"></div><h1 data-t="nMonitor"></h1></div></div>
@@ -246,12 +305,23 @@ nav button.on:before{content:'';position:absolute;top:7px;width:44px;height:36px
   <button data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><span data-t="nLearn"></span></button>
 </nav>
 
+<div class="sheetbg" id="psheet"><div class="sheet"><div class="grab"></div><h3 data-t="pickT"></h3><div class="pick" id="pick"></div><button class="btn" id="pickDone" data-t="done"></button></div></div>
 <div class="sheetbg" id="sheet"><div class="sheet"><div class="grab"></div><h3 data-t="source"></h3><p id="shTitle"></p><a id="shUrl" target="_blank" rel="noopener"></a></div></div>
 
 <script>
 /* ---------- words ---------- */
 const T={
- en:{brand:'Green Eye',homeSub:'Your towers, your plants, real numbers with a source behind each one.',
+ en:{
+  towersSub:'Each tower has its own tank, pumps and lights. Plants in one tower share the same water.',
+  addTower:'+ Add a tower',tower:'Tower',empty:'Empty',growing:'Growing',
+  tank:'Tank',pockets:'Pockets',plantsN:'Plants',measure:'Measure',
+  name:'Name',tankL:'Tank size (litres)',tankHelp:'Fill with a bucket of known size and count',pocketsN:'Number of pockets',pocketsHelp:'Count them once',
+  inTower:'Plants in this tower',addPlants:'+ Add plants',noPlants:'No plants yet. Add what you plan to grow and the app works out the shared water target.',
+  shared:'Shared water target',sharedHelp:'Worked out from the sources on each plant page: the range where every plant in this tower has support.',
+  noShare:'No shared range',clash:'Don’t share an EC range in any source:',clashPh:'Don’t share a pH range in any source:',phMissing:'No pH source yet for:',
+  tip:'Tip: keep fruiting plants (tomato, cucumber, pepper) in a separate tower from leafy greens and herbs.',
+  over:n=>'Too many plants: '+n+' more than the pockets.',free:n=>n+' pockets free',
+  pickT:'Choose plants',done:'Done',del:'Delete this tower',delSure:'Tap again to delete',towersCount:n=>n+(n==1?' tower':' towers'),brand:'Green Eye',homeSub:'Your towers, your plants, real numbers with a source behind each one.',
   todayT:'Today: check EC, then pH',todayD:'Every day, same time of day. Fix EC first, pH after.',
   nHome:'Home',nTowers:'Towers',nPlants:'Plants',nMix:'Mix',nMonitor:'Monitor',nLearn:'Learn',
   soon:'Coming next',soonT:'Being rebuilt',classic:'Classic',classicS:'Old calculator',openClassic:'Open the classic calculator',
@@ -268,7 +338,17 @@ const T={
   seedEarly:'Seedlings, first weeks',seedLate:'Seedlings, later',grown:'Grown plant',min:'at least',best:'best',
   rootZone:'Root zone (lettuce)',bestGrowth:'Best growth (lettuce)',general:'General hydroponics',
   source:'Source',plants:n=>n+' plants',sprNote:'Seed sown 1 cm deep.',dliNote:'Total light a plant gets in a day. We’ll turn it into hours once we know your lights.'},
- ar:{brand:'غرين آي',homeSub:'أبراجك ونباتاتك، وأرقام حقيقية وراء كل رقم مصدر.',
+ ar:{
+  towersSub:'لكل برج خزانه ومضخاته وأضواؤه. النباتات في البرج الواحد تتشارك نفس الماء.',
+  addTower:'+ أضف برجاً',tower:'برج',empty:'فارغ',growing:'مزروع',
+  tank:'الخزان',pockets:'الجيوب',plantsN:'النباتات',measure:'قِس',
+  name:'الاسم',tankL:'حجم الخزان (ليتر)',tankHelp:'املأه بدلو معروف الحجم وعُدّ',pocketsN:'عدد الجيوب',pocketsHelp:'عُدّها مرة واحدة',
+  inTower:'النباتات في هذا البرج',addPlants:'+ أضف نباتات',noPlants:'لا نباتات بعد. أضف ما تنوي زراعته والتطبيق يحسب هدف الماء المشترك.',
+  shared:'هدف الماء المشترك',sharedHelp:'محسوب من المصادر في صفحة كل نبتة: المجال الذي تدعمه المصادر لكل نباتات هذا البرج.',
+  noShare:'لا مجال مشترك',clash:'لا يتشاركان مجال EC في أي مصدر:',clashPh:'لا يتشاركان مجال pH في أي مصدر:',phMissing:'لا مصدر pH بعد لـ:',
+  tip:'نصيحة: ضع النباتات المثمرة (بندورة، خيار، فليفلة) في برج منفصل عن الورقيات والأعشاب.',
+  over:n=>'نباتات أكثر من الجيوب بـ '+n+'.',free:n=>n+' جيوب فارغة',
+  pickT:'اختر النباتات',done:'تم',del:'احذف هذا البرج',delSure:'اضغط مرة ثانية للحذف',towersCount:n=>n+(n==1?' برج':' أبراج'),brand:'غرين آي',homeSub:'أبراجك ونباتاتك، وأرقام حقيقية وراء كل رقم مصدر.',
   todayT:'اليوم: افحص EC ثم pH',todayD:'كل يوم بنفس الوقت. صحّح EC أولاً، ثم pH.',
   nHome:'الرئيسية',nTowers:'الأبراج',nPlants:'النباتات',nMix:'الخلطة',nMonitor:'المراقبة',nLearn:'تعلّم',
   soon:'قريباً',soonT:'قيد إعادة البناء',classic:'الكلاسيك',classicS:'الحاسبة القديمة',openClassic:'افتح الحاسبة القديمة',
@@ -293,9 +373,9 @@ const GROUP={lettuce:'leafy',rocket:'leafy',spinach:'leafy',chard:'leafy',kale:'
 /* photos we have; the rest show a letter tile until the photos arrive */
 const PHOTO={pepper:'img/plants/pepper.jpg',cucumber:'img/plants/cucumber.jpg',tomato:'img/plants/tomato.jpg',basil:'img/plants/basil.jpg',lettuce:'img/plants/lettuce.jpg',strawberry:'img/plants/strawberry.jpg',green_onion:'img/plants/green_onion.jpg',thyme:'img/plants/thyme.jpg',kale:'img/plants/kale.jpg',chard:'img/plants/chard.jpg',spinach:'img/plants/spinach.jpg',coriander:'img/plants/coriander.jpg',mint:'img/plants/mint.jpg',parsley:'img/plants/parsley.jpg',rocket:'img/plants/rocket.jpg'};
 
-const S={lang:'en',page:'home',filter:'all',plant:null};
+const S={lang:'en',page:'home',filter:'all',plant:null,tower:null,towers:[{id:1,name:'Tower 1',litres:null,pockets:null,plants:{}},{id:2,name:'Tower 2',litres:null,pockets:null,plants:{}},{id:3,name:'Tower 3',litres:null,pockets:null,plants:{}}]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('ge2')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('ge2',JSON.stringify({lang:S.lang}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ge2',JSON.stringify({lang:S.lang,towers:S.towers}))}catch(e){}};
 const t=k=>T[S.lang][k];
 const $=s=>document.querySelector(s);
 let P=null,G=null,SRC={};
@@ -313,6 +393,7 @@ function applyLang(){
   const h=new Date().getHours();
   $('#greet').textContent=S.lang==='ar'?(h<12?'صباح الخير، سيزا':'مساء الخير، سيزا'):(h<12?'Good morning, Siza':h<18?'Good afternoon, Siza':'Good evening, Siza');
   if(P){$('#plantCount').textContent=t('plants')(P.plants.length);renderList();if(S.plant)renderPlant(S.plant)}
+  renderTowers();if(S.page==='tower')renderTower();
 }
 
 function go(p){
@@ -393,6 +474,88 @@ function renderPlant(id){
     <div class="card"><div class="mtitle">${ICON.light}<b>${t('light')}</b><span class="u">${t('lightU')}</span></div><p class="sub" style="margin:2px 0 4px">${t('dliNote')}</p>${light}</div>
     <div class="card"><div class="mtitle">${ICON.temp}<b>${t('water')}</b></div>${water}</div>`;
 }
+
+
+/* ---------- towers ---------- */
+const plantById=id=>P.plants.find(p=>p.id===id);
+const img=id=>PHOTO[id]?`<img src="${PHOTO[id]}" alt="">`:`<div class="thumb">${plantById(id).en[0]}</div>`;
+const tw=()=>S.towers.find(x=>x.id===S.tower);
+const total=t=>Object.values(t.plants).reduce((a,b)=>a+b,0);
+function sharedZone(ids,key){
+  const have=ids.filter(id=>plantById(id)[key].length), miss=ids.filter(id=>!plantById(id)[key].length);
+  if(!have.length)return {zone:null,miss,clash:[]};
+  const sp=have.map(id=>({id,r:span(plantById(id)[key])}));
+  const lo=Math.max(...sp.map(x=>x.r[0])),hi=Math.min(...sp.map(x=>x.r[1]));
+  const clash=[];
+  if(lo>hi){for(let i=0;i<sp.length;i++)for(let j=i+1;j<sp.length;j++){const a=sp[i],b=sp[j];if(a.r[1]<b.r[0]||b.r[1]<a.r[0])clash.push([a,b])}}
+  return {zone:lo<=hi?[lo,hi]:null,miss,clash};
+}
+function renderTowers(){
+  $('#towerCount').textContent=t('towersCount')(S.towers.length);
+  if(!P)return;
+  $('#tlist').innerHTML=S.towers.map(x=>{
+    const n=total(x), ids=Object.keys(x.plants);
+    return `<button class="tcard" data-tower="${x.id}"><div class="thead"><b>${x.name}</b><span class="pill ${n?'':'dim'}">${n?t('growing'):t('empty')}</span></div>
+      <div class="tstats"><div><small>${t('tank')}</small>${x.litres?`<b>${x.litres} L</b>`:`<b class="q">${t('measure')}</b>`}</div>
+      <div><small>${t('pockets')}</small>${x.pockets?`<b>${x.pockets}</b>`:`<b class="q">${t('measure')}</b>`}</div>
+      <div><small>${t('plantsN')}</small><b>${n}</b></div></div>
+      ${ids.length?`<div class="thumbs">${ids.map(img).join('')}</div>`:''}</button>`}).join('');
+}
+let delArm=false;
+function renderTower(){
+  const x=tw();if(!x||!P)return;delArm=false;
+  const ids=Object.keys(x.plants), n=total(x);
+  const ec=sharedZone(ids,'ec'), ph=sharedZone(ids,'ph');
+  const nm=id=>name(plantById(id));
+  let shared='';
+  if(ids.length){
+    const box=(lbl,z)=>`<div class="${z.zone?'':'bad'}"><small>${lbl}</small><b>${z.zone?fmt(z.zone):t('noShare')}</b></div>`;
+    let warn='';
+    if(ec.clash.length)warn+=`<div class="warnbox"><b>${t('clash')}</b><br>${ec.clash.map(([a,b])=>`${nm(a.id)} (${fmt(a.r)}) ↔ ${nm(b.id)} (${fmt(b.r)})`).join('<br>')}</div>`;
+    if(ph.clash.length)warn+=`<div class="warnbox"><b>${t('clashPh')}</b><br>${ph.clash.map(([a,b])=>`${nm(a.id)} (${fmt(a.r)}) ↔ ${nm(b.id)} (${fmt(b.r)})`).join('<br>')}</div>`;
+    if(ph.miss.length)warn+=`<div class="warnbox"><b>${t('phMissing')}</b> ${ph.miss.map(nm).join(', ')}</div>`;
+    const fr=ids.some(id=>GROUP[id]==='fruit'),gr=ids.some(id=>GROUP[id]!=='fruit');
+    shared=`<div class="card"><div class="mtitle">${ICON.ec}<b>${t('shared')}</b></div><p class="sub">${t('sharedHelp')}</p>
+      <div class="zone">${box('EC · mS/cm',ec)}${box('pH',ph)}</div>${warn}${fr&&gr?`<p class="sub" style="margin-top:10px">${t('tip')}</p>`:''}</div>`;
+  }
+  const cap=x.pockets?(n>x.pockets?`<span class="pill warn">${t('over')(n-x.pockets)}</span>`:`<span class="pill dim">${t('free')(x.pockets-n)}</span>`):'';
+  $('#tbody').innerHTML=`
+    <div class="dname"><div><h2>${x.name}</h2></div><span class="pill ${n?'':'dim'}">${n?t('growing'):t('empty')}</span></div>
+    <div class="card">
+      <div class="field"><label>${t('name')}</label><input class="wide" data-fld="name" value="${x.name.replace(/"/g,'&quot;')}"></div>
+      <div class="field"><label>${t('tankL')}<small>${t('tankHelp')}</small></label><input type="number" inputmode="decimal" data-fld="litres" value="${x.litres??''}" placeholder="—"></div>
+      <div class="field"><label>${t('pocketsN')}<small>${t('pocketsHelp')}</small></label><input type="number" inputmode="numeric" data-fld="pockets" value="${x.pockets??''}" placeholder="—"></div>
+    </div>
+    <div class="sec"><span>${t('inTower')}</span>${cap}</div>
+    <div class="card">${ids.length?ids.map(id=>`<div class="prow2">${img(id)}<div class="nm">${nm(id)}<small>${t(GROUP[id])}</small></div>
+      <div class="stp"><button data-dec="${id}">−</button><span>${x.plants[id]}</span><button data-inc="${id}">+</button></div></div>`).join(''):`<p class="sub">${t('noPlants')}</p>`}
+      <button class="btn ghost" data-pick>${t('addPlants')}</button></div>
+    ${shared}
+    ${S.towers.length>1?`<button class="delbtn" id="delTower">${t('del')}</button>`:''}`;
+}
+function openPick(){
+  const x=tw();
+  $('#pick').innerHTML=P.plants.map(p=>`<button data-pk="${p.id}" class="${x.plants[p.id]?'in':''}">${img(p.id)}${name(p)}</button>`).join('');
+  $('#psheet').classList.add('show');
+}
+document.addEventListener('change',e=>{
+  const f=e.target.dataset.fld;if(!f)return;const x=tw();let v=e.target.value.trim();
+  if(f==='name'){x.name=v||(t('tower')+' '+x.id)}else{const n=parseFloat(v);x[f]=n>0?n:null}
+  save();renderTower();renderTowers();
+});
+document.addEventListener('click',e=>{
+  const x=tw();
+  const tb=e.target.closest('[data-tower]');if(tb){S.tower=+tb.dataset.tower;renderTower();go('tower');return}
+  if(e.target.id==='addTower'){const id=Math.max(0,...S.towers.map(y=>y.id))+1;S.towers.push({id,name:(S.lang==='ar'?'برج ':'Tower ')+id,litres:null,pockets:null,plants:{}});save();renderTowers();S.tower=id;renderTower();go('tower');return}
+  if(!x)return;
+  const inc=e.target.closest('[data-inc]');if(inc){x.plants[inc.dataset.inc]++;save();renderTower();renderTowers();return}
+  const dec=e.target.closest('[data-dec]');if(dec){const k=dec.dataset.dec;if(--x.plants[k]<=0)delete x.plants[k];save();renderTower();renderTowers();return}
+  if(e.target.closest('[data-pick]')){openPick();return}
+  const pk=e.target.closest('[data-pk]');if(pk){const k=pk.dataset.pk;if(x.plants[k])delete x.plants[k];else x.plants[k]=1;pk.classList.toggle('in');save();return}
+  if(e.target.id==='pickDone'||e.target.id==='psheet'){$('#psheet').classList.remove('show');renderTower();renderTowers();return}
+  if(e.target.id==='delTower'){if(!delArm){delArm=true;e.target.textContent=t('delSure');return}
+    S.towers=S.towers.filter(y=>y!==x);save();renderTowers();go('towers');return}
+});
 
 function openSrc(k){
   const s=SRC[k];if(!s)return;
