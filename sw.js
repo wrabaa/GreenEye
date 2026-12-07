@@ -1,6 +1,6 @@
 // Green Eye Project — offline cache.
 // Bump VERSION whenever any app file changes, so phones pick up the new version.
-const VERSION = 'gep-v12';
+const VERSION = 'gep-v13';
 const FILES = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const FILES = [
   './img/hero-home.jpg',
   './img/hero-tower.jpg',
   './img/hero-plants.jpg',
+  './img/hero-mix.jpg',
   './img/hero-nursery.jpg',
   './manifest.json',
   './icon-192.png',
@@ -63,6 +64,7 @@ self.addEventListener('fetch', e => {
   './img/hero-home.jpg',
   './img/hero-tower.jpg',
   './img/hero-plants.jpg',
+  './img/hero-mix.jpg',
   './img/hero-nursery.jpg', copy));
           return res;
         })
