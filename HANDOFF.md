@@ -18,7 +18,7 @@ You are my partner on **Green Eye**, my hydroponic growing app and project. I'm 
 - **Repo:** https://github.com/wrabaa/GreenEye (public, GitHub Pages, iPhone home-screen app/PWA, works offline).
 - **Live:** https://wrabaa.github.io/GreenEye/
 - Plain HTML/CSS/JS, no framework, no build step. One file: `index.html`. Data in `data/*.json`, loaded at runtime.
-- `sw.js` = offline cache. **Bump the version (`gep-vNN`, now v33) on every change** and add any new file to its list.
+- `sw.js` = offline cache. **Bump the version (`gep-vNN`, now v34) on every change** and add any new file to its list.
 - `classic.html` = the OLD app (old calculator + monitor), kept until the new Mix and Monitor replace it. It has a "‹ New app" button back.
 - `README.md`, `Hydroponic_MASTER_Feed_Chart.xlsx` (my old feed chart), `HANDOFF.md` (this file).
 - Saved data on the phone: localStorage key `ge2` = `{lang, towers:[{id,name,litres,pockets,plants:{plantId:count}}]}`. Old app uses `gep_state_v1`.
@@ -27,7 +27,7 @@ You are my partner on **Green Eye**, my hydroponic growing app and project. I'm 
 ## 4. Design (approved by me)
 - Layout from my **RISEN** app: big photo on top fading into black, bold title over the dark side, glass buttons, data cards below. Plant lists use the Green Eye mockup style (photo + name + arrow).
 - Colours: near-black background `#050906`, lime `#B7E64B`, sage text `#E8E9D9`, warn orange `#F2B544`. Font: Hanken Grotesk (self-hosted).
-- **Cards are glass:** clearer at the top, a bit darker at the bottom; the hero photo runs behind the first cards (hero `margin-bottom:-150px`, blur 9px). I asked for them transparent; keep it.
+- **Cards are glass:** clearer at the top, a bit darker at the bottom; the hero photo runs behind the first cards (all page heroes are tall like Home, `--hh:460px`, hero `margin-bottom:-150px`, blur 9px). I asked for them transparent; keep it.
 - **Home must fit one screen.**
 - **English + Arabic** everywhere (عربي / EN button flips the whole app right-to-left).
 - Bottom bar, 6 tabs: **Home · Towers · Plants · Mix · Monitor · Learn**.
