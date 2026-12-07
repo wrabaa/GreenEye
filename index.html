@@ -20,7 +20,7 @@
 @font-face{font-family:'Hanken Grotesk';font-weight:800;font-display:swap;src:url(fonts/hanken-grotesk-latin-800-normal.woff2) format('woff2')}
 :root{
   --bg:#050906;--lime:#B7E64B;--lime2:#CBF266;--sage:#E8E9D9;--white:#F5F3E9;
-  --card:rgba(16,22,17,.78);--card2:rgba(26,34,27,.85);
+  --card:linear-gradient(180deg,rgba(14,20,15,.22) 0%,rgba(14,20,15,.38) 50%,rgba(14,20,15,.62) 100%);--card2:rgba(26,34,27,.85);
   --edge:rgba(255,255,255,.08);--edgeL:rgba(183,230,75,.30);
   --muted:rgba(232,233,217,.62);--faint:rgba(232,233,217,.38);
   --warn:#F2B544;--bad:#FF6B5B;--cyan:#5FD3E8;
@@ -47,11 +47,11 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .pad{padding:0 18px}
 
 /* RISEN-style hero: big photo fading into black, title over the dark part */
-.hero{position:relative;height:var(--hh,380px);margin-bottom:-70px;background:var(--img) center 30%/cover no-repeat #0B1A12}
+.hero{position:relative;height:var(--hh,380px);margin-bottom:-150px;background:var(--img) center 30%/cover no-repeat #0B1A12}
 .hero:after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(5,9,6,.55) 0%,rgba(5,9,6,0) 26%,rgba(5,9,6,.15) 55%,var(--bg) 100%),
+  background:linear-gradient(180deg,rgba(5,9,6,.55) 0%,rgba(5,9,6,0) 26%,rgba(5,9,6,.05) 60%,var(--bg) 100%),
              linear-gradient(90deg,rgba(5,9,6,.78) 0%,rgba(5,9,6,.15) 60%,rgba(5,9,6,0) 100%)}
-[dir=rtl] .hero:after{background:linear-gradient(180deg,rgba(5,9,6,.55) 0%,rgba(5,9,6,0) 26%,rgba(5,9,6,.15) 55%,var(--bg) 100%),
+[dir=rtl] .hero:after{background:linear-gradient(180deg,rgba(5,9,6,.55) 0%,rgba(5,9,6,0) 26%,rgba(5,9,6,.05) 60%,var(--bg) 100%),
              linear-gradient(270deg,rgba(5,9,6,.78) 0%,rgba(5,9,6,.15) 60%,rgba(5,9,6,0) 100%)}
 .hero .ht{position:absolute;z-index:2;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 20px)}
 .hero .kick{font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--lime)}
@@ -69,8 +69,8 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 
 /* cards */
 .card{background:var(--card);border:1px solid var(--edge);border-radius:22px;padding:16px;margin-bottom:12px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.3)}
-.card.glass{background:rgba(14,20,15,.42)}
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.3)}
+.card.glass{background:var(--card)}
 .sec{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:center}
 .sub{font-size:13px;color:var(--muted);font-weight:500;line-height:1.45}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(183,230,75,.14);color:var(--lime);border:1px solid var(--edgeL);white-space:nowrap}
@@ -89,8 +89,8 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .today .ic svg{width:26px;height:26px;color:var(--lime)}
 .today b{font-size:17px;font-weight:800;display:block}
 .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.tile{background:rgba(14,20,15,.42);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:14px 10px;text-align:center;color:var(--white);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tile{background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:14px 10px;text-align:center;color:var(--white);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .tile svg{width:26px;height:26px;color:var(--lime)}
 .tile b{display:block;font-size:13.5px;font-weight:800;margin-top:7px}
 .tile small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
@@ -99,7 +99,7 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 /* plant list (Green Eye mockup cards) */
 .plist{display:flex;flex-direction:column;gap:10px}
 .prow{display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;background:var(--card);border:1px solid var(--edge);text-align:start;color:var(--white);width:100%;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .prow:active{border-color:var(--edgeL)}
 .thumb{width:66px;height:66px;border-radius:15px;flex-shrink:0;overflow:hidden;background:linear-gradient(145deg,#1D3B2A,#0E1C13);border:1px solid var(--edge);
   display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:rgba(183,230,75,.55)}
@@ -149,7 +149,7 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 
 /* towers */
 .tcard{display:block;width:100%;text-align:start;color:var(--white);background:var(--card);border:1px solid var(--edge);border-radius:22px;padding:16px;margin-bottom:12px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .tcard:active{border-color:var(--edgeL)}
 .thead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .thead b{font-size:21px;font-weight:800;letter-spacing:-.3px}
@@ -240,7 +240,7 @@ nav button.on:before{content:'';position:absolute;top:7px;width:44px;height:36px
 
   <!-- PLANTS LIST -->
   <section class="page" id="p-plants">
-    <div class="hero" style="--img:url(img/hero-plants.jpg);--hh:300px">
+    <div class="hero" style="--img:url(img/hero-plants.jpg);--hh:345px">
       <div class="tools"><button class="glassbtn" data-lang></button></div>
       <div class="ht">
         <div class="kick" data-t="library"></div>
