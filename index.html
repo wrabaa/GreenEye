@@ -197,7 +197,7 @@ nav button.on:before{content:'';position:absolute;top:7px;width:44px;height:36px
 
   <!-- PLANTS LIST -->
   <section class="page" id="p-plants">
-    <div class="hero" style="--img:url(img/hero-tower.jpg);--hh:300px">
+    <div class="hero" style="--img:url(img/hero-plants.jpg);--hh:300px">
       <div class="tools"><button class="glassbtn" data-lang></button></div>
       <div class="ht">
         <div class="kick" data-t="library"></div>
@@ -357,7 +357,7 @@ const srcBtn=k=>`<button class="srow" style="width:auto;padding:0;border:none;di
 
 function renderPlant(id){
   const p=P.plants.find(x=>x.id===id);if(!p)return;
-  const h=$('#dhero');h.style.setProperty('--img',PHOTO[id]?`url(${PHOTO[id]})`:'url(img/hero-tower.jpg)');
+  const h=$('#dhero');h.style.setProperty('--img',PHOTO[id]?`url(${PHOTO[id]})`:'url(img/hero-plants.jpg)');
   const g=G.germination[id], L=G.light_dli, W=G.water_temperature, grp=GROUP[id];
   // sprouting
   let spr;
