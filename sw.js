@@ -1,6 +1,6 @@
 // Green Eye Project — offline cache.
 // Bump VERSION whenever any app file changes, so phones pick up the new version.
-const VERSION = 'gep-v35';
+const VERSION = 'gep-v36';
 const FILES = [
   './',
   './index.html',
@@ -56,10 +56,12 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
+// 2026-12-13: on update, delete ONLY Green Eye's own old copies ('gep-…'). RISEN, QIYAM and SilkSmith live on the same address
+// (wrabaa.github.io) and share this storage: deleting every other cache wiped their offline files and saved songs.
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('gep-') && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -74,32 +76,7 @@ self.addEventListener('fetch', e => {
       fetch(req)
         .then(res => {
           const copy = res.clone();
-          caches.open(VERSION).then(c => c.put('./index.html',
-  './classic.html',
-  './data/plants_ec_ph.json',
-  './data/growing_conditions.json',
-  './img/hero-home.jpg',
-  './img/hero-tower.jpg',
-  './img/hero-plants.jpg',
-  './img/hero-mix.jpg',
-  './img/hero-monitor.jpg',
-  './img/hero-learn.jpg',
-  './img/plants/rocket.jpg',
-  './img/plants/pepper.jpg',
-  './img/plants/cucumber.jpg',
-  './img/plants/tomato.jpg',
-  './img/plants/basil.jpg',
-  './img/plants/lettuce.jpg',
-  './img/plants/strawberry.jpg',
-  './img/plants/green_onion.jpg',
-  './img/plants/thyme.jpg',
-  './img/plants/kale.jpg',
-  './img/plants/chard.jpg',
-  './img/plants/spinach.jpg',
-  './img/plants/coriander.jpg',
-  './img/plants/mint.jpg',
-  './img/plants/parsley.jpg',
-  './img/hero-nursery.jpg', copy));
+          caches.open(VERSION).then(c => c.put(req, copy));
           return res;
         })
         .catch(() => caches.match(req, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html')))
