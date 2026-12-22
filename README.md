@@ -19,3 +19,7 @@ Hydroponic nutrient calculator by Wassim Rabaa. A two-part (A/B) individual-salt
 - **EC** is graded against the crop's band at the moment you save the reading.
 - **pH** is graded against 5.8–6.2.
 - Grades: green inside the band, amber within ±0.3 of it, red beyond that. The worse of the EC and pH grades sets the row colour.
+
+## Project notes
+
+Plans, brief and seed shops: [docs/](docs/README.md)
