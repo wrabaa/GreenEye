@@ -34,9 +34,9 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
   -webkit-font-smoothing:antialiased;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)}
 [dir=rtl] body{font-family:-apple-system,'SF Arabic','Geeza Pro','Noto Sans Arabic','Hanken Grotesk',sans-serif}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
 
-.splash{position:fixed;inset:0;z-index:90;background:#07110B url(splash.jpg) center 42%/cover no-repeat;animation:splashOut .5s ease 1.4s forwards}
+.splash{position:fixed;inset:0;z-index:90;background:#07110B url(splash.jpg) center 42%/cover no-repeat;width:100%;border:0;cursor:pointer;transition:opacity .4s ease,visibility .4s}
+.splash.gone{opacity:0;visibility:hidden}
 
 /* layout */
 #scroll{position:absolute;inset:0 0 0 0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -223,7 +223,7 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
 </style>
 </head>
 <body>
-<div class="splash"></div>
+<button type="button" class="splash" aria-label="Open Green Eye" onclick="this.classList.add('gone')"></button>
 <script>try{if(sessionStorage.getItem('ge_ptr:'+location.pathname))document.querySelector('.splash').remove()}catch(e){}</script>
 <div id="scroll">
 
