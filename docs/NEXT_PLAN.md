@@ -1,5 +1,7 @@
 # Next plan: the new gardening app
 
+> Newer (24 Dec 2026): [MASTER_APP_CONCEPT.md](MASTER_APP_CONCEPT.md) leads where the two disagree.
+
 Saved 22 Dec 2026. **Status: PARKED. Starts after RISEN V1 is done (Siza's decision).** The current Green Eye app stays live as it is.
 
 ## Decided by Siza

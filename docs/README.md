@@ -2,10 +2,11 @@
 
 Start here in any new chat, from any computer.
 
-**Status (22 Dec 2026): the new gardening app is PARKED until RISEN V1 is done.** The current app stays live as it is.
+**Status (24 Dec 2026):** the app was reset to its opening picture (v44) for a new design. The newest description of the app is [MASTER_APP_CONCEPT.md](MASTER_APP_CONCEPT.md). It also says how to get the old pages, data and photos back.
 
 | File | What it is |
 | --- | --- |
+| [MASTER_APP_CONCEPT.md](MASTER_APP_CONCEPT.md) | **Read first.** Siza's concept of 24 Dec 2026, plus notes for building it |
 | [NEXT_PLAN.md](NEXT_PLAN.md) | The new gardening app: what is decided, what is only proposed, how to restart |
 | [PROJECT_MASTER_BRIEF.md](PROJECT_MASTER_BRIEF.md) | Siza's full brief (stops in section 8, the rest is still to come) |
 | [MASTER_PLAN.md](MASTER_PLAN.md) | Growing setup, photo checklist, database, phases |
