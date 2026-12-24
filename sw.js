@@ -1,6 +1,6 @@
 // Green Eye Project — offline cache.
 // Bump VERSION whenever any app file changes, so phones pick up the new version.
-const VERSION = 'gep-v39';
+const VERSION = 'gep-v40';
 const FILES = [
   './',
   './index.html',

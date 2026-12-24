@@ -204,7 +204,7 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .delbtn{background:transparent;border:1px solid rgba(255,107,91,.4);color:var(--bad);border-radius:999px;padding:13px;width:100%;font-weight:800;font-size:15px;margin-top:18px}
 
 /* bottom nav */
-nav{position:fixed;z-index:20;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 6px);height:64px;max-width:520px;margin:0 auto;padding:0 6px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.55);display:flex;
+nav{position:fixed;z-index:20;left:14px;right:14px;bottom:max(6px,calc(env(safe-area-inset-bottom) - 24px));height:64px;max-width:520px;margin:0 auto;padding:0 6px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.55);display:flex;
   background:rgba(10,15,11,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
   }
 nav button{flex:1;border:none;background:transparent;color:var(--faint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:700;position:relative}
@@ -655,14 +655,16 @@ document.addEventListener('click',e=>{
 Promise.all([fetch('data/plants_ec_ph.json').then(r=>r.json()),fetch('data/growing_conditions.json').then(r=>r.json()),fetch('data/seeds.json').then(r=>r.json()),fetch('data/calendar.json').then(r=>r.json())]).then(([a,b,c,d])=>{
   P=a;G=b;SEEDS=c;CAL=d.varieties;SRC=Object.assign({},a.sources,b.sources);applyLang();
   const back=window.ptrSaved&&window.ptrSaved();
-  if(back&&back.page){S.plant=back.plant;S.tower=back.tower;if(back.page==='plant'&&back.plant)renderPlant(back.plant);if(back.page==='tower')renderTower();go(back.page)}
+  if(back&&back.page){S.plant=back.plant;S.tower=back.tower;if(back.page==='plant'&&back.plant)renderPlant(back.plant);if(back.page==='tower')renderTower();go(back.page);
+    const fb=document.querySelector('[data-f="'+back.filter+'"]');if(fb)fb.click();
+    WAY=back.way||null;$('#q').value=back.q||'';renderHome();renderSearch()}
 });
 applyLang();go('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 <script src="ptr.js"></script>
 <script>
-window.ptrState=()=>({page:S.page,plant:S.plant,tower:S.tower});
+window.ptrState=()=>({page:S.page,plant:S.plant,tower:S.tower,filter:S.filter,way:WAY,q:document.getElementById('q').value});
 </script>
 </body>
 </html>

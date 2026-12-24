@@ -777,8 +777,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 </script>
 <script src="ptr.js"></script>
 <script>
-window.ptrState=()=>({tab:state.tab});
-{const back=window.ptrSaved&&window.ptrSaved();if(back&&back.tab)goTab(back.tab)}
+window.ptrState=()=>({tab:state.tab,nut:state.nut,range:state.range});
+{const back=window.ptrSaved&&window.ptrSaved();if(back&&back.tab){goTab(back.tab);if(back.nut)showNut(back.nut);const r=document.querySelector('#monSeg [data-r="'+back.range+'"]');if(r)r.click()}}
 </script>
 </body>
 </html>
