@@ -1,0 +1,157 @@
+{
+ "_about": "Sowing months read from the Sgaravatti packet guides published by Majama, 24 Dec 2026. Months 1-12 as [from,to].",
+ "varieties": [
+  {
+   "crop": "lettuce",
+   "en": "Lattuga Salad Bowl",
+   "ar": "خس سالاد بول أخضر",
+   "url": "https://i0.wp.com/majama-agri.com/wp-content/uploads/2026/12/VG2612-85-Guide.jpg",
+   "tray": [
+    1,
+    2
+   ],
+   "transplant": [
+    2,
+    3
+   ],
+   "direct": [
+    4,
+    6
+   ],
+   "harvest_direct": [
+    7,
+    10
+   ],
+   "harvest_tray": [
+    5,
+    7
+   ],
+   "days": 60,
+   "spacing_cm": [
+    30,
+    25
+   ]
+  },
+  {
+   "crop": "lettuce",
+   "en": "Lattuga Red Salad Bowl",
+   "ar": "خس سالاد بول أحمر",
+   "url": "https://i0.wp.com/majama-agri.com/wp-content/uploads/2026/12/VG2612-96-Guide.jpg",
+   "tray": [
+    1,
+    2
+   ],
+   "transplant": [
+    2,
+    3
+   ],
+   "direct": [
+    4,
+    6
+   ],
+   "harvest_direct": [
+    7,
+    10
+   ],
+   "harvest_tray": [
+    5,
+    7
+   ],
+   "days": 65,
+   "spacing_cm": [
+    30,
+    25
+   ]
+  },
+  {
+   "crop": "lettuce",
+   "en": "Lattuga Rossa di Trento Ubriacona",
+   "ar": "خس ترينتو الأحمر",
+   "url": "https://i0.wp.com/majama-agri.com/wp-content/uploads/2026/12/VG2612-92-Guide.jpg",
+   "tray": [
+    1,
+    2
+   ],
+   "transplant": [
+    2,
+    3
+   ],
+   "direct": [
+    4,
+    6
+   ],
+   "harvest_direct": [
+    7,
+    10
+   ],
+   "harvest_tray": [
+    5,
+    7
+   ],
+   "days": 65,
+   "spacing_cm": [
+    30,
+    25
+   ]
+  },
+  {
+   "crop": "lettuce",
+   "en": "Lattuga Grandi Laghi Brasiliana",
+   "ar": "خس آيسبرغ غراندي لاغي",
+   "url": "https://i0.wp.com/majama-agri.com/wp-content/uploads/2026/12/VG2612-87-Guide.jpg",
+   "tray": null,
+   "transplant": [
+    2,
+    4
+   ],
+   "direct": [
+    3,
+    7
+   ],
+   "harvest_direct": [
+    6,
+    10
+   ],
+   "harvest_tray": [
+    4,
+    6
+   ],
+   "days": 80,
+   "spacing_cm": [
+    30,
+    25
+   ]
+  },
+  {
+   "crop": "lettuce",
+   "en": "Lattuga Brune d’Hiver",
+   "ar": "خس شتوي برون ديفير",
+   "url": "https://i0.wp.com/majama-agri.com/wp-content/uploads/2026/12/VG2612-86-Guide.jpg",
+   "tray": [
+    8,
+    10
+   ],
+   "transplant": [
+    9,
+    11
+   ],
+   "direct": [
+    8,
+    10
+   ],
+   "harvest_direct": [
+    11,
+    1
+   ],
+   "harvest_tray": [
+    11,
+    1
+   ],
+   "days": 65,
+   "spacing_cm": [
+    30,
+    25
+   ]
+  }
+ ]
+}

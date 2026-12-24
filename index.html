@@ -96,6 +96,19 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .tile small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 .tile.soon{opacity:.55}
 
+.search{width:100%;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,16,11,.6);color:var(--white);font:600 16px inherit;font-family:inherit;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.search:focus{outline:none;border-color:var(--lime)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ways button{display:flex;align-items:center;gap:10px;height:36px;padding:0 14px;border-radius:14px;border:1px solid var(--edgeL);background:rgba(14,20,15,.6);color:var(--sage);font-size:14px;font-weight:800;text-align:start;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.ways svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.line{display:block;width:100%;border:none;background:transparent;color:var(--white);text-align:start;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:15.5px;font-weight:700;text-decoration:none}
+.line:first-child{border-top:none}
+.line small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.sheet .scrollbox{max-height:60vh;overflow-y:auto;margin-top:10px}
+.sheet .scrollbox a.line{margin:0;word-break:normal;font-size:15.5px}
+
+#p-home .btn{padding-top:8px;padding-bottom:8px;min-height:0}
+
 /* plant list (Green Eye mockup cards) */
 .plist{display:flex;flex-direction:column;gap:10px}
 .prow{display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;background:var(--card);border:1px solid var(--edge);text-align:start;color:var(--white);width:100%;
@@ -214,7 +227,7 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
 
   <!-- HOME -->
   <section class="page" id="p-home">
-    <div class="hero" style="--img:url(img/hero-home.jpg);--hh:460px">
+    <div class="hero" style="--img:url(img/hero-home.jpg);--hh:360px">
       <div class="tools"><button class="glassbtn" data-lang></button></div>
       <div class="ht">
         <div class="kick" data-t="brand"></div>
@@ -223,6 +236,21 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
       </div>
     </div>
     <div class="pad above">
+      <input class="search" id="q" type="search" autocomplete="off">
+      <div id="qres"></div>
+      <div class="ways">
+        <button data-way="hydro"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span data-t="wHydro"></span></button>
+        <button data-way="soil"><svg viewBox="0 0 24 24"><path d="M3 20h18M12 20v-8M12 12c0-4-3-5-7-5 0 4 3 5 7 5zM12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span data-t="wSoil"></span></button>
+        <button data-way="tower"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="17" rx="2"/><path d="M5 7h4M15 11h4M5 15h4M7 22h10"/></svg><span data-t="wTower"></span></button>
+        <button data-way="pot"><svg viewBox="0 0 24 24"><path d="M4 9h16M6 9l2 12h8l2-12M12 9V4"/></svg><span data-t="wPot"></span></button>
+      </div>
+      <div class="sec"><span data-t="plantNow"></span></div>
+      <div class="card" id="now"></div>
+      <div class="sec"><span data-t="myTowers"></span></div>
+      <div class="card" id="htowers"></div>
+      <div class="sec"><span data-t="myTray"></span></div>
+      <div class="card"><p class="sub" data-t="trayEmpty"></p></div>
+      <div class="sec"><span data-t="job"></span></div>
       <div class="card glass">
         <div class="today">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/></svg></div>
@@ -230,11 +258,7 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
           <button class="srow" style="width:auto;padding:0;border:none" data-src="OSU_DAILY"><span class="src">OSU</span></button>
         </div>
       </div>
-      <div class="tiles">
-        <button class="tile" data-go="plants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1"/></svg><b data-t="nPlants"></b><small id="plantCount"></small></button>
-        <button class="tile" data-go="towers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="16" rx="2"/><path d="M5 22h14M8 7H5M19 11h-3M8 14H5"/></svg><b data-t="nTowers"></b><small id="towerCount"></small></button>
-        <a class="tile" href="classic.html" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg><b data-t="classic"></b><small data-t="classicS"></small></a>
-      </div>
+      <a class="btn ghost" href="classic.html" data-t="openClassic"></a>
     </div>
   </section>
 
@@ -305,6 +329,7 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
   <button data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><span data-t="nLearn"></span></button>
 </nav>
 
+<div class="sheetbg" id="hsheet"><div class="sheet"><div class="grab"></div><h3 id="hTitle"></h3><div class="scrollbox" id="hBody"></div></div></div>
 <div class="sheetbg" id="psheet"><div class="sheet"><div class="grab"></div><h3 data-t="pickT"></h3><div class="pick" id="pick"></div><button class="btn" id="pickDone" data-t="done"></button></div></div>
 <div class="sheetbg" id="sheet"><div class="sheet"><div class="grab"></div><h3 data-t="source"></h3><p id="shTitle"></p><a id="shUrl" target="_blank" rel="noopener"></a></div></div>
 
@@ -312,6 +337,8 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
 /* ---------- words ---------- */
 const T={
  en:{
+  wHydro:'Hydroponic',wSoil:'Soil',wTower:'Tower',wPot:'Pot',plantNow:'Plant now',myTowers:'My towers',myTray:'My seed tray',job:'Today’s job',search:'Search seeds…',trayEmpty:'Nothing sown yet. Tray tracking is coming next.',
+  checked:'Only 5 lettuces checked so far. Packet dates vary with weather and height above sea level.',nothing:'Nothing to sow from the plants checked.',inTray:'seed tray',inSoil:'direct in soil',noDetail:'No planting details yet',noneFound:'No seed found',noWay:'No source yet. Nothing is listed here until a source is checked.',tray:'Seed tray',transplant:'Transplant',direct:'Direct in soil',harvest:'Harvest (direct / tray)',days:'Days to harvest',spacing:'Spacing',guide:'Open the packet guide',noTarget:'No plants yet',
   towersSub:'Each tower has its own tank, pumps and lights. Plants in one tower share the same water.',
   addTower:'+ Add a tower',tower:'Tower',empty:'Empty',growing:'Growing',
   tank:'Tank',pockets:'Pockets',plantsN:'Plants',measure:'Measure',
@@ -339,6 +366,8 @@ const T={
   rootZone:'Root zone (lettuce)',bestGrowth:'Best growth (lettuce)',general:'General hydroponics',
   source:'Source',plants:n=>n+' plants',sprNote:'Seed sown 1 cm deep.',dliNote:'Total light a plant gets in a day. We’ll turn it into hours once we know your lights.'},
  ar:{
+  wHydro:'مائية',wSoil:'تربة',wTower:'برج',wPot:'أصيص',plantNow:'ازرع الآن',myTowers:'أبراجي',myTray:'صينية البذور',job:'مهمة اليوم',search:'ابحث عن بذور…',trayEmpty:'لا شيء مزروع بعد. متابعة الصينية قريباً.',
+  checked:'تم فحص ٥ أنواع خس فقط. مواعيد المغلف تختلف حسب الطقس والارتفاع.',nothing:'لا شيء للزرع من النباتات المفحوصة.',inTray:'صينية',inSoil:'مباشرة في التربة',noDetail:'لا تفاصيل زراعة بعد',noneFound:'لا توجد بذور',noWay:'لا مصدر بعد. لا يظهر شيء هنا قبل فحص مصدر.',tray:'صينية البذور',transplant:'نقل الشتول',direct:'مباشرة في التربة',harvest:'الحصاد (مباشر / صينية)',days:'أيام حتى الحصاد',spacing:'المسافة',guide:'افتح دليل المغلف',noTarget:'لا نباتات بعد',
   towersSub:'لكل برج خزانه ومضخاته وأضواؤه. النباتات في البرج الواحد تتشارك نفس الماء.',
   addTower:'+ أضف برجاً',tower:'برج',empty:'فارغ',growing:'مزروع',
   tank:'الخزان',pockets:'الجيوب',plantsN:'النباتات',measure:'قِس',
@@ -392,8 +421,9 @@ function applyLang(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.textContent=S.lang==='ar'?'EN':'عربي');
   const h=new Date().getHours();
   $('#greet').textContent=S.lang==='ar'?(h<12?'صباح الخير، سيزا':'مساء الخير، سيزا'):(h<12?'Good morning, Siza':h<18?'Good afternoon, Siza':'Good evening, Siza');
-  if(P){$('#plantCount').textContent=t('plants')(P.plants.length);renderList();if(S.plant)renderPlant(S.plant)}
+  if(P){renderList();if(S.plant)renderPlant(S.plant)}
   renderTowers();if(S.page==='tower')renderTower();
+  $('#q').placeholder=t('search');renderHome();renderSearch();
 }
 
 function go(p){
@@ -476,6 +506,57 @@ function renderPlant(id){
 }
 
 
+/* ---------- home ---------- */
+let SEEDS=[],CAL=[];
+const MON=m=>new Date(2026,m-1,1).toLocaleString(S.lang==='ar'?'ar-LB':'en-GB',{month:'short'});
+const rng=r=>r?MON(r[0])+'–'+MON(r[1]):'—';
+const has=(r,m)=>!!r&&(r[0]<=r[1]?m>=r[0]&&m<=r[1]:m>=r[0]||m<=r[1]);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vname=v=>esc(S.lang==='ar'&&v.ar?v.ar:v.en);
+const calOf=en=>CAL.findIndex(v=>v.en===en);
+function renderHome(){
+  if(!CAL.length)return;
+  const m=new Date().getMonth()+1;
+  const block=mm=>{
+    const l=CAL.map((v,i)=>{const w=[has(v.tray,mm)?t('inTray'):'',has(v.direct,mm)?t('inSoil'):''].filter(Boolean);
+      return w.length?`<button class="line" data-cal="${i}">${vname(v)}<small>${w.join(' · ')}</small></button>`:''}).join('');
+    return `<div class="mtitle" style="margin-top:6px"><b>${new Date(2026,mm-1,1).toLocaleString(S.lang==='ar'?'ar-LB':'en-GB',{month:'long'})}</b></div>${l?`<div>${l}</div>`:`<p class="sub">${t('nothing')}</p>`}`;
+  };
+  $('#now').innerHTML=block(m)+block(m%12+1)+`<p class="sub" style="margin-top:10px">${t('checked')}</p>`;
+}
+function renderHomeTowers(){
+  $('#htowers').innerHTML=S.towers.map(x=>{const ids=Object.keys(x.plants);let d=t('noTarget');
+    if(ids.length){const ec=sharedZone(ids,'ec').zone,ph=sharedZone(ids,'ph').zone;d=`${t('plantsN')}: ${total(x)} · <bdi>EC ${ec?fmt(ec):'—'}</bdi> · <bdi>pH ${ph?fmt(ph):'—'}</bdi>`}
+    return `<button class="line" data-tower="${x.id}">${esc(x.name)}<small>${d}</small></button>`}).join('');
+}
+const norm=x=>x.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'').replace(/[أإآ]/g,'ا').replace(/ی/g,'ي').replace(/ک/g,'ك');
+function renderSearch(){
+  const q=norm($('#q').value.trim());
+  if(!q){$('#qres').innerHTML='';return}
+  const hit=SEEDS.map((s,i)=>[s,i]).filter(([s])=>norm(s.en+' '+s.ar+' '+s.crop).includes(q)).slice(0,20);
+  $('#qres').innerHTML=`<div class="card" style="margin-top:10px">${hit.length?hit.map(([s,i])=>`<button class="line" data-seed="${i}">${vname(s)}<small>${esc(s.crop)} · ${esc(s.src)}</small></button>`).join(''):`<p class="sub">${t('noneFound')}</p>`}</div>`;
+}
+function sheet(title,html){$('#hTitle').textContent=title;$('#hBody').innerHTML=html;$('#hsheet').classList.add('show')}
+function openCal(i){
+  const v=CAL[i],row=(k,x)=>`<div class="line">${t(k)}<small>${x}</small></div>`;
+  sheet(S.lang==='ar'?v.ar:v.en,row('tray',rng(v.tray))+row('transplant',rng(v.transplant))+row('direct',rng(v.direct))+row('harvest',rng(v.harvest_direct)+' / '+rng(v.harvest_tray))+row('days',v.days)+row('spacing',v.spacing_cm.join(' × ')+' cm')+`<a class="line" href="${v.url}" target="_blank" rel="noopener" style="color:var(--lime)">${t('guide')} ›</a>`);
+}
+function openWay(w){
+  const title=t({hydro:'wHydro',soil:'wSoil',tower:'wTower',pot:'wPot'}[w]);
+  if(w==='hydro')sheet(title,P.plants.map(p=>`<button class="line" data-plant="${p.id}">${name(p)}<small>EC ${p.ec.length?fmt(span(p.ec)):t('noSrc')}</small></button>`).join(''));
+  else if(w==='soil')sheet(title,CAL.map((v,i)=>`<button class="line" data-cal="${i}">${vname(v)}</button>`).join('')+`<p class="sub">${t('checked')}</p>`);
+  else sheet(title,`<p class="sub">${t('noWay')}</p>`);
+}
+$('#q').addEventListener('input',renderSearch);
+document.addEventListener('click',e=>{
+  if(e.target.id==='hsheet'){$('#hsheet').classList.remove('show');return}
+  const w=e.target.closest('[data-way]');if(w&&P){openWay(w.dataset.way);return}
+  const c=e.target.closest('[data-cal]');if(c){openCal(+c.dataset.cal);return}
+  const sd=e.target.closest('[data-seed]');if(sd){const s=SEEDS[+sd.dataset.seed],i=calOf(s.en);
+    if(i>=0)openCal(i);else sheet(S.lang==='ar'&&s.ar?s.ar:s.en,`<div class="line">${esc(s.en)}<small>${esc(s.ar)}</small></div><div class="line">${esc(s.src)}</div><p class="sub">${t('noDetail')}</p>`);return}
+  if(e.target.closest('#hsheet [data-plant]'))$('#hsheet').classList.remove('show');
+});
+
 /* ---------- towers ---------- */
 const plantById=id=>P.plants.find(p=>p.id===id);
 const img=id=>PHOTO[id]?`<img src="${PHOTO[id]}" alt="">`:`<div class="thumb">${plantById(id).en[0]}</div>`;
@@ -491,8 +572,8 @@ function sharedZone(ids,key){
   return {zone:lo<=hi?[lo,hi]:null,miss,clash};
 }
 function renderTowers(){
-  $('#towerCount').textContent=t('towersCount')(S.towers.length);
   if(!P)return;
+  renderHomeTowers();
   $('#tlist').innerHTML=S.towers.map(x=>{
     const n=total(x), ids=Object.keys(x.plants);
     return `<button class="tcard" data-tower="${x.id}"><div class="thead"><b>${x.name}</b><span class="pill ${n?'':'dim'}">${n?t('growing'):t('empty')}</span></div>
@@ -571,8 +652,8 @@ document.addEventListener('click',e=>{
   const gb=e.target.closest('[data-go]');if(gb){go(gb.dataset.go)}
 });
 
-Promise.all([fetch('data/plants_ec_ph.json').then(r=>r.json()),fetch('data/growing_conditions.json').then(r=>r.json())]).then(([a,b])=>{
-  P=a;G=b;SRC=Object.assign({},a.sources,b.sources);applyLang();
+Promise.all([fetch('data/plants_ec_ph.json').then(r=>r.json()),fetch('data/growing_conditions.json').then(r=>r.json()),fetch('data/seeds.json').then(r=>r.json()),fetch('data/calendar.json').then(r=>r.json())]).then(([a,b,c,d])=>{
+  P=a;G=b;SEEDS=c;CAL=d.varieties;SRC=Object.assign({},a.sources,b.sources);applyLang();
 });
 applyLang();go('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
