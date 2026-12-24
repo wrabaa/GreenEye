@@ -100,6 +100,7 @@ body{font-family:'Hanken Grotesk',-apple-system,'SF Pro Text','Geeza Pro','Noto 
 .search:focus{outline:none;border-color:var(--lime)}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .ways button{display:flex;align-items:center;gap:10px;height:36px;padding:0 14px;border-radius:14px;border:1px solid var(--edgeL);background:rgba(14,20,15,.6);color:var(--sage);font-size:14px;font-weight:800;text-align:start;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.ways button.on{background:rgba(183,230,75,.18);border-color:var(--lime);color:var(--white)}
 .ways svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .line{display:block;width:100%;border:none;background:transparent;color:var(--white);text-align:start;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:15.5px;font-weight:700;text-decoration:none}
 .line:first-child{border-top:none}
@@ -244,7 +245,7 @@ nav button.on:before{content:'';position:absolute;top:6px;bottom:6px;left:2px;ri
         <button data-way="tower"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="17" rx="2"/><path d="M5 7h4M15 11h4M5 15h4M7 22h10"/></svg><span data-t="wTower"></span></button>
         <button data-way="pot"><svg viewBox="0 0 24 24"><path d="M4 9h16M6 9l2 12h8l2-12M12 9V4"/></svg><span data-t="wPot"></span></button>
       </div>
-      <div class="sec"><span data-t="plantNow"></span></div>
+      <div class="sec"><span id="nowT" data-t="plantNow"></span></div>
       <div class="card" id="now"></div>
       <div class="sec"><span data-t="myTowers"></span></div>
       <div class="card" id="htowers"></div>
@@ -514,8 +515,14 @@ const has=(r,m)=>!!r&&(r[0]<=r[1]?m>=r[0]&&m<=r[1]:m>=r[0]||m<=r[1]);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const vname=v=>esc(S.lang==='ar'&&v.ar?v.ar:v.en);
 const calOf=en=>CAL.findIndex(v=>v.en===en);
+let WAY=null;
+const WAYKEY={hydro:'wHydro',soil:'wSoil',tower:'wTower',pot:'wPot'};
 function renderHome(){
-  if(!CAL.length)return;
+  if(!CAL.length||!P)return;
+  document.querySelectorAll('[data-way]').forEach(b=>{const on=b.dataset.way===WAY;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const nt=$('#nowT');nt.dataset.t=WAY?WAYKEY[WAY]:'plantNow';nt.textContent=t(nt.dataset.t);
+  if(WAY==='hydro'){$('#now').innerHTML=P.plants.map(p=>`<button class="line" data-plant="${p.id}">${name(p)}<small><bdi>EC ${p.ec.length?fmt(span(p.ec)):t('noSrc')}</bdi></small></button>`).join('');return}
+  if(WAY==='tower'||WAY==='pot'){$('#now').innerHTML=`<p class="sub">${t('noWay')}</p>`;return}
   const m=new Date().getMonth()+1;
   const block=mm=>{
     const l=CAL.map((v,i)=>{const w=[has(v.tray,mm)?t('inTray'):'',has(v.direct,mm)?t('inSoil'):''].filter(Boolean);
@@ -541,20 +548,13 @@ function openCal(i){
   const v=CAL[i],row=(k,x)=>`<div class="line">${t(k)}<small>${x}</small></div>`;
   sheet(S.lang==='ar'?v.ar:v.en,row('tray',rng(v.tray))+row('transplant',rng(v.transplant))+row('direct',rng(v.direct))+row('harvest',rng(v.harvest_direct)+' / '+rng(v.harvest_tray))+row('days',v.days)+row('spacing',v.spacing_cm.join(' × ')+' cm')+`<a class="line" href="${v.url}" target="_blank" rel="noopener" style="color:var(--lime)">${t('guide')} ›</a>`);
 }
-function openWay(w){
-  const title=t({hydro:'wHydro',soil:'wSoil',tower:'wTower',pot:'wPot'}[w]);
-  if(w==='hydro')sheet(title,P.plants.map(p=>`<button class="line" data-plant="${p.id}">${name(p)}<small>EC ${p.ec.length?fmt(span(p.ec)):t('noSrc')}</small></button>`).join(''));
-  else if(w==='soil')sheet(title,CAL.map((v,i)=>`<button class="line" data-cal="${i}">${vname(v)}</button>`).join('')+`<p class="sub">${t('checked')}</p>`);
-  else sheet(title,`<p class="sub">${t('noWay')}</p>`);
-}
 $('#q').addEventListener('input',renderSearch);
 document.addEventListener('click',e=>{
   if(e.target.id==='hsheet'){$('#hsheet').classList.remove('show');return}
-  const w=e.target.closest('[data-way]');if(w&&P){openWay(w.dataset.way);return}
+  const w=e.target.closest('[data-way]');if(w&&P){WAY=WAY===w.dataset.way?null:w.dataset.way;renderHome();return}
   const c=e.target.closest('[data-cal]');if(c){openCal(+c.dataset.cal);return}
   const sd=e.target.closest('[data-seed]');if(sd){const s=SEEDS[+sd.dataset.seed],i=calOf(s.en);
     if(i>=0)openCal(i);else sheet(S.lang==='ar'&&s.ar?s.ar:s.en,`<div class="line">${esc(s.en)}<small>${esc(s.ar)}</small></div><div class="line">${esc(s.src)}</div><p class="sub">${t('noDetail')}</p>`);return}
-  if(e.target.closest('#hsheet [data-plant]'))$('#hsheet').classList.remove('show');
 });
 
 /* ---------- towers ---------- */
@@ -654,9 +654,15 @@ document.addEventListener('click',e=>{
 
 Promise.all([fetch('data/plants_ec_ph.json').then(r=>r.json()),fetch('data/growing_conditions.json').then(r=>r.json()),fetch('data/seeds.json').then(r=>r.json()),fetch('data/calendar.json').then(r=>r.json())]).then(([a,b,c,d])=>{
   P=a;G=b;SEEDS=c;CAL=d.varieties;SRC=Object.assign({},a.sources,b.sources);applyLang();
+  const back=window.ptrSaved&&window.ptrSaved();
+  if(back&&back.page){S.plant=back.plant;S.tower=back.tower;if(back.page==='plant'&&back.plant)renderPlant(back.plant);if(back.page==='tower')renderTower();go(back.page)}
 });
 applyLang();go('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+<script src="ptr.js"></script>
+<script>
+window.ptrState=()=>({page:S.page,plant:S.plant,tower:S.tower});
 </script>
 </body>
 </html>

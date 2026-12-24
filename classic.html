@@ -775,5 +775,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
 </script>
+<script src="ptr.js"></script>
+<script>
+window.ptrState=()=>({tab:state.tab});
+{const back=window.ptrSaved&&window.ptrSaved();if(back&&back.tab)goTab(back.tab)}
+</script>
 </body>
 </html>
