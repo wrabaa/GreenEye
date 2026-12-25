@@ -1,16 +1,23 @@
 // Leafly offline: saves every app file on the phone. The list below is written by tools/offline.py, do not edit it.
 const FILES=/* FILES */{
-"clips/firstpage.jpg": "251c79ac46db7c04175a6eb85fceb0063c571bc22874eec207b32c07c86d940c",
-"clips/firstpage.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
+"animation/home.mp4": "7fe708a54cb817265481781b5cce9c93c36b98294b8f68bd9e91dc5883fe4a25",
+"animation/intro.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
+"animation/methods.mp4": "68c6f69135a23d7877c0323a129170d45782cedfc2c15dfed70651787c664763",
+"animation/my-towers.mp4": "db2a0357a01b33630fe7c12cc1c903884f1b5ae9018686fbe1fae52526d235f3",
+"animation/plants.mp4": "17ca29df1c3c18321576f87ef3dd4c5ba9fcd1c615cbfaf8b06a7445dd516d80",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "aa674baaf380805fea9d1c8a207aa5c6709be15ba196920dbf11260fb5924f13",
-"icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
-"icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
-"images/home-forest.jpg": "dd362b17e9a04c8bd4dfa3ecff220914701215ed90f130c3ea3b0ba880f38735",
+"home.html": "544f1a926a83be7b17d79b44131dbc6175d04ec64c83b731de1afbcd79b1d2c0",
+"images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
+"images/icon-apple.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
+"images/icon.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
 "images/intro-soil.webp": "52ad6a09cb730d7b9bce2fdbef140fd2d7ccd0f3b27e93624891e91c3dd8a0fc",
+"images/intro.jpg": "251c79ac46db7c04175a6eb85fceb0063c571bc22874eec207b32c07c86d940c",
 "images/leaves.webp": "5cd2c976c5e90eba49c7c23cc07b9184386822b72f68cb5854cfeb61cdb817d0",
-"index.html": "0ac29323ce66cca67aea2d463692f3c98fd38f3169e74b4bda5b639254fbbb60",
+"images/methods.jpg": "e3aa44d60b94c22400e23ce29fc2743074f4c559139570fea4d08cbb5577f783",
+"images/my-towers.jpg": "47935715d691771c697df65b077ba655bd8a431e84f2d3184f077fae99d72cf5",
+"images/plants.jpg": "5d906bfa388e9addd5a2d9c26a219f40afe3011bfbf85b2be6cb8937ad0e9be5",
+"index.html": "b336c98479704a082533e735f79a53269b9bf241015787e843d7ac7394506e47",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;

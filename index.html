@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leafly">
 <meta name="theme-color" content="#051F20">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="images/icon-apple.png">
+<link rel="icon" type="image/png" href="images/icon.png">
 <title>Leafly</title>
 <style>
 /* Leafly colours, dark to light */
@@ -34,7 +34,7 @@ body{transition:opacity .3s}
 </head>
 <body>
 <!-- Plays once (5 s), rests on the grown plant 1 s, then opens the app by itself. A tap opens it sooner. -->
-<video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
+<video id="clip" src="animation/intro.mp4" poster="images/intro.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
 <img id="soil" src="images/intro-soil.webp" alt=""><div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
 const clip=document.getElementById('clip');
@@ -46,9 +46,9 @@ document.addEventListener('click',enter);
 timer=setTimeout(enter,INTRO+1500);
 clip.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(enter,INTRO)},{once:true});
 // Get page one ready while the clip plays
-addEventListener('load',()=>['home-forest.jpg','leaves.webp'].forEach(f=>new Image().src='images/'+f));
+addEventListener('load',()=>['home.jpg','leaves.webp'].forEach(f=>new Image().src='images/'+f));
 // If the saved clip will not play as a stream, load it whole and try once more.
-clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('clips/firstpage.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
+clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('animation/intro.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
 </script>
 <script src="offline.js"></script>
 </body>

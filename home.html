@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leafly">
 <meta name="theme-color" content="#051F20">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="images/icon-apple.png">
 <title>Leafly</title>
 <style>
 /* Leafly colours, dark to light */
@@ -15,8 +15,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.app,html.app body{height:100vh;overflow:visible}
-/* The background picture: Siza's misty forest. Darkest Leafly green at the bottom, fading up into the picture */
-#bg{position:fixed;left:0;top:0;width:calc(100vw + 48px);transition:transform .45s cubic-bezier(.25,.8,.3,1);height:100vh;height:100lvh;background:linear-gradient(to top,#051F20 0,#051F20 12%,rgba(5,31,32,.93) 24%,rgba(5,31,32,.76) 36%,rgba(5,31,32,.5) 47%,rgba(5,31,32,.22) 57%,rgba(5,31,32,0) 68%),var(--g1) url(images/home-forest.jpg) top center/cover;animation:in .6s ease-out}
+/* Behind everything: one plain colour, with the wet leaves behind the menu */
+#bg{position:fixed;left:0;top:0;width:calc(100vw + 48px);height:100vh;height:100lvh;transition:transform .45s cubic-bezier(.25,.8,.3,1)}
 @keyframes in{from{opacity:0}}
 /* Settings: the glass bubble, top right */
 #set{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:52px;height:52px;animation:in .6s ease-out}
@@ -27,9 +27,13 @@ html.app,html.app body{height:100vh;overflow:visible}
 /* The pages sit side by side and follow the finger. Example pages for now: only a name and a number */
 #track{position:fixed;inset:0;display:flex;transition:transform .45s cubic-bezier(.25,.8,.3,1);will-change:transform}
 #track.drag,#bg.drag{transition:none}
-#track section{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34vh 24px 0;text-align:center;color:var(--g6)}
-h1{margin:0;font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-section p{margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
+/* Each page: its own clip on top, 35% of the screen, edge to edge, melting into the background. The content starts at 25%. */
+#track section{position:relative;flex:0 0 100%;padding:25vh 24px 0;padding-top:25lvh;text-align:center;color:var(--g6)}
+.top{position:absolute;left:0;top:0;width:100%;height:35vh;height:35lvh;overflow:hidden}
+.top video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.top:after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(rgba(5,31,32,.3),rgba(5,31,32,0) 22%,rgba(5,31,32,0) 40%,rgba(5,31,32,.32) 58%,rgba(5,31,32,.74) 76%,rgba(5,31,32,.95) 91%,#051F20)}
+h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
 /* The menu in the card style: soft blur, thin silver edge, pale circle with the icon, small words beside it */
 #menu{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,calc(env(safe-area-inset-bottom) + 2px));width:min(calc(100vw - 28px),372px);height:54px;display:flex;gap:5px;animation:in .6s ease-out}
 .pill:before{content:"";position:absolute;inset:0;border-radius:27px;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(3,12,10,.22) 55%,rgba(255,255,255,.04));-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26),inset 0 -5px 10px -5px rgba(235,245,235,.34),0 10px 26px -10px rgba(0,8,6,.6)}
@@ -55,14 +59,23 @@ button:active svg{transform:scale(.85)}
 <script>
 const $=i=>document.getElementById(i);
 const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Methods','M0-5C-3-7.500-6-7.500-9-7V6C-6 5.500-3 5.500 0 8 3 5.500 6 5.500 9 6V-7C6-7.500 3-7.500 0-5ZM0-5V8'],['My Towers','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
+const CLIPS=['home','plants','methods','my-towers'];
 let page=0;
 PAGES.forEach((p,i)=>{
   $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${p[0].replace(' ','\n')}</span></button>`);
-  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}"><h1>${p[0]}</h1><p>${i<4?`Example page ${i+1} of 4`:'Example search page'}</p></section>`);
+  const f=CLIPS[i];
+  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${i<4?`Example page ${i+1} of 4`:'Example search page'}</p></section>`);
 });
 const tabs=[...$('menu').children],views=[...$('track').children];
 function place(dx){$('track').style.transform=`translateX(calc(${-page*100}% + ${dx}px))`;$('bg').style.transform=`translateX(${Math.max(-48,Math.min(0,-page*12+dx*.03))}px)`}
-function go(i){page=Math.max(0,Math.min(PAGES.length-1,i));tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0)}
+// Only the open page's clip runs. On Home the sprout grows once, then only the last quiet part repeats.
+const films=views.map(v=>v.querySelector('video')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+films.forEach((v,i)=>{if(!v)return;const from=i===0?110/30:0;if(from)v.addEventListener('ended',()=>{v.currentTime=from;if(i===page)v.play().catch(()=>{})});else v.loop=true;
+  v.addEventListener('error',()=>{if(v.src.startsWith('blob:'))return;fetch(v.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);play()}).catch(()=>{})})});
+function play(){films.forEach((v,k)=>{if(!v)return;if(k===page&&!still&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
+document.addEventListener('visibilitychange',play);
+addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips until the first touch
+function go(i){page=Math.max(0,Math.min(PAGES.length-1,i));tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 // Swipe: the page follows the finger. The four pages swipe; Search opens by tap, and swiping back leaves it.
 let x0,y0,t0,dx=0,way='';

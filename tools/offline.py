@@ -6,8 +6,10 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(root)
 names = subprocess.check_output(['git', 'ls-files', '-z', '-co', '--exclude-standard'], text=True).split('\0')
 skip = re.compile(r'^(sw\.js$|tools/|\.|.*(LICENSE.*|\.md|\.txt|\.DS_Store)$)')
+# Kept on GitHub but not used in the app yet, so not saved on the phone. Remove a name from here when a page uses it.
+waiting = {'animation/ph.mp4', 'animation/nutrient.mp4'}
 files = {n: hashlib.sha256(open(n, 'rb').read()).hexdigest() for n in sorted(names)
-         if n and os.path.isfile(n) and not skip.match(n)}
+         if n and os.path.isfile(n) and not skip.match(n) and n not in waiting}
 s = open('sw.js', encoding='utf-8').read()
 s = re.sub(r'(/\* FILES \*/).*?(/\* END \*/)', lambda m: m[1] + json.dumps(files, indent=0, ensure_ascii=False) + m[2], s, flags=re.S)
 open('sw.js', 'w', encoding='utf-8').write(s)
