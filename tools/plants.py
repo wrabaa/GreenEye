@@ -2,12 +2,11 @@
 """The guard of the plant data. It runs by itself on each commit, or by hand: python3 tools/plants.py
 - No source, no number: a value with a number must name a source from data/sources.json, or the commit stops.
 - Every picture and every details file must carry the id of a plant in data/plants.json.
-- It marks in data/plants.json what each plant has: i = small picture, w = new picture with roots, r = its page is ready."""
+- It marks in data/plants.json what each plant has: i = its picture, r = its page is ready."""
 import json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 load = lambda f: json.load(open(f, encoding='utf-8'))
 ids = lambda d, end: {f[:-len(end)] for f in os.listdir(d) if f.endswith(end)} if os.path.isdir(d) else set()
-OLD = {'basil-italian'}  # still the old picture in a pot: remove the name when the new one with roots comes
 plants, sources, bad = load('data/plants.json'), load('data/sources.json'), []
 names = [p['id'] for p in plants]
 big, small, details = ids('images/plants', '.webp'), ids('images/plants/small', '.webp'), ids('data/details', '.json')
@@ -41,7 +40,6 @@ for p in plants:
     for k in 'iwr': p.pop(k, None)
     n = p['id']
     if n in small: p['i'] = 1
-    if n in big and n not in OLD: p['w'] = 1
     if n in details and n in big: p['r'] = 1
 new = json.dumps(plants, ensure_ascii=False, separators=(',', ':'))
 if new != open('data/plants.json', encoding='utf-8').read(): open('data/plants.json', 'w', encoding='utf-8').write(new)
