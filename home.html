@@ -21,6 +21,7 @@ html.app,html.app body{height:100vh;overflow:visible}
 @keyframes in{from{opacity:0}}
 /* Settings: the glass bubble, top right */
 #set{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:52px;height:52px;animation:in .6s ease-out}
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}
 @font-face{font-family:Tight;src:url(fonts/inter-tight-300.woff2)}
 #set svg{width:20px;height:20px}
 /* Dark wet leaves along the bottom, so the glass has something to melt */
@@ -33,7 +34,7 @@ html.app,html.app body{height:100vh;overflow:visible}
 .top{position:absolute;left:0;top:5vh;top:5lvh;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);width:100%;height:35vh;height:35lvh;overflow:hidden}
 .top video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .top video[src*=earthworm]{transform:translateY(-13%)} /* he walks low, under the title */
-h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);color:rgba(218,241,222,.86);font:400 44px/1.02 Heavy,system-ui,sans-serif;letter-spacing:-.5px;text-transform:uppercase} /* the same as LEAFLY in the intro */
 section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
 /* The Plants page: a list with pictures and a search bar. It scrolls up under the clip. */
 .scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px))}
