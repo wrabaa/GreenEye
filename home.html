@@ -19,9 +19,10 @@ html.app,html.app body{height:100vh;overflow:visible}
 #bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;background:linear-gradient(to top,#051F20 0,#051F20 12%,rgba(5,31,32,.93) 24%,rgba(5,31,32,.76) 36%,rgba(5,31,32,.5) 47%,rgba(5,31,32,.22) 57%,rgba(5,31,32,0) 68%),var(--g1) url(images/home-forest.jpg) top center/cover;animation:in .6s ease-out}
 @keyframes in{from{opacity:0}}
 /* Settings: the glass bubble, top right */
-#set{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:66px;height:66px;animation:in .6s ease-out}
+#set{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:52px;height:52px;animation:in .6s ease-out}
 /* The menu: the capsule from the intro lying down, so the soil has slid to one end, with the young plant.
    The picture is 358 x 66; the icons sit in the clear glass beside the soil. */
+#set svg{width:20px;height:20px}
 #menu{position:fixed;left:50%;margin-left:-179px;bottom:max(16px,calc(env(safe-area-inset-bottom) + 2px));width:358px;height:66px;padding:0 0 0 9px;display:flex;align-items:center;animation:in .6s ease-out}
 .glass:before{content:"";position:absolute;inset:0;border-radius:33px;background:linear-gradient(rgba(3,16,14,.2),rgba(218,241,222,.06) 45%,rgba(3,16,14,.3));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 14px 26px -10px rgba(0,8,6,.7),inset 0 0 12px rgba(3,16,14,.3)}
 .glass>img{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
