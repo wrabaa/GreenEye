@@ -2,23 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Green Eye">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#050906">
+<meta name="theme-color" content="#07110B">
 <title>Green Eye</title>
 <style>
 html,body{margin:0;height:100%;background:#07110B;overflow:hidden}
-.splash{position:fixed;inset:0;background:url(splash.jpg) center 42%/cover no-repeat}
+#clip{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+#clip.on{opacity:1}
+#name{position:fixed;inset:0;margin:0;display:grid;place-items:center;color:#E8E9D9;font:500 30px/1.2 -apple-system,system-ui,sans-serif;transition:opacity .8s}
+#name.off{opacity:0}
 </style>
 </head>
 <body>
-<div class="splash" role="img" aria-label="Green Eye"></div>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<h1 id="name">Green Eye</h1>
+<!-- The first page clip: clips/home.mp4 -->
+<video id="clip" src="clips/home.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<script>
+const clip=document.getElementById('clip'),nameEl=document.getElementById('name');
+clip.addEventListener('playing',()=>{clip.classList.add('on');nameEl.classList.add('off')});
+// iPhone Low Power Mode blocks autoplay: the first tap starts the clip.
+document.addEventListener('click',()=>{if(clip.paused)clip.play().catch(()=>{})});
+// Remove the old app's offline copy. Only Green Eye's own: other apps share this address.
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(new URL(r.scope).pathname.startsWith('/GreenEye/'))r.unregister()}));
+if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>{if(k.startsWith('gep-'))caches.delete(k)}));
+</script>
 </body>
 </html>
