@@ -4,14 +4,13 @@ const FILES=/* FILES */{
 "clips/firstpage.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
+"home.html": "ada32138b65a5d17c641c1d8c6cefe7937f34132b17648926e2d0d19120172c8",
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
-"images/home-waterfall.jpg": "4fa7c1e2f1d6cce6e510bd1deba03bb304a8c5a2a4e1afdb934eddaa86f53516",
-"images/plant-capsule.jpg": "4b8f6c2e4be8749f1856a1f444dd885e061ff5113a833cc86ca1dac3dfbce630",
-"index.html": "55486447e8ff42857b7709937956c560e17d9a0de1306097b2cff6ed9d384858",
-"menu.html": "7b95945674f3a7958dd4cbcdb18c6fe3abfb1a12cb6816aa2938e5ee2b145dae",
-"menu2.html": "6fc619f7fa9e3aa301dab5f128d27270b0f99945f58a2111b2bf9aea3b091c98",
-"offline.js": "3b27ef8e41cd1e14666767c9a14a13983f6cc59595a31e22331c1b075a8e1e04"
+"images/glass-pill.webp": "a44e9453ad29dbe779c6deb92786431a2ec14f12c7a6ae48617ae59bbb1007dc",
+"images/glass-round.webp": "b4a11a92c5a4b15f1bf6c14cb1324aacab4d0550ffe883badc7ce616fa5880c7",
+"index.html": "2d26476e0da95a2c28c15f5e390aeff71e9e723e008d871c1f9d2e2020448e52",
+"offline.js": "420847bb2dfff9bacc317fa953f7011503028c0101fbae8c125a696b3abedb15"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
 const key=n=>BASE+n+'?v='+FILES[n].slice(0,16);

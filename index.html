@@ -29,13 +29,14 @@ html.app,html.app body{height:100vh;overflow:visible}
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
-<!-- Plays once, then rests on the grown plant. Tap to play again. -->
+<!-- Plays once, then rests on the grown plant. Tap to open the app. -->
 <video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
 <div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
 const clip=document.getElementById('clip');
-// Tap: starts the clip if iPhone Low Power Mode blocked it, or plays it again once it has ended.
-document.addEventListener('click',()=>{if(clip.paused)clip.play().catch(()=>{})});
+// Tap: opens the app. If iPhone Low Power Mode blocked the clip, the first tap plays it instead.
+let started=false;clip.addEventListener('playing',()=>started=true);clip.addEventListener('error',()=>started=true);
+document.addEventListener('click',()=>{if(started)location.href='home.html';else clip.play().catch(()=>{location.href='home.html'})});
 // If the saved clip will not play as a stream, load it whole and try once more.
 clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('clips/firstpage.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
 </script>
