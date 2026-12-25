@@ -7,7 +7,7 @@ os.chdir(root)
 names = subprocess.check_output(['git', 'ls-files', '-z', '-co', '--exclude-standard'], text=True).split('\0')
 skip = re.compile(r'^(sw\.js$|tools/|\.|.*(LICENSE.*|\.md|\.txt|\.DS_Store)$)')
 # Kept on GitHub but not used in the app yet, so not saved on the phone. Write names like 'animation/ph.mp4' here, and remove them when a page uses them.
-waiting = {'plant.html', 'images/plants/tomato.webp', 'images/plants/basil.webp'}
+waiting = {'plant.html', 'images/plants/tomato-round.webp', 'images/plants/basil.webp'}
 files = {n: hashlib.sha256(open(n, 'rb').read()).hexdigest() for n in sorted(names)
          if n and os.path.isfile(n) and not skip.match(n) and n not in waiting}
 s = open('sw.js', encoding='utf-8').read()
