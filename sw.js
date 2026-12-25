@@ -4,7 +4,7 @@ const FILES=/* FILES */{
 "clips/firstpage.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "84371512bc8e703d9b78c293294d609b7b57524794d4130e702f71bd97dcbeac",
+"home.html": "a5d9b1a8c3a0fe1495644f2005b45cdcece9447558ba06ec533d723d54a0901d",
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
 "images/home-forest.jpg": "dd362b17e9a04c8bd4dfa3ecff220914701215ed90f130c3ea3b0ba880f38735",
