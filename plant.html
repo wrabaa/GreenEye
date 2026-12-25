@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#051F20"><title>Leafly plants</title>
+<!-- The approved design of the plant page (25 Dec 2026). Not linked from the app yet; tomato and basil are the first two. -->
+<style>
+:root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE;--sun:#E9B44C}
+@font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--g1);color:var(--g6);font:300 16px/1.45 Tight,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+/* sideways: another plant. up: its details */
+#plants{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 auto;max-width:430px}
+#plants::-webkit-scrollbar,.plant::-webkit-scrollbar{display:none}
+.plant{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none;position:relative}
+.glass{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(226,236,226,.2),inset 0 0 12px rgba(226,240,226,.08),0 14px 30px -14px rgba(0,8,6,.7)}
+/* first view */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(75% 42% at 42% 40%,#1d4a3c,rgba(5,31,32,0))}
+.hero img{position:absolute;left:-10%;bottom:27%;width:96%;-webkit-mask:linear-gradient(#000 70%,transparent 98%);mask:linear-gradient(#000 70%,transparent 98%)}
+.facts{position:absolute;right:16px;top:14.5%;display:grid;gap:11px}
+  .fact{width:92px;height:82px;border-radius:26px;display:grid;place-content:center;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fact small{display:block;font-size:12px;line-height:1.25;color:#A9C9B2}
+.fact b{font-weight:300;font-size:21px;line-height:1.2;white-space:nowrap}
+.name{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 84px)}
+h1{margin:0;font-weight:300;font-size:50px;line-height:1;letter-spacing:-.01em}
+.ar{font:400 24px/1.4 "Geeza Pro","Noto Naskh Arabic",system-ui;color:var(--g5)}
+.name p{margin:8px 0 0;color:#B9D3C0;max-width:30ch}
+.up{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:13px;color:#A9C9B2}
+.up svg{display:block;margin:0 auto 2px;animation:up 2.2s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-6px)}}
+#dots{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 30px);display:flex;gap:7px}
+#dots i{width:7px;height:7px;border-radius:9px;background:rgba(218,241,222,.3);transition:.3s}#dots i.on{width:22px;background:var(--g6)}
+/* sections */
+.block{padding:34px 20px 0}
+h2{margin:0 0 14px;font-weight:300;font-size:28px;line-height:1.15}
+.wheel{padding:16px;border-radius:34px}
+.wheel svg{display:block;width:100%;max-width:330px;margin:0 auto}
+.key{display:grid;gap:1px;margin:8px 4px 0}
+.key button{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;min-height:44px;text-align:left;border-bottom:1px solid rgba(218,241,222,.1)}
+.key button:last-child{border:0}.key i{width:12px;height:12px;border-radius:9px}
+/* the life line, to scale */
+.life{display:flex;height:44px;border-radius:22px;overflow:hidden}
+.life span{display:grid;place-content:center;text-align:center;font-size:13px;line-height:1.2;color:#051F20;min-width:0}
+.ticks{position:relative;height:40px;font-size:13px;color:#A9C9B2}
+.ticks span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.lk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#C6DECC}.lk i{display:inline-block;width:10px;height:10px;border-radius:9px;margin-right:6px}
+/* the journey: a stem that grows while you scroll */
+.road{position:relative;padding:4px 16px 120px 74px}
+.road>svg{position:absolute;left:0;top:0;width:74px;height:100%;overflow:visible}
+.step{position:relative;border-radius:30px;padding:18px 18px 16px;margin-top:20px}
+.step h3{margin:0 0 4px;font-weight:300;font-size:23px;line-height:1.2}
+.step p{margin:6px 0 0;color:#C6DECC}
+.node{position:absolute;left:-62px;top:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#133a33;box-shadow:inset 0 0 0 1px rgba(226,236,226,.3);transition:background .5s,color .5s;color:#8EB69B}
+.step.on .node{background:var(--g6);color:#0B2B26}
+.node svg,.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;min-height:46px;text-align:left;border-top:1px solid rgba(218,241,222,.1);color:#B9D3C0}
+.row b{font-weight:300;font-size:18px;color:var(--g6);text-align:right}
+.step h3+.row{margin-top:8px}
+.no b{color:#8EB69B;font-size:15px}
+.dis{display:inline-block;margin-top:8px;padding:3px 11px;border-radius:20px;font-size:13px;color:#F3CF86;box-shadow:inset 0 0 0 1px rgba(233,180,76,.5)}
+.fig{display:block;width:100%;margin:10px 0 4px}
+.fig text{font:300 12.5px Tight,system-ui,sans-serif;fill:#B9D3C0}.fig .big{fill:#DAF1DE;font-size:15px}
+details summary{list-style:none;min-height:46px;display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid rgba(218,241,222,.1);margin-top:8px;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;color:#C6DECC}details ul{list-style:none;margin:0;padding:0}
+.bad{padding:10px 0;border-top:1px solid rgba(218,241,222,.1)}.bad b{font-weight:300;font-size:18px;color:var(--g6)}
+.end{margin:0 20px;padding:0 0 calc(env(safe-area-inset-bottom) + 40px);color:#A9C9B2;font-size:14px}
+/* where a number comes from */
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;margin:0 auto;border:0;padding:24px 22px calc(env(safe-area-inset-bottom) + 26px);border-radius:32px 32px 0 0;background:#10332d;color:var(--g6);box-shadow:inset 0 1px 0 rgba(226,236,226,.3)}
+dialog::backdrop{background:rgba(2,14,14,.6)}
+dialog h4{margin:0 0 10px;font-weight:300;font-size:22px}dialog a{display:block;padding:12px 0;color:var(--g6);text-underline-offset:4px;border-top:1px solid rgba(218,241,222,.14)}
+dialog button{margin-top:14px;width:100%;height:50px;border-radius:25px;background:var(--g6);color:#051F20}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="plants"></main><div id="dots" aria-hidden="true"></div>
+<dialog id="src"><h4></h4><div></div><button>Close</button></dialog>
+<script>
+const SRC={S:['Sgaravatti seed booklet (Italian months)','https://cdn.shopify.com/s/files/1/0226/9351/1248/files/Libretto-Sementi-Orto.pdf'],
+UT:['Utah State University: growing tomatoes','https://extension.usu.edu/yardandgarden/research/tomatoes-in-the-garden'],
+UB:['Utah State University: growing basil','https://extension.usu.edu/yardandgarden/research/basil-in-the-garden'],
+OR:['Oregon State University: seed germination temperatures','https://extension.oregonstate.edu/catalog/soil-temperature-conditions-vegetable-seed-germination'],
+OK:['Oklahoma State University: EC and pH guide','https://extension.okstate.edu/fact-sheets/electrical-conductivity-and-ph-guide-for-hydroponics.html'],
+HE:['Hydro Experts, supplier, Australia','https://hydroexperts.com.au/buying/resource-library/nominal-ec-and-ph-values-for-hydroponic-crops'],
+MS:['Michigan State University: light targets','https://www.canr.msu.edu/floriculture/uploads/files/dli%20requirements.pdf'],
+MN:['University of Minnesota: growing basil','https://extension.umn.edu/vegetables/growing-basil'],
+CL:['Clemson University: basil','https://hgic.clemson.edu/factsheet/basil/']};
+const TYPES={"Tomato": [["Pink Tomato", "بندورة زهرية"], ["Pomodoro Ace 55 VF", "٥٥ بندورة إيس"], ["Pomodoro Ciliegia", "بندورة كرزية"], ["Pomodoro Cuor di Bue", "بندورة قلب العجل"], ["Pomodoro Marmande", "بندورة مارماند"], ["Pomodoro Money Maker", ""], ["Pomodoro Principe Borghese", "بندورة برينشيبي بورغيزي"], ["Pomodoro Red Pear Sel. Gransasso", "بندورة إجاصية حمراء غران ساسو"], ["Pomodoro Rio Grande", "بندورة ريو غراندي"], ["Pomodoro Roma VF", "بندورة روما"], ["Pomodoro S. Marzano Nano", "بندورة سان مارزانو قزمة"], ["Tomato Beybito", "بندورة كرزية"], ["Tomato Da Terrazzo", "بندورة شلل"], ["Tomato Fiorentino", "بندورة مفعوصة"], ["Tomato Gartenperle", "بندورة غارتنبرله"], ["Tomato Marglobe", "بندورة"], ["Tomato Pantano", "بندورة جبلية"], ["Tomato Principe", "بندورة عنقودیة"], ["Tomato Red Pearl", "بندورة بشكل اجاص"], ["Tomato Saint Pierre", "بندورة سان بيار"]], "Basil": [["Basil", "حبق"], ["Basil Greco", "حبق ناعم"], ["Basil Medium", "حبق وسط"], ["Basil Napoletano", "حبق كبیر"], ["Basil Red", "حبق احمر"], ["Basilico Fine Alto", "حبق ناعم طويل"], ["Basilico Greco Compatto", "حبق يوناني صغير الأوراق"], ["Basilico Italiano Comune Sel. Etruria", "حبق إيطالي إتروريا"], ["Basilico Napoletano Bolloso", "حبق نابولي مجّع د الأوراق"], ["Basilico Toscano", "حبق توسكانو"], ["Basilico Violetto", "حبق بنفسجي"], ["Purple Basil", "حبق بنفسجي"]]};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const IC={bag:'M-6-9H6L8 9H-8ZM-6-5H6M0 5V1M0 1C-3 1-4-1-4-2-2-2 0-1 0 1ZM0 1C3 1 4-1 4-2 2-2 0-1 0 1Z',sow:'M-9 3C-5 1 5 1 9 3M-9 8H9M0-9V-3M-3-5L0-2 3-5',sprout:'M0 9V-1M0-1C-5-1-8-4-8-8-3-8 0-5 0-1ZM0 2C0-2 3-5 8-5 8-1 5 2 0 2Z',move:'M-7 1H7L5 9H-5ZM0 1V-6M-3-6C-3-8-1-9 0-9 1-9 3-8 3-6 3-5 1-4 0-4-1-4-3-5-3-6Z',grow:'M0-9C4-4 6-1 6 3A6 6 0 0 1-6 3C-6-1-4-4 0-9Z',bad:'M0-4V9M-5 3C-5-2-3-5 0-5 3-5 5-2 5 3 5 7 3 9 0 9-3 9-5 7-5 3ZM-5 0L-9-2M5 0L9-2M-5 5L-9 7M5 5L9 7M-2-5L-4-9M2-5L4-9',pick:'M-9-1H9L6 9H-6ZM-6-1C-6-6-3-9 0-9 3-9 6-6 6-1',eat:'M-6-9V-3C-6-1-3-1-3-3V-9M-4.5-2V9M5 9V-9C2-8 1-4 2 1H5'};
+const P=[{id:'tomato',en:'Tomato',ar:'بندورة',say:'A warm lover. Seed tray at the end of winter, fruit in summer.',
+ facts:[['Sprouts','6-8 days','OR'],['Ready','60-70 days','S','Counted after moving it outside','days outside'],['Sun','Full','UT'],['Space','50 cm','S']],
+ cal:[['Sow in a tray',2,3,'#DAF1DE','S'],['Sow outside',4,5,'#8EB69B','S'],['Move outside',4,5,'#4F9C8C','S','Counted: 60 days after the tray'],['Harvest',6,8,'#E9B44C','S','Counted: 60 to 70 days after moving']],
+ life:[['Sprout',8,'#DAF1DE'],['Young plant in the tray',52,'#8EB69B'],['Growing outside',70,'#E9B44C']],ticks:[[0,'Seed'],[60,'Day 60'],[130,'Ready, day 120-130']],
+ steps:[
+ ['bag','The bag',{types:'Tomato'},[['Seeds in 1 gram','350','S'],['Where','Majama Agri','']]],
+ ['sow','Sow',{depth:1},[['How deep','1 to 1.3 cm','S,UT'],['In a tray','Feb - Mar','S'],['Outside','Apr - May','S']],'Cover the seed and keep the soil damp.'],
+ ['sprout','Sprout',{temp:[10,16,29,35]},[['At 25 °C','6 days','OR'],['At 20 °C','8 days','OR']],'Then keep it a bit cooler, 18 to 21 °C, with 14 to 16 hours of lamp.','UT'],
+ ['move','Move it outside',{space:[50,60]},[['When','60 days after sowing','S'],['Size','15-25 cm, 5-7 leaves','UT'],['Soil warmer than','16 °C','UT'],['Space','50 to 60 cm','S,UT']]],
+ ['grow','Grow',{range:[['pH',5,7.5,[[6,6.5,'Oklahoma State'],[5.5,6.5,'Hydro Experts']]],['EC, for towers',0,5,[[2,4,'Oklahoma State'],[2.2,2.8,'Hydro Experts']]]],s:'OK,HE'},[['Water, in soil','2.5-5 cm a week','UT'],['Food, in soil','Week 4 and week 8','UT'],['Lamp light, a day','15 mol or more','MS']],'Flowers fall when the night is under 10 °C or the day over 35 °C.','UT'],
+ ['bad','Problems',{bad:[['Curled, sticky leaves','Aphids. Strong water spray or soap.'],['Big holes, black droppings','Hornworm. Pick it off by hand.'],['Black spot under the fruit','Uneven water. Water regularly and cover the soil.'],['Dark spots on leaves','Blight. Do not wet the leaves in the evening.']],s:'UT'},[]],
+ ['pick','Harvest',{},[['From flower to ripe','25-35 days','UT'],['Pick when','Full colour, still firm','UT'],['For one person','2-3 plants','UT']]],
+ ['eat','Eat and keep',{},[['Fresh','1-2 weeks at 10-13 °C','UT'],['Not in the fridge for long','Cold hurts it','UT'],['Also good for','Juice, jars, freezer','UT'],['Save your own seeds','No source yet','']]]]},
+{id:'basil',en:'Basil',ar:'حبق',say:'Fast and generous. The more you cut, the more it gives.',
+ facts:[['Sprouts','5-14 days','MN,UB'],['Ready','70 days','S','Counted after moving it, or after sowing outside','days outside'],['Sun','Full','UB'],['Space','30 cm','S,UB']],
+ cal:[['Sow in a tray',2,8,'#DAF1DE','S'],['Sow outside',4,8,'#8EB69B','S'],['Move outside',3,9,'#4F9C8C','S','Counted: 25 days after the tray'],['Harvest',5,11,'#E9B44C','S','Counted: 70 days after moving, or after sowing outside']],
+ life:[['Sprout',14,'#DAF1DE'],['Tray',11,'#8EB69B'],['Growing outside',70,'#E9B44C']],ticks:[[0,'Seed'],[25,'Day 25'],[95,'Ready, day 95']],
+ steps:[
+ ['bag','The bag',{types:'Basil'},[['Seeds in 1 gram','800','S'],['Where','Majama Agri','']]],
+ ['sow','Sow',{depth:1,dis:1},[['Sgaravatti says','1 cm deep','S'],['Utah State says','0.3 cm deep','UB'],['In a tray','Feb - Aug','S'],['Outside','Apr - Aug','S']],'Cover lightly and never let it dry.','UB'],
+ ['sprout','Sprout',{temp:[null,24,29,null],dis:1},[['Minnesota says','5-7 days','MN'],['Clemson says','5-10 days','CL'],['Utah State says','10-14 days','UB']]],
+ ['move','Move it outside',{space:[30,30],dis:1},[['Sgaravatti says','After 25 days','S'],['Utah State says','After 4-6 weeks','UB'],['Space','30 cm','S,UB']],'Only when the cold nights are finished.','UB'],
+ ['grow','Grow',{range:[['pH',5,7.5,[[5.5,6,'Oklahoma State'],[5.5,6.5,'Hydro Experts']]],['EC, for towers',0,5,[[1,1.6,'Oklahoma State'],[1,1.4,'Hydro Experts']]]],s:'OK,HE'},[['Water, in soil','3.8 cm a week','UB'],['Food, in a pot','Every week','UB'],['Lamp light, a day','12 mol or more','MS']]],
+ ['bad','Problems',{bad:[['Holes in the leaves','Slugs or grasshoppers. Traps, or a garden net.'],['Rotting roots','Too much water. Let it breathe.'],['Leaf spots, dark stems','Shoot blight. Give the plants air.']],s:'UB'},[]],
+ ['pick','Harvest',{},[['Start when','6-8 leaves','UB'],['Leave on the stem','2-4 leaves','UB'],['Cut','Before it flowers','UB']]],
+ ['eat','Eat and keep',{},[['In a jar, covered, in the fridge','7-10 days','UB'],['Dried','About 1 year','UB'],['Frozen','3-6 months','UB'],['Save your own seeds','No source yet','']]]]}];
+const $=(q,e=document)=>e.querySelector(q),now=new Date().getMonth()+1;
+const row=(a,b,s)=>s?`<button class="row" data-s="${s}" data-t="${a}: ${b}"><span>${a}</span><b>${b}</b></button>`:`<div class="row${b==='No source yet'?' no':''}"><span>${a}</span><b>${b}</b></div>`;
+const pt=(r,m)=>{const a=(m/12)*2*Math.PI-Math.PI/2;return[160+r*Math.cos(a),160+r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ')};
+function wheel(p){
+  const arcs=p.cal.map(([n,a,b,c],i)=>{const r=122-i*17,s=a-1+.06,e=b-.06;return`<path d="M${pt(r,0)}A${r} ${r} 0 1 1 ${pt(r,11.99)}" stroke="rgba(218,241,222,.08)" stroke-width="11" fill="none"/><path d="M${pt(r,s)}A${r} ${r} 0 ${e-s>6?1:0} 1 ${pt(r,e)}" stroke="${c}" stroke-width="11" stroke-linecap="round" fill="none"/>`}).join('');
+  const names=M.map((m,i)=>`<text x="${pt(146,i+.5).split(' ')[0]}" y="${+pt(146,i+.5).split(' ')[1]+4}" text-anchor="middle" ${i+1===now?'class="big"':''}>${m}</text>`).join('');
+  const act=p.cal.filter(c=>now>=c[1]&&now<=c[2]).map(c=>c[0]);const nx=[...p.cal].sort((x,y)=>((x[1]-now+12)%12)-((y[1]-now+12)%12))[0];
+  const t=act.length?[act[0],'now']:['Wait',`${nx[0].toLowerCase()} in ${M[nx[1]-1]}`];
+  return`<svg class="fig" viewBox="0 0 320 320" role="img" aria-label="Year of ${p.en}: ${p.cal.map(c=>`${c[0]} ${M[c[1]-1]} to ${M[c[2]-1]}`).join(', ')}">${arcs}<path d="M${pt(62,now-.5)}L${pt(130,now-.5)}" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 4"/>${names}<text class="big" x="160" y="157" text-anchor="middle" style="font-size:${act.length?16:24}px">${t[0]}</text><text x="160" y="177" text-anchor="middle" style="font-size:11px">${t[1]}</text></svg>`}
+function fig(x){let h='';
+  if(x.depth)h+=`<svg class="fig" viewBox="0 0 270 92"><path d="M0 26C40 20 80 30 135 25S230 21 270 27V92H0Z" fill="#3a2517"/><path d="M0 26C40 20 80 30 135 25S230 21 270 27" stroke="#8a5a34" stroke-width="2" fill="none"/><g fill="#5b3a22"><circle cx="30" cy="50" r="3"/><circle cx="70" cy="74" r="4"/><circle cx="210" cy="52" r="3"/><circle cx="246" cy="76" r="4"/><circle cx="180" cy="80" r="2.500"/></g><ellipse cx="135" cy="62" rx="9" ry="6.500" fill="#E9C98A"/><path d="M160 26V62M155 26H165M155 62H165" stroke="#DAF1DE" stroke-width="1.500"/><text class="big" x="172" y="49">${x.depth} cm</text></svg>`;
+  if(x.temp){const[a,b,c,d]=x.temp,X=v=>10+v*6.2;h+=`<svg class="fig" viewBox="0 0 270 66"><rect x="10" y="26" width="250" height="12" rx="6" fill="rgba(218,241,222,.1)"/>${a!=null?`<rect x="${X(a)}" y="26" width="${X(d)-X(a)}" height="12" rx="6" fill="#4F9C8C"/>`:''}<rect x="${X(b)}" y="22" width="${X(c)-X(b)}" height="20" rx="10" fill="#E9B44C"/><text class="big" x="${(X(b)+X(c))/2}" y="14" text-anchor="middle">Best ${b}-${c} °C</text>${a!=null?`<text x="${X(a)}" y="59" text-anchor="middle">${a}</text><text x="${X(d)}" y="59" text-anchor="middle">${d}</text>`:''}</svg>`}
+  if(x.space)h+=`<svg class="fig" viewBox="0 0 270 88">${[62,208].map(c=>`<g transform="translate(${c} 34)" fill="none" stroke="#8EB69B" stroke-width="1.600"><circle r="30" fill="rgba(142,182,155,.14)" stroke-dasharray="3 5"/><path d="M0 0C-4-10-14-14-20-10-18 0-9 4 0 0ZM0 0C10-4 14-14 10-20 0-18-4-9 0 0ZM0 0C4 10 14 14 20 10 18 0 9-4 0 0ZM0 0C-10 4-14 14-10 20 0 18 4 9 0 0Z" fill="#235347"/></g>`).join('')}<path d="M62 74H208M62 69V79M208 69V79" stroke="#DAF1DE" stroke-width="1.500"/><text class="big" x="135" y="66" text-anchor="middle">${x.space[0]===x.space[1]?x.space[0]:x.space.join('-')} cm</text></svg>`;
+  if(x.range)h+=x.range.map(([n,a,b,L])=>{const X=v=>8+(v-a)/(b-a)*254;return`<button style="display:block;width:100%" data-s="${x.s}" data-t="${n}"><svg class="fig" viewBox="0 0 270 ${30+L.length*31}"><text class="big" x="0" y="14" style="font-size:17px">${n}</text>${L.map(([p,q,w],i)=>{const y=29+i*31;return`<rect x="8" y="${y}" width="254" height="8" rx="4" fill="rgba(218,241,222,.1)"/><rect x="${X(p)}" y="${y-1}" width="${X(q)-X(p)}" height="10" rx="5" fill="${i?'#8EB69B':'#DAF1DE'}"/><text x="8" y="${y+22}">${w}</text><text class="big" x="262" y="${y+22}" text-anchor="end">${p.toFixed(1)}-${q.toFixed(1)}</text>`}).join('')}</svg></button>`}).join('');
+  if(x.bad)h+=x.bad.map(([a,b])=>`<div class="bad"><b>${a}</b><p style="margin:2px 0 0">${b}</p></div>`).join('')+row('Where this comes from','Utah State',x.s);
+  if(x.types){const t=TYPES[x.types];h+=`<details><summary><span>Types in the 2 catalogues</span><b style="font-weight:300;font-size:18px">${t.length} ›</b></summary><ul>${t.map(v=>`<li><span>${v[0]}</span><span dir="rtl">${v[1]}</span></li>`).join('')}</ul></details>`}
+  if(x.dis)h+='<span class="dis">Sources disagree</span>';return h}
+$('#plants').innerHTML=P.map(p=>{const L=p.life.reduce((s,x)=>s+x[1],0);return`<article class="plant" aria-label="${p.en}">
+<header class="hero"><img src="@@${p.id}@@" alt="${p.en} plant"><div class="facts">${p.facts.map(([a,b,s,n,w])=>`<button class="fact glass" data-s="${s}" data-t="${a}: ${b}" data-n="${n||''}"><small>${a}</small><b>${b.replace(/ (days|cm)$/,'')}</b>${/ (days|cm)$/.test(b)?`<small>${w||b.split(' ').pop()}</small>`:''}</button>`).join('')}</div>
+<div class="name"><h1>${p.en}</h1><div class="ar" lang="ar">${p.ar}</div><p>${p.say}</p></div><div class="up"><svg class="ic" viewBox="-12 -12 24 24"><path d="M-6 3L0-3 6 3"/></svg>From the bag to the plate</div></header>
+<section class="block"><h2>Its year</h2><div class="wheel glass">${wheel(p)}<div class="key">${p.cal.map(([n,a,b,c,s,x])=>`<button data-s="${s}" data-t="${n}: ${M[a-1]} to ${M[b-1]}" data-n="${x||''}"><i style="background:${c}"></i><span>${n}</span><b style="font-weight:300">${M[a-1]} - ${M[b-1]}</b></button>`).join('')}</div></div></section>
+<section class="block"><h2>Its life, in days</h2><div class="life">${p.life.map(([n,d,c])=>`<span style="flex:${d} 0 0;background:${c}"></span>`).join('')}</div><div class="ticks">${p.ticks.map(([d,t])=>`<span style="left:${d/L*100}%">${t}</span>`).join('')}</div><div class="lk">${p.life.map(([n,d,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div></section>
+<section class="block" style="padding-top:28px"><h2>From the bag to the plate</h2></section>
+<section class="road"><svg aria-hidden="true"></svg>${p.steps.map(([ic,t,x,rows,note,ns])=>`<div class="step glass"><span class="node"><svg viewBox="-12 -12 24 24"><path d="${IC[ic]}"/></svg></span><h3>${t}</h3>${fig(x)}${rows.map(r=>row(...r)).join('')}${note?`<p>${note}</p>`:''}</div>`).join('')}</section>
+<p class="end">Tap any number to see where it comes from. The months come from an Italian seed booklet. For Lebanon: no source yet.</p></article>`}).join('').replace('@@tomato@@','images/plants/tomato.webp').replace('@@basil@@','images/plants/basil.webp');
+// the stem grows with the scroll, with a leaf before every step
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.plant').forEach(pl=>{const road=$('.road',pl),svg=$('.road>svg',pl),steps=[...road.querySelectorAll('.step')];let path,len,ys;
+  function build(){const top=road.getBoundingClientRect().top;ys=steps.map(s=>s.getBoundingClientRect().top-top+34);const H=ys[ys.length-1]+6;let d='M34 -10',y=-10,k=1;while(y<H){const n=Math.min(H,y+90);d+=`C${34+k*7} ${y+30} ${34+k*7} ${n-30} 34 ${n}`;y=n;k=-k}
+    svg.innerHTML=`<path d="${d}" fill="none" stroke="rgba(142,182,155,.2)" stroke-width="3"/><path class="st" d="${d}" fill="none" stroke="#6FA97F" stroke-width="4" stroke-linecap="round"/>`+ys.slice(1).map((v,i)=>{const s=i%2?1:-1,Y=(v+ys[i])/2;return`<path class="lf" data-y="${Y}" d="M0 0C${s*4}-14 ${s*16}-20 ${s*25}-17 ${s*24}-5 ${s*14} 3 0 0Z" fill="#6FA97F" style="transform:translate(34px,${Y}px) scale(0);transition:transform .6s cubic-bezier(.3,1.5,.5,1)"/>`}).join('');
+    path=$('.st',svg);len=path.getTotalLength();path.style.strokeDasharray=len;path.H=H;draw()}
+  function draw(){const y=calm?1e6:pl.clientHeight*.72-(road.getBoundingClientRect().top-pl.getBoundingClientRect().top);path.style.strokeDashoffset=len*(1-Math.max(0,Math.min(1,(y+10)/(path.H+10))));steps.forEach((s,i)=>s.classList.toggle('on',y>ys[i]-16));svg.querySelectorAll('.lf').forEach(l=>l.style.transform=`translate(34px,${l.dataset.y}px) scale(${y>+l.dataset.y?1:0})`)}
+  pl.addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});new ResizeObserver(build).observe(road);document.fonts.ready.then(build)});
+const box=$('#plants'),dots=$('#dots');dots.innerHTML=P.map(()=>'<i></i>').join('');const mark=()=>[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===Math.round(box.scrollLeft/box.clientWidth)));box.addEventListener('scroll',mark,{passive:true});mark();
+document.querySelectorAll('.plant').forEach(p=>p.addEventListener('scroll',()=>dots.style.opacity=p.scrollTop>80?0:1,{passive:true}));
+const dlg=$('#src');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('h4',dlg).textContent=b.dataset.t;$('div',dlg).innerHTML=(b.dataset.n?`<p style="margin:0 0 12px;color:#C6DECC">${b.dataset.n}</p>`:'')+b.dataset.s.split(',').map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('');dlg.showModal()}else if(e.target===dlg||e.target===$('button',dlg))dlg.close()});
+</script></body></html>
