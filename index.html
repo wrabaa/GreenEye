@@ -7,17 +7,20 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leafly">
-<meta name="theme-color" content="#0B2B26">
+<meta name="theme-color" content="#051F20">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-512.png">
 <title>Leafly</title>
 <style>
 /* Leafly colours, dark to light */
 :root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE}
-html,body{margin:0;height:100%;background:var(--g2);overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-behavior:none}
 #clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
-/* Soft fade at the bottom into the page colour. It is solid for the last 64px, so no edge can show there. */
-#fade{position:fixed;left:0;width:100vw;height:230px;top:calc(100vh - 230px);top:calc(100lvh - 230px);pointer-events:none;background:linear-gradient(rgba(11,43,38,0),rgba(11,43,38,.45) 35%,var(--g2) calc(100% - 64px))}
+/* Siza's soil. The capsule stands in it: the crumbs behind and in front of the glass are cut to the capsule's place in the clip,
+   so everything here is measured in screen heights, like the clip itself. */
+#soil{position:fixed;left:50%;top:69vh;top:69.01lvh;width:60vh;width:60lvh;transform:translateX(-50%);pointer-events:none}
+/* The last part goes into the page colour, solid at the very end so no edge can show there */
+#fade{position:fixed;left:0;width:100vw;height:150px;top:calc(100vh - 150px);top:calc(100lvh - 150px);pointer-events:none;background:linear-gradient(rgba(5,31,32,0),var(--g1) calc(100% - 40px))}
 /* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
    which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
 html.app,html.app body{height:100vh;overflow:visible}
@@ -32,7 +35,7 @@ body{transition:opacity .3s}
 <body>
 <!-- Plays once (5 s), rests on the grown plant 1 s, then opens the app by itself. A tap opens it sooner. -->
 <video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
-<div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
+<img id="soil" src="images/intro-soil.webp" alt=""><div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
 const clip=document.getElementById('clip');
 const INTRO=6000; // from the moment the clip starts moving

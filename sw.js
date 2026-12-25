@@ -8,8 +8,9 @@ const FILES=/* FILES */{
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
 "images/home-forest.jpg": "dd362b17e9a04c8bd4dfa3ecff220914701215ed90f130c3ea3b0ba880f38735",
+"images/intro-soil.webp": "52ad6a09cb730d7b9bce2fdbef140fd2d7ccd0f3b27e93624891e91c3dd8a0fc",
 "images/leaves.webp": "5cd2c976c5e90eba49c7c23cc07b9184386822b72f68cb5854cfeb61cdb817d0",
-"index.html": "d0d7729bd464ba39e6ca2deff74729bf9ecebbcf8b29e9eb3023a8561de96189",
+"index.html": "0ac29323ce66cca67aea2d463692f3c98fd38f3169e74b4bda5b639254fbbb60",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
