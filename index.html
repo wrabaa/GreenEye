@@ -43,7 +43,7 @@ document.addEventListener('click',enter);
 timer=setTimeout(enter,INTRO+1500);
 clip.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(enter,INTRO)},{once:true});
 // Get page one ready while the clip plays
-addEventListener('load',()=>['home-forest.jpg','menu-capsule.webp','settings-bubble.webp'].forEach(f=>new Image().src='images/'+f));
+addEventListener('load',()=>['home-forest.jpg','leaves.webp'].forEach(f=>new Image().src='images/'+f));
 // If the saved clip will not play as a stream, load it whole and try once more.
 clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('clips/firstpage.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
 </script>
