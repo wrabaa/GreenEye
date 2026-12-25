@@ -13,7 +13,7 @@ const FILES=/* FILES */{
 "animation/seed-tray.mp4": "e2045bc16ec8e545030af50f12a1a1f3864a68b481736e85bcc22969464670c6",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "5f994d0bcb0abc71e2a22560a809ba2aa8b80e73926cbbdd8d9157d04d2d8bc8",
+"home.html": "db8ba41685ce7d99e725f7ff88dc63e1ccba5a61a8a06672d1d22ce54d28a3cc",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",

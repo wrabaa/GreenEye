@@ -27,12 +27,11 @@ html.app,html.app body{height:100vh;overflow:visible}
 /* The pages sit side by side and follow the finger. Example pages for now: only a name and a number */
 #track{position:fixed;inset:0;display:flex;transition:transform .45s cubic-bezier(.25,.8,.3,1);will-change:transform}
 #track.drag,#bg.drag{transition:none}
-/* Each page: its own clip on top, 35% of the screen, edge to edge, melting into the background. The content starts at 25%. */
-#track section{position:relative;flex:0 0 100%;padding:25vh 24px 0;padding-top:25lvh;text-align:center;color:var(--g6)}
-.top{position:absolute;left:0;top:0;width:100%;height:35vh;height:35lvh;overflow:hidden}
+/* Each page: its own clip on top, 35% of the screen high, 5% down, edge to edge, melting into the background above and below. The content starts at 30%. */
+#track section{position:relative;flex:0 0 100%;padding:30vh 24px 0;padding-top:30lvh;text-align:center;color:var(--g6)}
+.top{position:absolute;left:0;top:5vh;top:5lvh;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);width:100%;height:35vh;height:35lvh;overflow:hidden}
 .top video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .top video[src*=earthworm]{transform:translateY(-13%)} /* he walks low, under the title */
-.top:after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(rgba(5,31,32,.3),rgba(5,31,32,0) 22%,rgba(5,31,32,0) 40%,rgba(5,31,32,.32) 58%,rgba(5,31,32,.74) 76%,rgba(5,31,32,.95) 91%,#051F20)}
 h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
 /* The menu in the card style: soft blur, thin silver edge, pale circle with the icon, small words beside it */
