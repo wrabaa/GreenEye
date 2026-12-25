@@ -15,30 +15,32 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.app,html.app body{height:100vh;overflow:visible}
-/* The background picture goes here: background-image on #bg */
-#bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;background:radial-gradient(70% 38% at 88% 20%,var(--g3),transparent 75%),linear-gradient(var(--g1),#031516);background-size:cover;background-position:center}
-/* Real glass cut from Siza's capsule picture (Seamless Glass Capsule), edges made thin; a very light blur inside keeps the icons readable */
-#side{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:60px}
-.glass{position:relative;display:block;width:60px}
-.glass:before{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(90deg,rgba(3,16,14,.1),rgba(3,16,14,.2) 50%,rgba(3,16,14,.1));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 12px 24px -10px rgba(0,8,6,.6)}
-.glass>img{position:absolute;left:0;top:0;width:60px;height:100%;pointer-events:none}
+/* The background picture: Siza's waterfall (option 1) */
+#bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;background:var(--g1) url(images/home-waterfall.jpg) center/cover;animation:in .6s ease-out}
+@keyframes in{from{opacity:0}}
+/* The menu is the capsule from the intro, cut from Siza's own picture: real glass, soil, sprout and roots.
+   The picture is 66 x 364; the icons sit in the clear glass above the soil. */
+#side{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:66px;animation:in .6s ease-out}
+.glass{position:relative;display:block;width:66px}
+.glass:before{content:"";position:absolute;inset:0;border-radius:33px;background:linear-gradient(90deg,rgba(3,16,14,.34),rgba(3,16,14,.06) 24%,rgba(218,241,222,.05) 50%,rgba(3,16,14,.06) 76%,rgba(3,16,14,.34));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 16px 26px -10px rgba(0,8,6,.7),inset 0 0 12px rgba(3,16,14,.35)}
+.glass>img{position:absolute;left:0;top:0;width:66px;height:100%;pointer-events:none}
 button{position:relative;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--g6);cursor:pointer}
 svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;transition:transform .2s;filter:drop-shadow(0 1px 2px rgba(5,31,32,.75))}
 button:active svg{transform:scale(.85)}
-#set{height:60px;margin-bottom:12px}
-#menu{padding:9px 6px}
+#set{height:66px;margin-bottom:12px}
+#menu{height:364px;padding:17px 9px}
 #menu button{width:48px;height:49px;color:#EAF6EA;transition:color .25s}
 #menu button[aria-current]{color:#fff}
-#dot{position:absolute;left:9px;top:12px;width:42px;height:42px;border-radius:50%;background:rgba(218,241,222,.24);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#dot{position:absolute;left:13px;top:21px;width:40px;height:40px;border-radius:50%;background:rgba(218,241,222,.24);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
 <div id="bg"></div>
 <div id="side">
-<button id="set" class="glass" aria-label="Settings"><svg viewBox="-12 -12 24 24" style="position:relative"><path d="M-9-5H1M7-5H9M-9 5H-7M-1 5H9"/><circle cx="4" cy="-5" r="2.8"/><circle cx="-4" cy="5" r="2.8"/></svg><img src="images/glass-round.webp" alt=""></button>
-<nav id="menu" class="glass" aria-label="Pages"><i id="dot"></i><img src="images/glass-pill.webp" alt=""></nav>
+<button id="set" class="glass" aria-label="Settings"><svg viewBox="-12 -12 24 24" style="position:relative"><path d="M-9-5H1M7-5H9M-9 5H-7M-1 5H9"/><circle cx="4" cy="-5" r="2.8"/><circle cx="-4" cy="5" r="2.8"/></svg><img src="images/settings-bubble.webp" alt=""></button>
+<nav id="menu" class="glass" aria-label="Pages"><i id="dot"></i><img src="images/menu-capsule.webp" alt=""></nav>
 </div>
 <script>
 const $=i=>document.getElementById(i);

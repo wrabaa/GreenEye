@@ -25,18 +25,25 @@ html.app,html.app body{height:100vh;overflow:visible}
 @font-face{font-family:Heavy;src:url(fonts/anton.woff2)}@font-face{font-family:Thin;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
 #name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--g6);text-shadow:0 1px 10px rgba(5,31,32,.35);font-weight:400}
 #name b{opacity:.82;font:400 44px/1.02 Heavy;letter-spacing:-.5px}#name span{opacity:.9;font:300 12.4px/1 Thin;letter-spacing:.2px;margin-top:5px}
+body{transition:opacity .3s}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
-<!-- Plays once, then rests on the grown plant. Tap to open the app. -->
+<!-- Plays once (5 s), rests on the grown plant 1 s, then opens the app by itself. A tap opens it sooner. -->
 <video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
 <div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
 const clip=document.getElementById('clip');
-// Tap: opens the app. If iPhone Low Power Mode blocked the clip, the first tap plays it instead.
-let started=false;clip.addEventListener('playing',()=>started=true);clip.addEventListener('error',()=>started=true);
-document.addEventListener('click',()=>{if(started)location.href='home.html';else clip.play().catch(()=>{location.href='home.html'})});
+const INTRO=6000; // from the moment the clip starts moving
+let gone=false,timer;
+function enter(){if(gone)return;gone=true;clearTimeout(timer);document.body.style.opacity=0;setTimeout(()=>location.replace('home.html'),300)}
+document.addEventListener('click',enter);
+// Counts from the first moving frame. If iPhone Low Power Mode blocks the clip, the same time counts from opening.
+timer=setTimeout(enter,INTRO+1500);
+clip.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(enter,INTRO)},{once:true});
+// Get page one ready while the clip plays
+addEventListener('load',()=>['home-waterfall.jpg','menu-capsule.webp','settings-bubble.webp'].forEach(f=>new Image().src='images/'+f));
 // If the saved clip will not play as a stream, load it whole and try once more.
 clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('clips/firstpage.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
 </script>
