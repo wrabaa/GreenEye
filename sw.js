@@ -7,6 +7,8 @@ const FILES=/* FILES */{
 "home.html": "3fb07f42c0fcc21d6d4ac509d980a57d16a2c570d84a0a9dac17902fa32dae4d",
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
+"images/glass-pill.webp": "8da7cb4083bc20ea9c8d7b606e920460422a0d6359ec9d7034fd4233d31ec0ff",
+"images/glass-round.webp": "7012e2faf27648c9042fc2ef16afbb1fbf29ddb94c67873c4de0d67fa6bea3a1",
 "index.html": "2d26476e0da95a2c28c15f5e390aeff71e9e723e008d871c1f9d2e2020448e52",
 "offline.js": "420847bb2dfff9bacc317fa953f7011503028c0101fbae8c125a696b3abedb15"
 }/* END */;
