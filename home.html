@@ -31,8 +31,7 @@ html.app,html.app body{height:100vh;overflow:visible}
 #track section{position:relative;flex:0 0 100%;padding:25vh 24px 0;padding-top:25lvh;text-align:center;color:var(--g6)}
 .top{position:absolute;left:0;top:0;width:100%;height:35vh;height:35lvh;overflow:hidden}
 .top video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.top video+video{position:absolute;inset:0}
-.top .new{animation:in .7s ease-out}
+.top video[src*=earthworm]{transform:translateY(-13%)} /* he walks low, under the title */
 .top:after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(rgba(5,31,32,.3),rgba(5,31,32,0) 22%,rgba(5,31,32,0) 40%,rgba(5,31,32,.32) 58%,rgba(5,31,32,.74) 76%,rgba(5,31,32,.95) 91%,#051F20)}
 h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
@@ -61,35 +60,25 @@ button:active svg{transform:scale(.85)}
 <script>
 const $=i=>document.getElementById(i);
 const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Methods','M0-5C-3-7.500-6-7.500-9-7V6C-6 5.500-3 5.500 0 8 3 5.500 6 5.500 9 6V-7C6-7.500 3-7.500 0-5ZM0-5V8'],['My Towers','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
-const CLIPS=['home','plants','methods','my-towers','search'];
-// FOR NOW, to watch them: every page plays all the clips one after the other. false = each page keeps its own clip.
-const SHOW=true,ALL=[...CLIPS,'seed-tray','harvest','earthworm','ph','nutrient'];
+// A new shuffle each time the app opens: every page gets a different clip and keeps it until the next opening.
+const ALL=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
+const CLIPS=(()=>{let last=[];try{last=JSON.parse(localStorage.getItem('leafly-clips'))||[]}catch{}
+  let c;do{c=[...ALL];for(let i=c.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}c.length=5}while(c.some((n,i)=>n===last[i]));
+  try{localStorage.setItem('leafly-clips',JSON.stringify(c))}catch{}return c})();
 let page=0;
 PAGES.forEach((p,i)=>{
   $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${p[0].replace(' ','\n')}</span></button>`);
   const f=CLIPS[i];
-  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${i<4?`Example page ${i+1} of 4`:'Example search page'}</p></section>`);
+  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${f.replace('-',' ')}</p></section>`);
 });
 const tabs=[...$('menu').children],views=[...$('track').children];
 function place(dx){$('track').style.transform=`translateX(calc(${-page*100}% + ${dx}px))`;$('bg').style.transform=`translateX(${Math.max(-48,Math.min(0,-page*12+dx*.03))}px)`}
-// Only the open page's clip runs. On Home the sprout grows once, then only the last quiet part repeats.
-const films=views.map(v=>v.querySelector('video')),still=matchMedia('(prefers-reduced-motion:reduce)').matches,shown=CLIPS.map((_,i)=>i);
-const label=i=>{if(SHOW)views[i].querySelector('p').textContent=`Clip ${shown[i]+1} of ${ALL.length}: ${ALL[shown[i]].replace('-',' ')}`};
-function setup(v,i){
-  v.addEventListener('error',()=>{const u=v.src;if(u.startsWith('blob:'))return;fetch(u).then(r=>r.blob()).then(b=>{if(v.src!==u)return;v.src=URL.createObjectURL(b);play()}).catch(()=>{})});
-  if(SHOW)v.addEventListener('ended',()=>next(i));
-  else if(i===0)v.addEventListener('ended',()=>{v.currentTime=110/30;if(i===page)v.play().catch(()=>{})});
-  else v.loop=true;
-}
-// The next clip appears softly over the last picture of the one before it
-function next(i){
-  const old=films[i],v=document.createElement('video');shown[i]=(shown[i]+1)%ALL.length;
-  v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.style.opacity=0;setup(v,i);
-  v.addEventListener('playing',()=>{v.style.opacity='';v.classList.add('new');label(i);setTimeout(()=>{old.pause();old.removeAttribute('src');old.load();old.remove()},800)},{once:true});
-  v.src=`animation/${ALL[shown[i]]}.mp4`;old.after(v);films[i]=v;play();
-}
-films.forEach((v,i)=>{if(v){setup(v,i);label(i)}});
-function play(){films.forEach((v,k)=>{if(!v)return;if(k===page&&!still&&!document.hidden){if(v.paused&&!v.ended)v.play().catch(()=>{})}else v.pause()})}
+// Only the open page's clip runs. In the sprout clip it grows once, then only the last quiet part repeats.
+const films=views.map(v=>v.querySelector('video')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+films.forEach((v,i)=>{
+  if(CLIPS[i]==='home')v.addEventListener('ended',()=>{v.currentTime=110/30;if(i===page)v.play().catch(()=>{})});else v.loop=true;
+  v.addEventListener('error',()=>{if(v.src.startsWith('blob:'))return;fetch(v.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);play()}).catch(()=>{})})});
+function play(){films.forEach((v,k)=>{if(k===page&&!still&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
 document.addEventListener('visibilitychange',play);
 addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips until the first touch
 function go(i){page=Math.max(0,Math.min(PAGES.length-1,i));tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}

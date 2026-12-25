@@ -13,7 +13,9 @@ const FILES=/* FILES */{
 "animation/seed-tray.mp4": "e2045bc16ec8e545030af50f12a1a1f3864a68b481736e85bcc22969464670c6",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "39ea27fd32e2d02ed19b67a02b87f8f13741828dd881917896eb5e4898a03958",
+"home.html": "5f994d0bcb0abc71e2a22560a809ba2aa8b80e73926cbbdd8d9157d04d2d8bc8",
+"images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
+"images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
 "images/icon-apple.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "images/icon.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
@@ -22,9 +24,12 @@ const FILES=/* FILES */{
 "images/leaves.webp": "5cd2c976c5e90eba49c7c23cc07b9184386822b72f68cb5854cfeb61cdb817d0",
 "images/methods.jpg": "e3aa44d60b94c22400e23ce29fc2743074f4c559139570fea4d08cbb5577f783",
 "images/my-towers.jpg": "47935715d691771c697df65b077ba655bd8a431e84f2d3184f077fae99d72cf5",
+"images/nutrient.jpg": "19e6a84502c5a181b74f13c3509c4da4bb8c48bab3ddff23831b64e34c85beaf",
+"images/ph.jpg": "e74fccbdba25d730c2b9b1c9b5faa9d34dc5734280c8bd75b6a44c0ba15219e6",
 "images/plants.jpg": "5d906bfa388e9addd5a2d9c26a219f40afe3011bfbf85b2be6cb8937ad0e9be5",
 "images/search.jpg": "17dc9787f6cef0869e36d5f6a8ef8398327523d106abc625636aaa454e14b806",
-"index.html": "b336c98479704a082533e735f79a53269b9bf241015787e843d7ac7394506e47",
+"images/seed-tray.jpg": "3fd113015b63ca33ab847c41dcb782187f295b647de197a17cb3965b514cbc51",
+"index.html": "12a662ad2046c07bdc2e9fe9a9940a295c39500fd22089498b324f76ee14f8b1",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
