@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Green Eye">
+<meta name="apple-mobile-web-app-title" content="Leafly">
 <meta name="theme-color" content="#14211B">
-<title>Green Eye</title>
+<title>Leafly</title>
 <style>
 html,body{margin:0;height:100%;background:#14211B;overflow:hidden;overscroll-behavior:none}
 #clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
@@ -17,13 +17,17 @@ html,body{margin:0;height:100%;background:#14211B;overflow:hidden;overscroll-beh
 /* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
    which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
 html.app,html.app body{height:100vh;overflow:visible}
+/* The name, under the capsule so the animation stays clear */
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}@font-face{font-family:Thin;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+#name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:#F1F2E4;text-shadow:0 1px 10px rgba(8,16,12,.35);font-weight:400}
+#name b{opacity:.82;font:400 44px/1.02 Heavy;letter-spacing:-.5px}#name span{opacity:.9;font:300 12.4px/1 Thin;letter-spacing:.2px;margin-top:5px}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
 <!-- Plays once, then rests on the grown plant. Tap to play again. -->
-<video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Green Eye: a seed grows into a small plant"></video>
-<div id="fade"></div>
+<video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
+<div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
 const clip=document.getElementById('clip');
 // Tap: starts the clip if iPhone Low Power Mode blocked it, or plays it again once it has ended.
