@@ -3,6 +3,7 @@
 <!-- The approved design of the plant page (25 Dec 2026). It opens from the list in home.html, for example plant.html#tomato-round. Tomato and basil are the first two. -->
 <style>
 :root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE;--sun:#E9B44C}
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}
 @font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--g1);color:var(--g6);font:300 16px/1.45 Tight,system-ui,sans-serif;overflow:hidden}
@@ -26,7 +27,7 @@ html.app #plants{bottom:auto;height:100vh}
 .fact small{display:block;font-size:12px;line-height:1.25;color:#A9C9B2}
 .fact b{font-weight:300;font-size:21px;line-height:1.2;white-space:nowrap}
 .name{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 84px)}
-h1{margin:0;font-weight:300;font-size:50px;line-height:1;letter-spacing:-.01em}
+h1{margin:0;color:rgba(218,241,222,.86);font:400 56px/1.04 Heavy,system-ui,sans-serif;letter-spacing:-.5px;text-transform:uppercase} /* the LEAFLY font */
 .ar{font:400 24px/1.4 "Geeza Pro","Noto Naskh Arabic",system-ui;color:var(--g5)}
 .name p{margin:8px 0 0;color:#B9D3C0;max-width:30ch}
 .up{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:13px;color:#A9C9B2}

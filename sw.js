@@ -48,7 +48,7 @@ const FILES=/* FILES */{
 "images/seed-tray.jpg": "3fd113015b63ca33ab847c41dcb782187f295b647de197a17cb3965b514cbc51",
 "index.html": "2c694af2a8695a57b4276d904c1a5538970ba4ddd13a2ec3c24dc8577e4fcabf",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c",
-"plant.html": "f9aa9ba726894cc6010c09dea19d0cc4cf1e4741aef7b75582e63776c0d0fb08"
+"plant.html": "3418353a18ef416931732e8052c16eec8e58d83f7729880fb3a2df21d841bb90"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
 const key=n=>BASE+n+'?v='+FILES[n].slice(0,16);
