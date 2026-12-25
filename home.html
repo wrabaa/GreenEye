@@ -39,8 +39,8 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px))}
 .scroll::-webkit-scrollbar{display:none}
 #track .scroll{padding-top:0}.scroll h1{padding-top:30vh;padding-top:30lvh} /* padding on the page itself would stop the search bar halfway */
-.find{position:sticky;z-index:2;top:calc(env(safe-area-inset-top) + 12px);margin:22px 0 6px}
-.find:before{content:"";position:absolute;inset:-120px -24px -14px;background:linear-gradient(#051F20 calc(100% - 26px),rgba(5,31,32,0));opacity:0;transition:opacity .25s;pointer-events:none}
+.find{position:sticky;z-index:2;top:calc(env(safe-area-inset-top) + 12px + var(--moved,0px));margin:22px 0 6px}
+.find:before{content:"";position:absolute;inset:-460px -24px -14px;background:linear-gradient(#051F20 calc(100% - 26px),rgba(5,31,32,0));opacity:0;transition:opacity .25s;pointer-events:none}
 .up .find:before{opacity:1}
 .find label{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 4px;border-bottom:1px solid rgba(218,241,222,.28);transition:border-color .25s}
 .find svg{flex:none;width:21px;height:21px}
@@ -155,7 +155,11 @@ function show(){
 const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers}))}catch{}};
 q.addEventListener('input',()=>{show();toBar()});
 const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
-q.addEventListener('focus',()=>setTimeout(toBar,60));q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
+// The iPhone moves the page to make room for the keyboard. So the bar goes to the top before the keyboard opens, and if the page still moves, the bar follows what is visible.
+q.addEventListener('touchend',e=>{if(way||q===document.activeElement)return;e.preventDefault();PL.scrollTop=Math.max(PL.scrollTop,PL.querySelector('h1').offsetHeight+16);q.focus({preventScroll:true})});
+const eye=window.visualViewport,follow=()=>{const on=q===document.activeElement;if(scrollY)scrollTo(0,0);PL.style.setProperty('--moved',on&&eye?Math.max(0,eye.offsetTop)+'px':'0px')};
+if(eye)['resize','scroll'].forEach(n=>eye.addEventListener(n,follow));q.addEventListener('focus',()=>setTimeout(follow,60));q.addEventListener('blur',()=>setTimeout(follow,60));
+q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
 PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault();q.value='';show();q.focus()});
 list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
 const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',u&&page===1)};PL.addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
