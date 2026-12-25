@@ -4,14 +4,14 @@ const FILES=/* FILES */{
 "clips/firstpage.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "12499c401217c695f6114a830e56dfbf48a46e794f3525de18342ec81727f861",
+"home.html": "50f82557bf6b4b040674d3d45443c9b585e9e863455a7f91a9ae9b26335dc942",
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
 "images/home-forest.jpg": "dd362b17e9a04c8bd4dfa3ecff220914701215ed90f130c3ea3b0ba880f38735",
-"images/menu-capsule.webp": "fd6eab4116dab14d38acfc47aa0c4d0fcdd8d364283d67ad790b1096c2f736b4",
+"images/menu-capsule.webp": "01d3d9715117b578efb64727c756a3d9e908cd20f2c08538b4b231f17bf0ad2b",
 "images/settings-bubble.webp": "458f72daadf72791b3c62d47de2ec7c6258c2be7ddd0afa21c4d5034c89a9058",
 "index.html": "7865177b505b59eebe904590524d3a6c1babae71b2163a1fb73a6a41a8256974",
-"offline.js": "420847bb2dfff9bacc317fa953f7011503028c0101fbae8c125a696b3abedb15"
+"offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
 const key=n=>BASE+n+'?v='+FILES[n].slice(0,16);
