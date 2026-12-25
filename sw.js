@@ -1,13 +1,19 @@
 // Leafly offline: saves every app file on the phone. The list below is written by tools/offline.py, do not edit it.
 const FILES=/* FILES */{
+"animation/earthworm.mp4": "cf5b3934c048f6317b37c01bccbdcaebf11a1d19cfa89bc9f20ab2f9ae680d74",
+"animation/harvest.mp4": "fd2f31ab8097c79143ecd6725836243f093f24c7c675b9f9833e00012ebaf5eb",
 "animation/home.mp4": "7fe708a54cb817265481781b5cce9c93c36b98294b8f68bd9e91dc5883fe4a25",
 "animation/intro.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
 "animation/methods.mp4": "68c6f69135a23d7877c0323a129170d45782cedfc2c15dfed70651787c664763",
 "animation/my-towers.mp4": "db2a0357a01b33630fe7c12cc1c903884f1b5ae9018686fbe1fae52526d235f3",
+"animation/nutrient.mp4": "e99156c26ef92a0b2e9187fc8a3ed26216ebde71b8777a1119d212d6e247345a",
+"animation/ph.mp4": "fc47dc24e6d0c4347dedf15a011a960bb03ef64144de3ae2a2a82faaccd0ce41",
 "animation/plants.mp4": "17ca29df1c3c18321576f87ef3dd4c5ba9fcd1c615cbfaf8b06a7445dd516d80",
+"animation/search.mp4": "6a1e608216846637762ffc641e531ac99d66c08ea97e776e4b2137d46c3bbc57",
+"animation/seed-tray.mp4": "e2045bc16ec8e545030af50f12a1a1f3864a68b481736e85bcc22969464670c6",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "544f1a926a83be7b17d79b44131dbc6175d04ec64c83b731de1afbcd79b1d2c0",
+"home.html": "39ea27fd32e2d02ed19b67a02b87f8f13741828dd881917896eb5e4898a03958",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
 "images/icon-apple.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "images/icon.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
@@ -17,6 +23,7 @@ const FILES=/* FILES */{
 "images/methods.jpg": "e3aa44d60b94c22400e23ce29fc2743074f4c559139570fea4d08cbb5577f783",
 "images/my-towers.jpg": "47935715d691771c697df65b077ba655bd8a431e84f2d3184f077fae99d72cf5",
 "images/plants.jpg": "5d906bfa388e9addd5a2d9c26a219f40afe3011bfbf85b2be6cb8937ad0e9be5",
+"images/search.jpg": "17dc9787f6cef0869e36d5f6a8ef8398327523d106abc625636aaa454e14b806",
 "index.html": "b336c98479704a082533e735f79a53269b9bf241015787e843d7ac7394506e47",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c"
 }/* END */;
