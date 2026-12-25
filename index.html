@@ -10,21 +10,17 @@
 <meta name="theme-color" content="#07110B">
 <title>Green Eye</title>
 <style>
-html,body{margin:0;height:100%;background:#07110B;overflow:hidden}
-#clip{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-#clip.on{opacity:1}
-#name{position:fixed;inset:0;margin:0;display:grid;place-items:center;color:#E8E9D9;font:500 30px/1.2 -apple-system,system-ui,sans-serif;transition:opacity .8s}
-#name.off{opacity:0}
+html,body{margin:0;height:100%;background:#12241C;overflow:hidden}
+/* lvh = the whole iPhone screen, behind the clock and the home bar */
+#clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
 </style>
 </head>
 <body>
-<h1 id="name">Green Eye</h1>
-<!-- The first page clip: clips/home.mp4 -->
-<video id="clip" src="clips/home.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<!-- Plays once, then rests on the grown plant. Tap to play again. -->
+<video id="clip" src="clips/firstpage.mp4" poster="clips/firstpage.jpg" autoplay muted playsinline preload="auto" aria-label="Green Eye: a seed grows into a small plant"></video>
 <script>
-const clip=document.getElementById('clip'),nameEl=document.getElementById('name');
-clip.addEventListener('playing',()=>{clip.classList.add('on');nameEl.classList.add('off')});
-// iPhone Low Power Mode blocks autoplay: the first tap starts the clip.
+const clip=document.getElementById('clip');
+// Tap: starts the clip if iPhone Low Power Mode blocked it, or plays it again once it has ended.
 document.addEventListener('click',()=>{if(clip.paused)clip.play().catch(()=>{})});
 // Remove the old app's offline copy. Only Green Eye's own: other apps share this address.
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(new URL(r.scope).pathname.startsWith('/GreenEye/'))r.unregister()}));
