@@ -14,7 +14,7 @@ const FILES=/* FILES */{
 "data/plants.json": "01ff46f9b8287ba1c8897c845de822f902ddf6f94e77d468a0198236ecf87c7f",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "8f3dd9fd61627f579e4f2e0745331159fa658d6061b5a1d7b80c5bfd0998c5c0",
+"home.html": "6f7b75f37049a8e8701e5b149c7d61c630250d3089088d9db9af48a2de4623fe",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
