@@ -42,9 +42,9 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .find{position:sticky;z-index:2;top:calc(env(safe-area-inset-top) + 12px + var(--moved,0px));margin:22px 0 6px}
 .find:before{content:"";position:absolute;inset:-460px -24px -14px;background:linear-gradient(#051F20 calc(100% - 26px),rgba(5,31,32,0));opacity:0;transition:opacity .25s;pointer-events:none}
 .up .find:before{opacity:1}
-.find label{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 4px;border-bottom:1px solid rgba(218,241,222,.28);transition:border-color .25s}
-.find svg{flex:none;width:21px;height:21px}
-.find input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--g6);font:300 18px Tight,system-ui,sans-serif;outline:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.find label{position:relative;display:flex;align-items:center;gap:8px;width:210px;height:44px;margin:0 auto;padding:0 2px;border-bottom:1px solid rgba(218,241,222,.28);transition:border-color .25s}
+.find svg{flex:none;width:17px;height:17px}
+.find input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--g6);font:300 16px Tight,system-ui,sans-serif;outline:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 .find input::placeholder{color:#A9C9B2;opacity:1}.find input::-webkit-search-cancel-button{display:none}
 .find label:focus-within{border-color:var(--g6)}
 .find button{width:44px;height:44px;margin-right:-14px;visibility:hidden}.find .has button{visibility:visible}
