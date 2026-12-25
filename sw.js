@@ -4,11 +4,11 @@ const FILES=/* FILES */{
 "clips/firstpage.mp4": "74f89bb4d3e6f8b8284201822098067e87c27e3e56a3e4858f2f290c8ad8a28e",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "ada32138b65a5d17c641c1d8c6cefe7937f34132b17648926e2d0d19120172c8",
+"home.html": "ede57754566d44757f80b79bda795552b1759e2154ebfb0a0d235b12c10bad9b",
 "icons/apple-touch-icon.png": "56c22a09542eeeecdb32e12673cec49d382ecf2deeac1e7b2ad4c0de6ae89ef3",
 "icons/icon-512.png": "d5546c17f42a3d21c8c795456b5c6893c214f5d74e4eb5764d8ba1886a390555",
-"images/glass-pill.webp": "a44e9453ad29dbe779c6deb92786431a2ec14f12c7a6ae48617ae59bbb1007dc",
-"images/glass-round.webp": "b4a11a92c5a4b15f1bf6c14cb1324aacab4d0550ffe883badc7ce616fa5880c7",
+"images/glass-pill.webp": "e4536c9430a89090df4e33f9d506707523ed9a0d0b6f6df38f98a47e32869f0e",
+"images/glass-round.webp": "7dd6e5de154ce309dc7009c7735a68566ed11b7f079faa4acf475d2b99246d3d",
 "index.html": "2d26476e0da95a2c28c15f5e390aeff71e9e723e008d871c1f9d2e2020448e52",
 "offline.js": "420847bb2dfff9bacc317fa953f7011503028c0101fbae8c125a696b3abedb15"
 }/* END */;
