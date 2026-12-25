@@ -37,6 +37,7 @@ body{transition:opacity .3s}
 <video id="clip" src="animation/intro.mp4" poster="images/intro.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
 <img id="soil" src="images/intro-soil.webp" alt=""><div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 <script>
+try{['leafly-now','leafly-plants'].forEach(k=>sessionStorage.removeItem(k))}catch{} // a new opening: new clips
 const clip=document.getElementById('clip');
 const INTRO=6000; // from the moment the clip starts moving
 let gone=false,timer;

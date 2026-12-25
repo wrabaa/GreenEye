@@ -17,6 +17,7 @@ html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-b
 html.app,html.app body{height:100vh;overflow:visible}
 /* Behind everything: one plain colour, with the wet leaves behind the menu */
 #bg{position:fixed;left:0;top:0;width:calc(100vw + 48px);height:100vh;height:100lvh;transition:transform .45s cubic-bezier(.25,.8,.3,1)}
+@view-transition{navigation:auto}
 @keyframes in{from{opacity:0}}
 /* Settings: the glass bubble, top right */
 #set{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:52px;height:52px;animation:in .6s ease-out}
@@ -34,6 +35,31 @@ html.app,html.app body{height:100vh;overflow:visible}
 .top video[src*=earthworm]{transform:translateY(-13%)} /* he walks low, under the title */
 h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8);font:300 34px/1.2 Tight,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
+/* The Plants page: a list with pictures and a search bar. It scrolls up under the clip. */
+.scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px))}
+.scroll::-webkit-scrollbar{display:none}
+#track .scroll{padding-top:0}.scroll h1{padding-top:30vh;padding-top:30lvh} /* padding on the page itself would stop the search bar halfway */
+.find{position:sticky;z-index:2;top:calc(env(safe-area-inset-top) + 12px);margin:22px 0 6px}
+.find:before{content:"";position:absolute;inset:-120px -24px -14px;background:linear-gradient(#051F20 calc(100% - 26px),rgba(5,31,32,0));opacity:0;transition:opacity .25s;pointer-events:none}
+.up .find:before{opacity:1}
+.find label{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 18px;border-radius:27px;background:rgba(218,241,222,.09);box-shadow:inset 0 0 0 1px rgba(226,236,226,.34),inset 0 0 9px rgba(226,240,226,.14)}
+.find svg{flex:none;width:21px;height:21px}
+.find input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--g6);font:300 18px Tight,system-ui,sans-serif;outline:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#A9C9B2;opacity:1}.find input::-webkit-search-cancel-button{display:none}
+.find label:focus-within{box-shadow:inset 0 0 0 1.500px var(--g6)}
+.find button{width:44px;height:44px;margin-right:-14px;visibility:hidden}.find .has button{visibility:visible}
+#list{text-align:left;padding-bottom:150px;min-height:100vh;min-height:100lvh}
+#list h2{margin:26px 0 4px;font:300 24px/1.2 Tight,system-ui,sans-serif;color:var(--g6)}
+.plant{display:grid;grid-template-columns:72px 1fr 24px;gap:14px;align-items:center;min-height:88px;color:inherit;text-decoration:none;border-bottom:1px solid rgba(218,241,222,.1)}
+.plant:active .pic{transform:scale(.95)}
+.pic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1d4a3c,#0B2B26 72%);transition:transform .2s}
+.pic img{width:76px;height:76px}.pic svg{width:26px;height:26px;color:#4f8a72;filter:none}
+.plant b{display:block;font:300 19px/1.25 Tight,system-ui,sans-serif;color:var(--g6)}
+.plant i{display:block;font:400 16px/1.5 "Geeza Pro","Noto Naskh Arabic",system-ui;color:var(--g5)}
+.plant small{font:300 13px/1.3 Tight,system-ui,sans-serif;color:#A9C9B2}
+#none{padding:30px 0;color:#B9D3C0;font:300 17px/1.5 Tight,system-ui,sans-serif}
+#set{transition:opacity .25s,visibility .25s}#set.away{opacity:0;visibility:hidden}
+#say{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);padding:11px 20px;border-radius:24px;background:#DAF1DE;color:#051F20;font:300 16px Tight,system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}#say.on{opacity:1}
 /* The menu in the card style: soft blur, thin silver edge, pale circle with the icon, small words beside it */
 #menu{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,calc(env(safe-area-inset-bottom) + 2px));width:min(calc(100vw - 28px),372px);height:54px;display:flex;gap:5px;animation:in .6s ease-out}
 .pill:before{content:"";position:absolute;inset:0;border-radius:27px;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(3,12,10,.22) 55%,rgba(255,255,255,.04));-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26),inset 0 -5px 10px -5px rgba(235,245,235,.34),0 10px 26px -10px rgba(0,8,6,.6)}
@@ -61,9 +87,10 @@ const $=i=>document.getElementById(i);
 const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Methods','M0-5C-3-7.500-6-7.500-9-7V6C-6 5.500-3 5.500 0 8 3 5.500 6 5.500 9 6V-7C6-7.500 3-7.500 0-5ZM0-5V8'],['My Towers','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
 // A new shuffle each time the app opens: every page gets a different clip and keeps it until the next opening.
 const ALL=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
-const CLIPS=(()=>{let last=[];try{last=JSON.parse(localStorage.getItem('leafly-clips'))||[]}catch{}
+const CLIPS=(()=>{try{const now=JSON.parse(sessionStorage.getItem('leafly-now'));if(now)return now}catch{} // back from a plant: same clips
+  let last=[];try{last=JSON.parse(localStorage.getItem('leafly-clips'))||[]}catch{}
   let c;do{c=[...ALL];for(let i=c.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}c.length=5}while(c.some((n,i)=>n===last[i]));
-  try{localStorage.setItem('leafly-clips',JSON.stringify(c))}catch{}return c})();
+  try{localStorage.setItem('leafly-clips',JSON.stringify(c));sessionStorage.setItem('leafly-now',JSON.stringify(c))}catch{}return c})();
 let page=0;
 PAGES.forEach((p,i)=>{
   $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${p[0].replace(' ','\n')}</span></button>`);
@@ -90,6 +117,35 @@ addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].
 function drop(){if(way!=='side')return;way='';drag(false);const fast=Math.abs(dx)>30&&Date.now()-t0<300,far=Math.abs(dx)>innerWidth*.3;const n=page+(dx<0?1:-1);(fast||far)&&n>=0&&!(page>=3&&dx<0)?go(n):place(0)}
 addEventListener('touchend',drop,{passive:true});addEventListener('touchcancel',()=>{dx=0;drop()},{passive:true});
 go(0);
+// ---- Plants: the list ----
+const PL=views[1];PL.classList.add('scroll');PL.querySelector('p').remove();
+PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="list"></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="say" role="status"></div>');
+const READY=['tomato-round','basil-italian']; // plants that have their page and picture
+const q=$('q'),list=$('list'),LEAF='<svg viewBox="-12 -12 24 24"><path d="M0 9V-1M0-1C-5-1-8-4-8-8-3-8 0-5 0-1ZM0 2C0-2 3-5 8-5 8-1 5 2 0 2Z"/></svg>';
+// the same letter written in different ways counts as one, in English and Arabic
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g,'').replace(/[\u0622\u0623\u0625]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u06cc]/g,'\u064a').replace(/\u06a9/g,'\u0643').replace(/\u06be/g,'\u0647').replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim();
+// one wrong, missing or extra letter is forgiven
+function near(a,w){if(a.length<4)return false;for(const s of[w.slice(0,a.length-1),w.slice(0,a.length),w.slice(0,a.length+1)]){let i=0,j=0,e=0;while(i<a.length&&j<s.length){if(a[i]===s[j]){i++;j++}else{if(++e>1)break;if(a.length>s.length)i++;else if(a.length<s.length)j++;else{i++;j++}}}if(e+(a.length-i)+(s.length-j)<=1)return true}return false}
+let plants=[];
+function show(){
+  const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
+  let hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
+  let g='',h='';for(const p of hit){if(p.g!==g){g=p.g;h+=`<h2>${g}</h2>`}
+    const ok=READY.includes(p.id),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
+    h+=`<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${ok?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en}</b><i lang="ar">${p.ar}</i>${t?`<small>${t}</small>`:''}</span>${ok?'<svg viewBox="-12 -12 24 24"><path d="M-3-6L3 0-3 6"/></svg>':''}</a>`}
+  list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
+const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop}))}catch{}};
+q.addEventListener('input',()=>{show();toBar()});
+const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
+q.addEventListener('focus',()=>setTimeout(toBar,60));q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
+PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault();q.value='';show();q.focus()});
+list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
+const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',u&&page===1)};PL.addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
+fetch('data/plants.json').then(r=>r.json()).then(d=>{plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
+  let was;if(location.hash==='#plants')try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
+  if(was)q.value=was.q;show();if(was)PL.scrollTop=was.y;top_()});
+if(location.hash==='#plants'){drag(true);go(1);$('track').offsetWidth;drag(false)}
 </script>
 <script src="offline.js"></script>
 </body>
