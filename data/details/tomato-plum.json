@@ -1,0 +1,14 @@
+{
+"crop":"tomato",
+"en":"Plum tomato",
+"ar":"بندورة روما",
+"say":"The one for sauce and jars.",
+"facts":[["Sprouts","6-8 days","OR"],["Ready","70-100 days","T-rio,T-roma","Counted after moving it outside. Each seed has its own number: see The bag","days outside"],["Sun","Full","UT"],["Space","50 cm","S"]],
+"cal":[["Sow in a tray",2,3,"#DAF1DE","S"],["Sow outside",4,5,"#8EB69B","S"],["Move outside",4,5,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",6,9,"#E9B44C","S,T-rio,T-roma","Counted: 70 to 100 days after moving"]],
+"life":[["Sprout",8,"#DAF1DE"],["Young plant in the tray",52,"#8EB69B"],["Growing outside",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Day 60"],[160,"Ready, day 130-160"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","350","T-rio,T-roma"],["Rio Grande","110 g, 70 days. Stops by itself. Sauce","T-rio"],["Roma VF","60 g, 100 days. Stops by itself. Fresh, or peeled in jars","T-roma"],["Where","Majama Agri",""]]],
+"move":["move","Move it outside",{"space":[50,60]},[["When","60 days after sowing","S"],["Size","15-25 cm, 5-7 leaves","UT"],["Soil warmer than","16 °C","UT"],["Space","50 to 60 cm","S,UT"]]]
+}
+}

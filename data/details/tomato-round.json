@@ -1,19 +1,14 @@
 {
+"crop":"tomato",
 "en":"Tomato",
 "ar":"بندورة",
 "say":"A warm lover. Seed tray at the end of winter, fruit in summer.",
-"facts":[["Sprouts","6-8 days","OR"],["Ready","60-70 days","S","Counted after moving it outside","days outside"],["Sun","Full","UT"],["Space","50 cm","S"]],
-"cal":[["Sow in a tray",2,3,"#DAF1DE","S"],["Sow outside",4,5,"#8EB69B","S"],["Move outside",4,5,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",6,8,"#E9B44C","S","Counted: 60 to 70 days after moving"]],
-"life":[["Sprout",8,"#DAF1DE"],["Young plant in the tray",52,"#8EB69B"],["Growing outside",70,"#E9B44C"]],
-"ticks":[[0,"Seed"],[60,"Day 60"],[130,"Ready, day 120-130"]],
-"steps":[
-["bag","The bag",{},[["Seeds in 1 gram","350","S"],["Where","Majama Agri",""]]],
-["sow","Sow",{"depth":1},[["How deep","1 to 1.3 cm","S,UT"],["In a tray","Feb - Mar","S"],["Outside","Apr - May","S"]],"Cover the seed and keep the soil damp."],
-["sprout","Sprout",{"temp":[10,16,29,35]},[["At 25 °C","6 days","OR"],["At 20 °C","8 days","OR"]],"Then keep it a bit cooler, 18 to 21 °C, with 14 to 16 hours of lamp.","UT"],
-["move","Move it outside",{"space":[50,60]},[["When","60 days after sowing","S"],["Size","15-25 cm, 5-7 leaves","UT"],["Soil warmer than","16 °C","UT"],["Space","50 to 60 cm","S,UT"]]],
-["grow","Grow",{"range":[["pH",5,7.5,[[6,6.5,"Oklahoma State"],[5.5,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[2,4,"Oklahoma State"],[2.2,2.8,"Hydro Experts"]]]],"s":"OK,HE"},[["Water, in soil","2.5-5 cm a week","UT"],["Food, in soil","Week 4 and week 8","UT"],["Lamp light, a day","15 mol or more","MS"]],"Flowers fall when the night is under 10 °C or the day over 35 °C.","UT"],
-["bad","Problems",{"bad":[["Curled, sticky leaves","Aphids. Strong water spray or soap."],["Big holes, black droppings","Hornworm. Pick it off by hand."],["Black spot under the fruit","Uneven water. Water regularly and cover the soil."],["Dark spots on leaves","Blight. Do not wet the leaves in the evening."]],"s":"UT"},[]],
-["pick","Harvest",{},[["From flower to ripe","25-35 days","UT"],["Pick when","Full colour, still firm","UT"],["For one person","2-3 plants","UT"]]],
-["eat","Eat and keep",{},[["Fresh","1-2 weeks at 10-13 °C","UT"],["Not in the fridge for long","Cold hurts it","UT"],["Also good for","Juice, jars, freezer","UT"],["Save your own seeds","No source yet",""]]]
-]
+"facts":[["Sprouts","6-8 days","OR"],["Ready","70-80 days","T-ace,T-marglobe,T-pierre","Counted after moving it outside. Each seed has its own number: see The bag","days outside"],["Sun","Full","UT"],["Space","50 cm","S"]],
+"cal":[["Sow in a tray",2,3,"#DAF1DE","S"],["Sow outside",4,5,"#8EB69B","S"],["Move outside",4,5,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",6,8,"#E9B44C","S,T-ace,T-marglobe,T-pierre","Counted: 70 to 80 days after moving"]],
+"life":[["Sprout",8,"#DAF1DE"],["Young plant in the tray",52,"#8EB69B"],["Growing outside",80,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Day 60"],[140,"Ready, day 130-140"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","350","T-ace,T-marglobe,T-pierre"],["Ace 55 VF","170 g, 80 days. In between. Eating fresh","T-ace"],["Marglobe","180 g, 80 days. Keeps growing. Eating fresh","T-marglobe"],["Saint Pierre","190 g, 70 days. Keeps growing. Eating fresh","T-pierre"],["Money Maker: its own numbers","No source yet",""],["Where","Majama Agri",""]]],
+"move":["move","Move it outside",{"space":[50,60],"dis":1},[["When","60 days after sowing","S"],["Size","15-25 cm, 5-7 leaves","UT"],["Soil warmer than","16 °C","UT"],["Space, booklet and Utah","50 to 60 cm","S,UT"],["Space, on the seed's page","30 x 80 cm","T-marglobe,T-pierre"]]]
+}
 }

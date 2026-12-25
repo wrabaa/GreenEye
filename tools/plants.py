@@ -23,6 +23,10 @@ def check(who, what, value, src):
 
 for n in sorted(details):
     d = load(f'data/details/{n}.json')
+    if 'crop' in d:  # shared by the whole crop, the plant's own file only says what is different
+        c = load(f'data/crops/{d["crop"]}.json'); own = d.get('steps', {})
+        bad += [f'{n}: unknown step "{k}"' for k in own if k not in [s[0] for s in c['steps']]]
+        d = {**c, **d, 'steps': [own.get(s[0], s) for s in c['steps']]}
     for a, b, s, *_ in d['facts']: check(n, a, b, s)
     for a, m1, m2, _, s, *_ in d['cal']:
         check(n, a, f'months {m1}-{m2}', s)

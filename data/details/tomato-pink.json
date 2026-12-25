@@ -1,0 +1,10 @@
+{
+"crop":"tomato",
+"en":"Pink tomato",
+"ar":"بندورة زهرية",
+"say":"Grows like the others. Its own numbers are still missing.",
+"facts":[["Sprouts","6-8 days","OR"],["Ready","60-70 days","S","For tomatoes in general, counted after moving it outside. For this pink one: no source yet","days outside"],["Sun","Full","UT"],["Space","50 cm","S"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","350","S"],["Pink Tomato: its own numbers","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

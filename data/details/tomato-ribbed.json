@@ -1,0 +1,14 @@
+{
+"crop":"tomato",
+"en":"Ribbed tomato",
+"ar":"بندورة مفعوصة",
+"say":"Flat, wide and full of folds.",
+"facts":[["Sprouts","6-8 days","OR"],["Ready","60-80 days","T-marmande,T-fiorentino,T-pantano","Counted after moving it outside. Each seed has its own number: see The bag","days outside"],["Sun","Full","UT"],["Space","50 cm","S"]],
+"cal":[["Sow in a tray",2,3,"#DAF1DE","S"],["Sow outside",4,5,"#8EB69B","S"],["Move outside",4,5,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",6,8,"#E9B44C","S,T-marmande,T-fiorentino,T-pantano","Counted: 60 to 80 days after moving"]],
+"life":[["Sprout",8,"#DAF1DE"],["Young plant in the tray",52,"#8EB69B"],["Growing outside",80,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Day 60"],[140,"Ready, day 120-140"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","350","T-marmande,T-fiorentino,T-pantano"],["Marmande","160 g, 60 days. In between. Good flavour","T-marmande"],["Fiorentino","180 g, 60 days. Keeps growing. Fresh and sauce","T-fiorentino"],["Pantano","300 g, 80 days. Keeps growing. Eating fresh","T-pantano"],["Where","Majama Agri",""]]],
+"move":["move","Move it outside",{"space":[50,60],"dis":1},[["When","60 days after sowing","S"],["Size","15-25 cm, 5-7 leaves","UT"],["Soil warmer than","16 °C","UT"],["Space, booklet and Utah","50 to 60 cm","S,UT"],["Space, on the seed's page","30 x 80 cm","T-fiorentino,T-pantano"]]]
+}
+}
