@@ -164,10 +164,14 @@ PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault()
 list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
 const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',u&&page===1)};PL.addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
 fetch('data/plants.json').then(r=>r.json()).then(d=>{plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
-  let was;if(location.hash==='#plants')try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
+  let was;if(location.hash==='#plants'||stay!==null)try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
   if(was){q.value=was.q;kind(!!was.f)}show();if(was)PL.scrollTop=was.y;top_()});
-if(location.hash==='#plants'){drag(true);go(1);$('track').offsetWidth;drag(false)}
+// after a refresh: the same page, the same search
+let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.removeItem('leafly-page')}catch{}
+window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionStorage.setItem('leafly-page',page)}catch{}};
+if(stay!==null||location.hash==='#plants'){drag(true);go(stay!==null?+stay:1);$('track').offsetWidth;drag(false)}
 </script>
+<script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>
