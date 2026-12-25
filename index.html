@@ -7,13 +7,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Green Eye">
-<meta name="theme-color" content="#07110B">
+<meta name="theme-color" content="#2E3C35">
 <title>Green Eye</title>
 <style>
-html,body{margin:0;height:100%;background:#12241C;overflow:hidden}
-/* lvh = the whole iPhone screen, behind the clock and the home bar */
+html,body{margin:0;height:100%;background:#2E3C35;overflow:hidden;overscroll-behavior:none}
 #clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
+/* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
+   which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
+html.app,html.app body{height:100vh;overflow:visible}
 </style>
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
 <!-- Plays once, then rests on the grown plant. Tap to play again. -->
