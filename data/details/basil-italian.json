@@ -1,0 +1,19 @@
+{
+"en":"Basil",
+"ar":"حبق",
+"say":"Fast and generous. The more you cut, the more it gives.",
+"facts":[["Sprouts","5-14 days","MN,UB"],["Ready","70 days","S","Counted after moving it, or after sowing outside","days outside"],["Sun","Full","UB"],["Space","30 cm","S,UB"]],
+"cal":[["Sow in a tray",2,8,"#DAF1DE","S"],["Sow outside",4,8,"#8EB69B","S"],["Move outside",3,9,"#4F9C8C","S","Counted: 25 days after the tray"],["Harvest",5,11,"#E9B44C","S","Counted: 70 days after moving, or after sowing outside"]],
+"life":[["Sprout",14,"#DAF1DE"],["Tray",11,"#8EB69B"],["Growing outside",70,"#E9B44C"]],
+"ticks":[[0,"Seed"],[25,"Day 25"],[95,"Ready, day 95"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","800","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1,"dis":1},[["Sgaravatti says","1 cm deep","S"],["Utah State says","0.3 cm deep","UB"],["In a tray","Feb - Aug","S"],["Outside","Apr - Aug","S"]],"Cover lightly and never let it dry.","UB"],
+["sprout","Sprout",{"temp":[null,24,29,null],"dis":1},[["Minnesota says","5-7 days","MN"],["Clemson says","5-10 days","CL"],["Utah State says","10-14 days","UB"]]],
+["move","Move it outside",{"space":[30,30],"dis":1},[["Sgaravatti says","After 25 days","S"],["Utah State says","After 4-6 weeks","UB"],["Space","30 cm","S,UB"]],"Only when the cold nights are finished.","UB"],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5,6,"Oklahoma State"],[5.5,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1,1.6,"Oklahoma State"],[1,1.4,"Hydro Experts"]]]],"s":"OK,HE"},[["Water, in soil","3.8 cm a week","UB"],["Food, in a pot","Every week","UB"],["Lamp light, a day","12 mol or more","MS"]]],
+["bad","Problems",{"bad":[["Holes in the leaves","Slugs or grasshoppers. Traps, or a garden net."],["Rotting roots","Too much water. Let it breathe."],["Leaf spots, dark stems","Shoot blight. Give the plants air."]],"s":"UB"},[]],
+["pick","Harvest",{},[["Start when","6-8 leaves","UB"],["Leave on the stem","2-4 leaves","UB"],["Cut","Before it flowers","UB"]]],
+["eat","Eat and keep",{},[["In a jar, covered, in the fridge","7-10 days","UB"],["Dried","About 1 year","UB"],["Frozen","3-6 months","UB"],["Save your own seeds","No source yet",""]]]
+]
+}

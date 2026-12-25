@@ -1,2 +1,2 @@
 #!/bin/sh
-python3 tools/offline.py && git add sw.js
+python3 tools/plants.py && python3 tools/offline.py && git add sw.js data/plants.json

@@ -11,10 +11,13 @@ const FILES=/* FILES */{
 "animation/plants.mp4": "17ca29df1c3c18321576f87ef3dd4c5ba9fcd1c615cbfaf8b06a7445dd516d80",
 "animation/search.mp4": "6a1e608216846637762ffc641e531ac99d66c08ea97e776e4b2137d46c3bbc57",
 "animation/seed-tray.mp4": "e2045bc16ec8e545030af50f12a1a1f3864a68b481736e85bcc22969464670c6",
-"data/plants.json": "01ff46f9b8287ba1c8897c845de822f902ddf6f94e77d468a0198236ecf87c7f",
+"data/details/basil-italian.json": "3afe77fd40b6b9294d47eb25a1c3aaf7aab5f73d005a765d083b74e3ee8b8b47",
+"data/details/tomato-round.json": "030455edc21194fe846f3315519e610cfb06a461bb23bad78c291edfeb2f54d9",
+"data/plants.json": "1f6fb02d03f66680cdaa634dc5d30f8571ad2390c66d62a6acd6b0cca6bce0dc",
+"data/sources.json": "f8702e161aed47dbcdf181e76f8ec8e38ccbf37023a012eee2a57ce98676128f",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "f1d27da7015f390e209b2c370a2fe9d154c3dd5eb565e19c8aca0b54bd1e0663",
+"home.html": "46197aef18a7563e55550185b4a5df956959914e4ff6f8c9eec63e4059487ef6",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
@@ -48,7 +51,7 @@ const FILES=/* FILES */{
 "images/seed-tray.jpg": "3fd113015b63ca33ab847c41dcb782187f295b647de197a17cb3965b514cbc51",
 "index.html": "2c694af2a8695a57b4276d904c1a5538970ba4ddd13a2ec3c24dc8577e4fcabf",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c",
-"plant.html": "3418353a18ef416931732e8052c16eec8e58d83f7729880fb3a2df21d841bb90"
+"plant.html": "1a68d65455684a8c32323e2c62db352641119f91d572c338bf3ac479046f762e"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
 const key=n=>BASE+n+'?v='+FILES[n].slice(0,16);

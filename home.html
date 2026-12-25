@@ -136,9 +136,6 @@ go(0);
 const PL=views[1];PL.classList.add('scroll');PL.querySelector('p').remove();
 PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="kind" role="group" aria-label="Show"><button aria-pressed="true">Food</button><button aria-pressed="false">Flowers</button></div><div id="list"></div>');
 document.body.insertAdjacentHTML('beforeend','<div id="say" role="status"></div>');
-const READY=['tomato-round','basil-italian']; // plants that have their page
-const SEEN=['tomato-round','basil-italian','parsley','coriander','mint','thyme','cucumber','pepper-bell-red','strawberry','green-onion','kale-curly','spinach','rocket','lettuce-curly']; // plants that have a small picture, images/plants/small/
-const WHOLE=['tomato-round']; // new pictures, with the roots
 const LEAF='<svg viewBox="-12 -12 24 24"><path d="M0 9V-1M0-1C-5-1-8-4-8-8-3-8 0-5 0-1ZM0 2C0-2 3-5 8-5 8-1 5 2 0 2Z"/></svg>';
 const q=$('q'),list=$('list');
 // the same letter written in different ways counts as one, in English and Arabic
@@ -151,8 +148,8 @@ kinds.forEach((b,i)=>b.addEventListener('click',()=>{if(flowers===!!i)return;kin
 function show(){
   const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
   $('kind').hidden=!!w.length;const from=w.length?plants:plants.filter(p=>!!p.f===flowers);let hit=from.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
-  const card=p=>{const ok=READY.includes(p.id),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
-    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${SEEN.includes(p.id)?`<img src="images/plants/small/${p.id}.webp" alt=""${WHOLE.includes(p.id)?' class="whole"':''}>`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}</span><i lang="ar">${p.ar}</i></a>`};
+  const card=p=>{const ok=p.r,t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
+    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt=""${p.w?' class="whole"':''}>`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}</span><i lang="ar">${p.ar}</i></a>`};
   let g='',h='';for(const p of hit){if(p.g!==g){g=p.g;h+=`<h2>${g}</h2>`}h+=card(p)}
   list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
 const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers}))}catch{}};
