@@ -7,19 +7,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leafly">
-<meta name="theme-color" content="#14211B">
+<meta name="theme-color" content="#0B2B26">
 <title>Leafly</title>
 <style>
-html,body{margin:0;height:100%;background:#14211B;overflow:hidden;overscroll-behavior:none}
+/* Leafly colours, dark to light */
+:root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE}
+html,body{margin:0;height:100%;background:var(--g2);overflow:hidden;overscroll-behavior:none}
 #clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
 /* Soft fade at the bottom into the page colour. It is solid for the last 64px, so no edge can show there. */
-#fade{position:fixed;left:0;width:100vw;height:230px;top:calc(100vh - 230px);top:calc(100lvh - 230px);pointer-events:none;background:linear-gradient(rgba(20,33,27,0),rgba(20,33,27,.45) 35%,#14211B calc(100% - 64px))}
+#fade{position:fixed;left:0;width:100vw;height:230px;top:calc(100vh - 230px);top:calc(100lvh - 230px);pointer-events:none;background:linear-gradient(rgba(11,43,38,0),rgba(11,43,38,.45) 35%,var(--g2) calc(100% - 64px))}
 /* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
    which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
 html.app,html.app body{height:100vh;overflow:visible}
 /* The name, under the capsule so the animation stays clear */
 @font-face{font-family:Heavy;src:url(fonts/anton.woff2)}@font-face{font-family:Thin;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
-#name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:#F1F2E4;text-shadow:0 1px 10px rgba(8,16,12,.35);font-weight:400}
+#name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--g6);text-shadow:0 1px 10px rgba(5,31,32,.35);font-weight:400}
 #name b{opacity:.82;font:400 44px/1.02 Heavy;letter-spacing:-.5px}#name span{opacity:.9;font:300 12.4px/1 Thin;letter-spacing:.2px;margin-top:5px}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
