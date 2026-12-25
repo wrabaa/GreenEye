@@ -49,6 +49,11 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .find label:focus-within{border-color:var(--g6)}
 .find button{width:44px;height:44px;margin-right:-14px;visibility:hidden}.find .has button{visibility:visible}
 #list{text-align:left;padding-bottom:150px;min-height:100vh;min-height:100lvh}
+/* Food and flowers are two sections. While searching, both are searched. */
+#kind{display:flex;gap:30px;margin:14px 0 -14px 6px}#kind[hidden]{display:none}
+#kind button{height:44px;font:300 18px Tight,system-ui,sans-serif;color:#8EB69B;transition:color .25s}
+#kind button:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--g6);transform:scaleX(0);transition:transform .3s}
+#kind [aria-pressed=true]{color:var(--g6)}#kind [aria-pressed=true]:after{transform:none}
 #list h2{margin:38px 0 26px 6px;font:300 24px/1.2 Tight,system-ui,sans-serif;color:var(--g6)}
 /* Each plant floats on the dark background with its name, no card behind it */
 .plant{position:relative;display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;min-height:56px;margin:0 0 20px;padding:0 6px 0 0;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
@@ -126,7 +131,7 @@ addEventListener('touchend',drop,{passive:true});addEventListener('touchcancel',
 go(0);
 // ---- Plants: the list ----
 const PL=views[1];PL.classList.add('scroll');PL.querySelector('p').remove();
-PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="list"></div>');
+PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="kind" role="group" aria-label="Show"><button aria-pressed="true">Food</button><button aria-pressed="false">Flowers</button></div><div id="list"></div>');
 document.body.insertAdjacentHTML('beforeend','<div id="say" role="status"></div>');
 const READY=['tomato-round','basil-italian']; // plants that have their page
 const SEEN=['tomato-round','basil-italian','parsley','coriander','mint','thyme','cucumber','pepper-bell-red','strawberry','green-onion','kale-curly','spinach','rocket','lettuce-curly']; // plants that have a small picture, images/plants/small/
@@ -137,15 +142,17 @@ const q=$('q'),list=$('list');
 const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g,'').replace(/[\u0622\u0623\u0625]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u06cc]/g,'\u064a').replace(/\u06a9/g,'\u0643').replace(/\u06be/g,'\u0647').replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim();
 // one wrong, missing or extra letter is forgiven
 function near(a,w){if(a.length<4)return false;for(const s of[w.slice(0,a.length-1),w.slice(0,a.length),w.slice(0,a.length+1)]){let i=0,j=0,e=0;while(i<a.length&&j<s.length){if(a[i]===s[j]){i++;j++}else{if(++e>1)break;if(a.length>s.length)i++;else if(a.length<s.length)j++;else{i++;j++}}}if(e+(a.length-i)+(s.length-j)<=1)return true}return false}
-let plants=[];
+let plants=[],flowers=false;const kinds=[...$('kind').children];
+const kind=f=>{flowers=f;kinds.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===f))};
+kinds.forEach((b,i)=>b.addEventListener('click',()=>{if(flowers===!!i)return;kind(!!i);show()}));
 function show(){
   const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
-  let hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
+  $('kind').hidden=!!w.length;const from=w.length?plants:plants.filter(p=>(p.g==='Flowers')===flowers);let hit=from.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
   const card=p=>{const ok=READY.includes(p.id),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
     return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${SEEN.includes(p.id)?`<img src="images/plants/small/${p.id}.webp" alt=""${WHOLE.includes(p.id)?' class="whole"':''}>`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}</span><i lang="ar">${p.ar}</i></a>`};
-  let g='',h='';for(const p of hit){if(p.g!==g){g=p.g;h+=`<h2>${g}</h2>`}h+=card(p)}
+  let g='',h='';for(const p of hit){if(p.g!==g){g=p.g;h+=!w.length&&flowers?'<div style="height:44px"></div>':`<h2>${g}</h2>`}h+=card(p)}
   list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
-const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop}))}catch{}};
+const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers}))}catch{}};
 q.addEventListener('input',()=>{show();toBar()});
 const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
 q.addEventListener('focus',()=>setTimeout(toBar,60));q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
@@ -154,7 +161,7 @@ list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)retur
 const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',u&&page===1)};PL.addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
 fetch('data/plants.json').then(r=>r.json()).then(d=>{plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
   let was;if(location.hash==='#plants')try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
-  if(was)q.value=was.q;show();if(was)PL.scrollTop=was.y;top_()});
+  if(was){q.value=was.q;kind(!!was.f)}show();if(was)PL.scrollTop=was.y;top_()});
 if(location.hash==='#plants'){drag(true);go(1);$('track').offsetWidth;drag(false)}
 </script>
 <script src="offline.js"></script>
