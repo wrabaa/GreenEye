@@ -36,9 +36,9 @@ html.app,html.app body{height:100vh;overflow:visible}
 const clip=document.getElementById('clip');
 // Tap: starts the clip if iPhone Low Power Mode blocked it, or plays it again once it has ended.
 document.addEventListener('click',()=>{if(clip.paused)clip.play().catch(()=>{})});
-// Remove the old app's offline copy. Only Green Eye's own: other apps share this address.
-if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(new URL(r.scope).pathname.startsWith('/GreenEye/'))r.unregister()}));
-if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>{if(k.startsWith('gep-'))caches.delete(k)}));
+// If the saved clip will not play as a stream, load it whole and try once more.
+clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('clips/firstpage.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
 </script>
+<script src="offline.js"></script>
 </body>
 </html>
