@@ -108,10 +108,11 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 #kind [aria-pressed=true]{color:var(--g6)}#kind [aria-pressed=true]:after{transform:none}
 #list h2{margin:18px 0 10px 6px;font:300 24px/1.2 Tight,system-ui,sans-serif;color:var(--g6)}
 /* Each plant floats on the dark background with its name, no card behind it */
-.plant{position:relative;display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;min-height:56px;margin:0 0 16px;padding:0 6px 0 0;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.plant{position:relative;display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;min-height:56px;margin:0 0 16px;padding:0 6px 0 0;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .plant:active{transform:scale(.97)}
 .pic{position:relative;align-self:end;height:56px;display:grid;place-items:center}
-.pic img{position:absolute;left:42%;top:50%;transform:translate(-50%,-50%);height:106px;max-width:88px;filter:drop-shadow(0 5px 5px rgba(0,8,6,.6))}
+/* every picture in the same box: same middle line, same height, never squeezed, roots on one line */
+.pic img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:102px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px rgba(0,8,6,.6))}
 @keyframes float{50%{translate:0 -7px;rotate:1.2deg}}
 .pic img{animation:float 6s ease-in-out infinite}.plant:nth-of-type(3n) img{animation-delay:-2s}.plant:nth-of-type(3n+1) img{animation-delay:-4s}
 .plant:has(img){min-height:114px;margin-bottom:20px}.pic:has(img){height:112px}
