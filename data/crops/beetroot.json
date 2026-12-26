@@ -11,7 +11,7 @@
 ["sow","Sow",{"depth":2},[["How deep, booklet","2 cm","S"],["How deep, Utah","1.3-2.5 cm","UBE"],["Outside","Feb - Sep","S"],["Sow again","Every 2-3 weeks","UBE"]]],
 ["sprout","Sprout",{"temp":[4,10,29,35],"s":"OR"},[["At 20 °C","6 days","OR"],["In the garden, Utah","7-14 days","UBE"]]],
 ["move","Thin and space",{"space":[8,10]},[["Between plants, Utah","8-10 cm","UBE"],["Between rows, Utah","30-45 cm","UBE"],["Booklet","30 x 15 cm","S"]]],
-["grow","Grow",{},[["Sun","Full","UBE"],["Water","Evenly, above all the first 6 weeks","UBE"],["Feed","6 weeks after sprouting","UBE"],["pH and EC, for towers","No source yet",""]],"",""],
+["grow","Grow",{},[["Sun","Full","UBE"],["Water","Evenly, above all the first 6 weeks","UBE"],["Feed","6 weeks after sprouting","UBE"],["pH, for towers","7.0-7.2","HE"],["EC, for towers","1.4-2.2","HE"]],"",""],
 ["bad","Problems",{"bad":[["Cracked roots","Dry, then very wet soil."],["Woody roots","Heat above 29 °C and too little water."],["Black sunken spots","Not enough boron."],["Small roots","Plants too close. Thin them."]],"s":"UBE"},[]],
 ["pick","Harvest",{},[["Leaves","When 10-15 cm tall","UBE"],["Roots","When full size, before hard frost","UBE"]]],
 ["eat","Eat and keep",{},[["Keeps","2-4 months at 0 °C, damp air","UBE"]]]

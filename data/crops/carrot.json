@@ -8,10 +8,10 @@
 "ticks":[],
 "steps":[
 ["bag","The bag",{},[["Seeds in 1 gram","800","S"],["Where","Majama Agri",""]]],
-["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","UCA"],["Outside","Feb - Sep","S"],["Sow again","Every 4 weeks","UCA"]],"Sow it where it will stay.","S"],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6 cm","UCA"],["Outside","Feb - Sep","S"],["Sow again","Every 4 weeks","UCA"]],"Sow it where it will stay.","S"],
 ["sprout","Sprout",{"temp":[4,7,29,35],"s":"OR"},[["At 20 °C","7 days","OR"],["In the garden, Utah","14-21 days","UCA"]]],
 ["move","Thin and space",{"space":[5,8]},[["Thin when","3-4 true leaves","UCA"],["Between plants","5-8 cm","UCA"],["Between rows, Utah","30-45 cm","UCA"],["Between rows, booklet","30 cm","S"]]],
-["grow","Grow",{},[["Sun","Full","UCA"],["Soil","Deep, loose, drains well","UCA"],["Water","Evenly, no swings","UCA"],["Feed","6 weeks after sprouting","UCA"],["pH and EC, for towers","No source yet",""]],"",""],
+["grow","Grow",{},[["Sun","Full","UCA"],["Soil","Deep, loose, drains well","UCA"],["Water","Evenly, no swings","UCA"],["Feed","6 weeks after sprouting","UCA"],["pH, for towers","5.8-6.3","HE"],["EC, for towers","1.4-2.2","HE"]],"",""],
 ["bad","Problems",{"bad":[["Split, forked roots","Stones, heavy soil or root damage."],["Pale roots","Heat above 29 °C. Water and mulch."],["Carrot fly","Cover the rows with fabric."],["Leaf blight","Comes when leaves stay wet."]],"s":"UCA"},[]],
 ["pick","Harvest",{},[["From seed, Utah","70-100 days","UCA"]]],
 ["eat","Eat and keep",{},[["Keeps","2-4 weeks at 0 °C, damp air","UCA"],["Keep away from","Apples and pears: it turns bitter","UCA"]]]

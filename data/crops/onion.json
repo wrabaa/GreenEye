@@ -11,7 +11,7 @@
 ["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","UON"],["In a tray","Jan - Mar","S"],["Outside","Feb - Mar","S"]]],
 ["sprout","Sprout",{"temp":[2,10,35,35],"s":"OR"},[["At 20 °C","5 days","OR"],["In the garden, Utah","2-3 weeks","UON"]]],
 ["move","Thin and space",{"space":[8,10]},[["Between plants, Utah","8-10 cm","UON"],["Between rows, Utah","20-40 cm","UON"],["Booklet","25 x 15 cm","S"]]],
-["grow","Grow",{},[["Water","Moist 30 cm deep","UON"],["Weeds","Matter most the first 2 months","UON"],["Feed","Nothing after mid July","UON"],["pH and EC, for towers","No source yet",""]],"",""],
+["grow","Grow",{},[["Water","Moist 30 cm deep","UON"],["Weeds","Matter most the first 2 months","UON"],["Feed","Nothing after mid July","UON"],["pH, for towers","6.0-7.0","HE"],["EC, for towers","1.8-2.2","HE"]],"",""],
 ["pick","Harvest",{},[["Green leaves","From 50 days","UON"],["Bulbs, Utah","100-120 days","UON"],["Stop watering","When the tops fall over","UON"]]],
 ["eat","Dry and keep",{},[["Dry first","1-2 weeks","UON"],["Cut the leaves","2.5-5 cm above the bulb","UON"],["Keeps","2-4 months, cold and dry","UON"]]]
 ]
