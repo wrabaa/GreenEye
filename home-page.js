@@ -43,7 +43,10 @@ function draw(){if(!all.length||held)return;
   next:`<h2>Get ready for ${month(nx)} <i>${nextIds.length}</i></h2>${strip(nextIds,nx)}`};
   const sky=H.querySelector('#sky');
   box.innerHTML=order().map(k=>`<div class="sec" data-k="${k}">${S[k]||''}</div>`).join('')+`<p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet. Hold any part to move it.</p>`;
-  if(sky)box.querySelector('[data-k=sky]').append(sky)}
+  if(sky)box.querySelector('[data-k=sky]').append(sky);
+  const s=shut();box.querySelectorAll('.sec>h2').forEach(t=>{const x=t.parentNode,c=s.includes(x.dataset.k);x.classList.toggle('shut',c);t.setAttribute('role','button');t.setAttribute('aria-expanded',!c)})}
+// Tap a title to fold that part away or open it again. Remembered on the phone.
+function shut(){try{return JSON.parse(localStorage.getItem('leafly-shut'))||[]}catch{return[]}}
 async function load(){if(!all.length)return;const ids=[...T.load().flatMap(t=>t.plants.map(p=>p.id)),...R.load().flatMap(t=>t.seeds.map(s=>s.id))],m=new Date().getMonth()+1,nx=m%12+1;
   await need([...new Set([...ids,...all.filter(p=>!p.f&&(inMonth(p.id,m)||inMonth(p.id,nx))).map(p=>p.id)])]);draw()}
 box.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1600)}});
@@ -61,6 +64,8 @@ function drop(e){stop();if(!held)return;e.stopPropagation();cancelAnimationFrame
   try{localStorage.setItem('leafly-order',JSON.stringify([...box.querySelectorAll('.sec')].map(x=>x.dataset.k)))}catch{}}
 box.addEventListener('touchend',drop);box.addEventListener('touchcancel',drop);
 box.addEventListener('click',e=>{if(eat){e.stopPropagation();e.preventDefault();eat=false}},true);
+box.addEventListener('click',e=>{const t=e.target.closest('.sec>h2');if(!t)return;const x=t.parentNode,c=x.classList.toggle('shut'),k=x.dataset.k;t.setAttribute('aria-expanded',!c);
+  try{localStorage.setItem('leafly-shut',JSON.stringify([...shut().filter(v=>v!==k),...(c?[k]:[])]))}catch{}});
 box.addEventListener('contextmenu',e=>e.preventDefault());
 H.addEventListener('scroll',()=>$('set').classList.toggle('away',page_()===0&&H.scrollTop>90),{passive:true});
 const page_=()=>views.findIndex(v=>!v.inert);
