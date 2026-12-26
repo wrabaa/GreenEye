@@ -66,8 +66,12 @@ function draw(){const s=read(),d=s.data;
   sky.querySelector('img').addEventListener('error',e=>e.target.remove())}
 async function get_(lat,lon){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw 0;const data=await r.json();keep({lat,lon,at:Date.now(),data});note='';draw()}catch{if(!read().data){note='No weather yet<small>Needs internet. Tap to try again</small>';draw()}}}
 function update(){const s=read();if(s.lat!=null&&(!s.at||Date.now()-s.at>18e5))get_(s.lat,s.lon)}
-sky.addEventListener('click',()=>{const s=read();if(s.data){if(s.lat!=null)get_(s.lat,s.lon);return}
-  if(!navigator.geolocation){note='This phone gives no place';draw();return}
-  navigator.geolocation.getCurrentPosition(p=>get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)),()=>{note='No place allowed<small>Tap to try again</small>';draw()},{timeout:15000,maximumAge:36e5})});
-draw();update();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
+// Ask the phone where it is. It does this by itself the first time; a tap tries again.
+function ask(){if(!navigator.geolocation){note='This phone gives no place';draw();return}
+  note='Looking for your place<small>Tap Allow</small>';draw();
+  navigator.geolocation.getCurrentPosition(p=>get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)),
+    e=>{if(read().data)return;note=e.code===1?'Location is off for Leafly<small>iPhone Settings · Privacy · Location Services. Then tap here</small>':'Could not find your place<small>Tap to try again</small>';draw()},{timeout:15000,maximumAge:36e5})}
+// A tap asks again where the phone is, so the weather follows him
+sky.addEventListener('click',ask);
+draw();if(read().lat==null)ask();else update();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
 })();
