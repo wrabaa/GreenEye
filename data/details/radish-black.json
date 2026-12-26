@@ -1,0 +1,14 @@
+{
+"crop":"radish",
+"en":"Black radish",
+"ar":"فجل أسود",
+"say":"Black outside, white inside.",
+"facts":[["Sprouts","4 days","OR"],["Ready","58 days","S","","days from seed"],["Sun","Full","URA"],["Space","3-5 cm","URA"]],
+"cal":[["Sow outside",4,10,"#8EB69B","S"],["Harvest",6,12,"#E9B44C","S","Counted: 58 days after sowing"]],
+"life":[["Sprout",4,"#DAF1DE"],["Growing",54,"#E9B44C"]],
+"ticks":[[0,"Seed"],[58,"Ready, about day 58"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","120","S"],["Ramolaccio nero","58 days","S"],["Days, maker","About 1 month","T-ramolaccio"],["Where","Majama Agri",""]]],
+"sow":["sow","Sow",{"depth":2},[["How deep","1-2 cm","S"],["Outside","Apr - Oct","S"]]]
+}
+}

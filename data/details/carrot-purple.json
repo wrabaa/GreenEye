@@ -1,0 +1,13 @@
+{
+"crop":"carrot",
+"en":"Purple carrot",
+"ar":"جزر بنفسجي",
+"say":"Deep purple, a surprise on the plate.",
+"facts":[["Sprouts","6-7 days","OR"],["Ready","105 days","S","","days from seed"],["Sun","Full","UCA"],["Space","5-8 cm","UCA"]],
+"cal":[["Sow outside",2,9,"#8EB69B","S"],["Harvest",5,12,"#E9B44C","S","Counted: 105 days after sowing"]],
+"life":[["Sprout",7,"#DAF1DE"],["Growing",98,"#E9B44C"]],
+"ticks":[[0,"Seed"],[105,"Ready, about day 105"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","800","S"],["Viola: its own numbers","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

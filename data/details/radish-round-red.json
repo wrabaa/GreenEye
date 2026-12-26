@@ -1,0 +1,13 @@
+{
+"crop":"radish",
+"en":"Round red radish",
+"ar":"فجل شهري",
+"say":"Small, crisp and quick.",
+"facts":[["Sprouts","4 days","OR"],["Ready","20-30 days","S","","days from seed"],["Sun","Full","URA"],["Space","3-5 cm","URA"]],
+"cal":[["Sow outside",3,10,"#8EB69B","S"],["Harvest",4,11,"#E9B44C","S","Counted: 20-30 days after sowing"]],
+"life":[["Sprout",4,"#DAF1DE"],["Growing",26,"#E9B44C"]],
+"ticks":[[0,"Seed"],[30,"Ready, about day 30"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","120","S"],["Cherry Belle: its own numbers","No source yet",""],["Where to buy","No source yet",""]]]
+}
+}

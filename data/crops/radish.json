@@ -1,0 +1,19 @@
+{
+"en":"Radish",
+"ar":"فجل",
+"say":"The fast one.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","120","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2},[["How deep, booklet","2 cm","S"],["How deep, Utah","1.3 cm","URA"],["Outside","Mar - Oct","S"],["Sow again","Every 10 days","URA"]]],
+["sprout","Sprout",{"temp":[4,7,32,35],"s":"OR"},[["At 20 °C","4 days","OR"],["In the garden, Utah","5-10 days","URA"]]],
+["move","Thin and space",{"space":[3,5]},[["Between plants","2.5-5 cm","URA"],["Between rows, Utah","25-30 cm","URA"],["Between rows, booklet","30 cm","S"]]],
+["grow","Grow",{},[["Sun","Full","URA"],["Water","Often and evenly","URA"],["Heat","Best under 27 °C","URA"],["Feed","3-4 weeks after sprouting","URA"],["pH and EC, for towers","No source yet",""]],"Slow or hot growing makes it sharp.","URA"],
+["bad","Problems",{"bad":[["Split roots","Old roots, or heavy water after a dry spell."],["Flowers too early","Stress in the first weeks."],["Also watch","Flea beetles, root maggots, root rot."]],"s":"URA"},[]],
+["pick","Harvest",{},[["From seed, Utah","25-45 days","URA"],["Pick when","Full size, do not leave it","URA"]]],
+["eat","Eat and keep",{},[["Keeps","2-4 weeks in the fridge, in a bag","URA"]]]
+]
+}
