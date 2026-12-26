@@ -46,7 +46,7 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 /* The Plants page: a list with pictures and a search bar. It scrolls up under the clip. */
 .scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 84px))}
 .scroll::-webkit-scrollbar{display:none}
-#track .scroll{padding-top:0}.scroll h1{padding-top:24vh;padding-top:24lvh} /* padding on the page itself would stop the search bar halfway */
+#track .scroll{padding-top:0}.scroll h1{padding-top:29vh;padding-top:29lvh} /* padding on the page itself would stop the search bar halfway */
 .find{position:sticky;z-index:2;top:calc(env(safe-area-inset-top) + 12px + var(--moved,0px));margin:22px 0 6px}
 .find:before{content:"";position:absolute;inset:-460px -24px -14px;background:linear-gradient(#051F20 calc(100% - 26px),rgba(5,31,32,0));opacity:0;transition:opacity .25s;pointer-events:none}
 .up .find:before{opacity:1}
