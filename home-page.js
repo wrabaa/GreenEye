@@ -77,7 +77,7 @@ const KEY='leafly-sky',read=()=>{try{return JSON.parse(localStorage.getItem(KEY)
 const KINDS=[[1,'sunny','Sunny'],[2,'partly','Partly cloudy'],[3,'cloudy','Cloudy'],[48,'fog','Fog'],[67,'rain','Rain'],[77,'snow','Snow'],[82,'rain','Showers'],[86,'snow','Snow showers'],[99,'storm','Storm']];
 let note='';
 function draw(){const s=read(),d=s.data;
-  if(!d){sky.innerHTML=`<button class="ask"><b>Share my location</b><small>${note||'For today\'s weather. Then tap Allow'}</small></button>`;sky.className='';return}
+  if(!d){sky.innerHTML=s.asked?`<button class="off">${note||'Weather is off. Tap to try again'}</button>`:'';sky.className='';return}
   const c=d.current,day=d.daily,k=KINDS.find(x=>c.weather_code<=x[0])||KINDS[1],night=!c.is_day&&k[1]==='sunny',pic=night?'night':k[1],words=night?'Clear night':k[2];
   const low=Math.round(day.temperature_2m_min[0]),high=Math.round(day.temperature_2m_max[0]),rain=day.precipitation_probability_max[0];
   const tip=low<=2?'Very cold tonight. Cover young plants.':low<=8?'Cold night. Warm lovers stay inside.':high>=30?'Hot day. Check the tower water.':'';
@@ -87,16 +87,19 @@ function draw(){const s=read(),d=s.data;
   sky.querySelector('img').addEventListener('error',e=>e.target.remove())}
 async function get_(lat,lon){keep({...read(),lat,lon}); // the place first, so it is asked only once
   try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const data=await r.json();keep({lat,lon,at:Date.now(),data});note='';draw()}
-  catch(e){if(!read().data){note='Got your place, but no weather answer. Tap to try again';draw()}}}
+  catch(e){if(!read().data){note='No weather answer yet. Tap to try again';draw()}}}
 function update(){const s=read();if(s.lat!=null&&(!s.at||Date.now()-s.at>18e5))get_(s.lat,s.lon)}
-// Ask the phone where it is, the way QIYAM does: by itself on opening, and again at every tap.
-let waiting=0;
-function ask(){if(!navigator.geolocation){note='This phone cannot give a location';draw();return}
-  note='Asking the phone…';draw();clearTimeout(waiting);
-  waiting=setTimeout(()=>{if(!read().data&&note==='Asking the phone…'){note='The phone did not answer. Tap again';draw()}},20000);
-  navigator.geolocation.getCurrentPosition(p=>{clearTimeout(waiting);get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
-    e=>{clearTimeout(waiting);if(read().data)return;note=e.code===1?'The phone says no. Open Settings, Privacy & Security, Location Services, Safari Websites, "While Using"':e.code===2?'The phone cannot find where you are. Tap again':'It took too long. Tap again';draw()},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
-// A tap asks again where the phone is, so the weather follows him
-sky.addEventListener('click',ask);
-draw();if(read().lat==null)ask();else update();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
+// The first time only: our own question, then the phone's "Allow". Both must come from his tap, or an iPhone may stay quiet.
+const box=document.createElement('dialog');box.id='where';document.body.append(box);
+const show=(title,text,btn)=>{box.innerHTML=`<h3>${title}</h3><p>${text}</p>${btn}`;if(!box.open)box.showModal()};
+const question=()=>show('Please share your location','So Leafly can show your weather.','<button class="yes">Yes</button><button class="no">Not now</button>');
+const failed=text=>{note='';draw();show('No weather yet',text,'<button class="yes">Try again</button><button class="no">Close</button>')};
+function ask(quiet){keep({...read(),asked:1});
+  if(!navigator.geolocation)return failed('This phone cannot give a location.');
+  navigator.geolocation.getCurrentPosition(p=>{box.close();get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
+    e=>{if(quiet||read().data)return;failed(e.code===1?'Your iPhone is blocking it. Open Settings, then Privacy & Security, Location Services, Safari Websites, and choose "While Using".':'The phone could not find where you are.')},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
+box.addEventListener('click',e=>{const c=e.target.className;if(c==='yes'){box.innerHTML='<h3>One moment…</h3><p>If your iPhone asks, tap Allow.</p><button class="no">Close</button>';ask()}else if(c==='no'){keep({...read(),asked:1});box.close();draw()}});
+// a tap on the weather asks again, so it follows him
+sky.addEventListener('click',()=>read().data?ask(true):question());
+draw();if(read().lat!=null)update();else if(!read().asked)question();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
 })();
