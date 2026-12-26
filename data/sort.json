@@ -156,5 +156,6 @@
 "nasturtium":{"sow":[[[4,5],[2,3]],"T"],"tall":["200","T"],"gap":["30","T"]},
 "mekti-white":{"days":["65","T-abruzzese"],"sow":[[[3,6],[1,3]],"S"],"deep":["2","S"],"gap":["100 x 70","S"]},
 "mekti-green":{"days":["65","T-barese"],"sow":[[[3,6],[1,3]],"S"],"deep":["2","S"],"gap":["100 x 70","S"]},
-"pumpkin-ornamental":{"days":["90","S"]}
+"pumpkin-ornamental":{"days":["90","S"]},
+"gourd-serpent":{"days":["90","T-serpent"]}
 }

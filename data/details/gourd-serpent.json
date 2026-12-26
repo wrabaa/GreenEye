@@ -1,0 +1,17 @@
+{
+"crop":"pumpkin",
+"en":"Serpent gourd",
+"ar":"قرع صقلي طويل",
+"say":"Very long and thin, from Sicily.",
+"facts":[["Ready","90 days","T-serpent","","days after sprouting"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,9,"#E9B44C","S,T-serpent","Counted: 90 days after sprouting"]],
+"life":[["Growing",90,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Serpente di Sicilia","90 days. 60-80 cm long, 3-4 kg","T-serpent"],["Where","Majama Agri",""]]],
+"sprout":["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+"grow":["grow","Grow",{},[["Sun","Full","USQ"],["pH and EC, for towers","No source yet",""]]],
+"pick":["pick","Harvest",{},[["Ready","90 days after sprouting","T-serpent"],["The maker sells it","To eat fresh","T-serpent"]]],
+"eat":["eat","Eat and keep",{},[["Bitter taste?","Spit it out. Do not eat","PC"],["How long it keeps","No source yet",""],["Save your own seeds","Better not: crossed seeds can turn bitter","PC"]]]
+}
+}
