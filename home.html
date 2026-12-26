@@ -51,6 +51,19 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .find input::placeholder{color:#A9C9B2;opacity:1}.find input::-webkit-search-cancel-button{display:none}
 .find label:focus-within:after{background:var(--g6)}
 .find button{width:44px;height:44px;margin-right:-14px;visibility:hidden}.find .has button{visibility:visible}
+/* Sort, and what to look at: soil or tower */
+#bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:28px 0 -14px}
+#bar button{height:44px;font:300 15px Tight,system-ui,sans-serif;color:#8EB69B}
+#sort{display:flex!important;align-items:center;gap:7px;padding:0 6px!important;color:var(--g6)!important;white-space:nowrap}#sort svg{width:16px;height:16px}
+#view{display:flex;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(226,236,226,.22)}
+#view button{height:38px;margin:3px;padding:0 13px;border-radius:19px;transition:background .25s,color .25s}#view [aria-pressed=true]{background:var(--g6);color:#051F20}
+#sheet{position:fixed;inset:auto 0 0;width:100%;max-width:430px;max-height:82vh;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;margin:0 auto;border:0;padding:22px 22px calc(env(safe-area-inset-bottom) + 24px);border-radius:32px 32px 0 0;background:#10332d;color:var(--g6);box-shadow:inset 0 1px 0 rgba(226,236,226,.3);font:300 17px/1.3 Tight,system-ui,sans-serif}
+#sheet::backdrop{background:rgba(2,14,14,.6)}
+#sheet h3{margin:0 0 8px;font-weight:300;font-size:22px}
+#sheet button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font:inherit;border-top:1px solid rgba(218,241,222,.14)}
+#sheet button small{font-size:13px;color:#A9C9B2;text-align:right}#sheet [aria-pressed=true]{color:#E9B44C}
+#sheet p{margin:12px 0 0;font-size:13px;line-height:1.5;color:#A9C9B2}#sheet a{color:var(--g6);text-underline-offset:3px}
+.plant em{display:block;margin-top:2px;font:normal 300 13px/1.35 Tight,system-ui,sans-serif;color:#E9B44C}
 #list{text-align:left;padding-bottom:150px;min-height:100vh;min-height:100lvh}
 /* Food and flowers are two sections. While searching, both are searched. */
 #kind{display:flex;justify-content:center;gap:34px;margin:14px 0 -14px}#kind[hidden]{display:none}
@@ -126,14 +139,15 @@ tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 // Swipe: the page follows the finger. The four pages swipe; Search opens by tap, and swiping back leaves it.
 let x0,y0,t0,dx=0,way='';
 const drag=on=>[$('track'),$('bg')].forEach(e=>e.classList.toggle('drag',on));
-addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;way=e.touches.length>1?'none':''},{passive:true});
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;way=e.touches.length>1||sheet.open?'none':''},{passive:true});
 addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!way&&Math.hypot(x,y)>8){way=Math.abs(x)>Math.abs(y)*1.3?'side':'none';if(way==='side')drag(true)}if(way!=='side')return;dx=x;if((page===0&&x>0)||(page>=3&&x<0))dx=x*.25;place(dx)},{passive:true});
 function drop(){if(way!=='side')return;way='';drag(false);const fast=Math.abs(dx)>30&&Date.now()-t0<300,far=Math.abs(dx)>innerWidth*.3;const n=page+(dx<0?1:-1);(fast||far)&&n>=0&&!(page>=3&&dx<0)?go(n):place(0)}
 addEventListener('touchend',drop,{passive:true});addEventListener('touchcancel',()=>{dx=0;drop()},{passive:true});
 go(0);
 // ---- Plants: the list ----
 const PL=views[1];PL.classList.add('scroll');PL.querySelector('p').remove();
-PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="kind" role="group" aria-label="Show"><button aria-pressed="true">Food</button><button aria-pressed="false">Flowers</button></div><div id="list"></div>');
+PL.insertAdjacentHTML('beforeend','<div class="find"><label><svg viewBox="-12 -12 24 24"><circle cx="-1.500" cy="-1.500" r="6.500"/><path d="M3.300 3.300L8.500 8.500"/></svg><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button aria-label="Clear"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></label></div><div id="kind" role="group" aria-label="Show"><button aria-pressed="true">Food</button><button aria-pressed="false">Flowers</button></div><div id="bar"><button id="sort" aria-haspopup="dialog"><svg viewBox="-12 -12 24 24"><path d="M-8-6H8M-8 0H3M-8 6H-2"/></svg><span></span></button><div id="view" role="group" aria-label="Grow in"><button aria-pressed="true">All</button><button aria-pressed="false">Soil</button><button aria-pressed="false">Tower</button></div></div><div id="list"></div>');
+document.body.insertAdjacentHTML('beforeend','<dialog id="sheet" aria-label="Sort by"></dialog>');
 document.body.insertAdjacentHTML('beforeend','<div id="say" role="status"></div>');
 const LEAF='<svg viewBox="-12 -12 24 24"><path d="M0 9V-1M0-1C-5-1-8-4-8-8-3-8 0-5 0-1ZM0 2C0-2 3-5 8-5 8-1 5 2 0 2Z"/></svg>';
 const q=$('q'),list=$('list');
@@ -144,14 +158,44 @@ function near(a,w){if(a.length<4)return false;for(const s of[w.slice(0,a.length-
 let plants=[],flowers=false;const kinds=[...$('kind').children];
 const kind=f=>{flowers=f;kinds.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===f))};
 kinds.forEach((b,i)=>b.addEventListener('click',()=>{if(flowers===!!i)return;kind(!!i);show()}));
+// ---- Sort, and soil or tower. The numbers are in data/sort.json; a plant with no number goes to the end, never guessed ----
+const SORTS=[['type','Type','Vegetables, herbs, flowers'],['name','Name','A to Z'],['sow','Sow date','What you can sow first'],['days','Harvest time','Fastest first'],['ph','pH','Low to high'],['ec','EC','Food strength, low to high'],['tall','Height','Short to tall']];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let info={},sources={},by='type',view=0;const views_=[...$('view').children],sheet=$('sheet');
+// months to wait until the next sowing: 0 is now
+const wait=r=>{const m=new Date().getMonth()+1;return Math.min(...r.map(([a,b])=>(a<=b?m>=a&&m<=b:m>=a||m<=b)?0:(a-m+12)%12))};
+const num={sow:d=>d.sow&&wait(d.sow[0]),days:d=>d.days&&parseFloat(d.days[0]),ph:d=>d.ph&&d.ph[0][0]+d.ph[0][1],ec:d=>d.ec&&d.ec[0][0]+d.ec[0][1],tall:d=>d.tall&&parseFloat(d.tall[0])};
+const range=a=>[...new Set(a.map(([l,h])=>l===h?l.toFixed(1):l.toFixed(1)+'-'+h.toFixed(1)))].join(' or ');
+const sowText=d=>{const w=wait(d.sow[0]);return w?'Sow from '+MONTHS[(new Date().getMonth()+w)%12]:'Sow now'};
+const say1={sow:sowText,days:d=>d.days[0]+' days',ph:d=>'pH '+range(d.ph),ec:d=>'EC '+range(d.ec),tall:d=>d.tall[0]+' cm tall'};
+// the small line under a name: the number it is sorted by, then soil or tower
+function line(d){const t=[];if(say1[by]&&num[by](d)!=null)t.push(say1[by](d));
+  if(view===1){if(d.deep)t.push(d.deep[0]+' cm deep');if(d.gap)t.push(d.gap[0]+' cm apart');if(d.days&&by!=='days')t.push(say1.days(d))}
+  if(view===2){if(d.ph&&by!=='ph')t.push(say1.ph(d));if(d.ec&&by!=='ec')t.push(say1.ec(d))}
+  return t.join(' · ')}
+const has=d=>view===1?!!(d.deep||d.gap||d.sow):view===2?!!(d.ph||d.ec):true;
+function order(hit){
+  const groups=[],add=(g,a)=>{if(a.length)groups.push([g,a])},abc=(a,b)=>a.en.localeCompare(b.en);
+  const known=[],none=[];for(const p of hit){const d=info[p.id]||{};(has(d)&&(!num[by]||num[by](d)!=null)?known:none).push(p)}
+  if(by==='type'){for(const p of known){const l=groups[groups.length-1];l&&l[0]===p.g?l[1].push(p):groups.push([p.g,[p]])}}
+  else if(by==='name')add('A to Z',known.sort(abc));
+  else add(SORTS.find(s=>s[0]===by)[1],known.sort((a,b)=>num[by](info[a.id])-num[by](info[b.id])||abc(a,b)));
+  add('No source yet',none);return groups}
+function sheetShow(){const used=new Set();for(const d of Object.values(info))for(const k in d){const v=d[k];(Array.isArray(v[0])&&k!=='sow'?v.map(x=>x[2]):[v[1]]).forEach(s=>s.split(',').forEach(x=>used.add(x.startsWith('T-')?'T':x)))}
+  sheet.innerHTML='<h3>Sort by</h3>'+SORTS.map(([k,n,t])=>`<button data-by="${k}" aria-pressed="${k===by}"><span>${n}</span><small>${t}</small></button>`).join('')+'<p>Sow months are Italian (the seed maker). We have no good Lebanon months yet. Where two sources disagree, both numbers show.</p><p>Sources: '+[...used].filter(k=>sources[k]).map(k=>`<a href="${sources[k][1]}" target="_blank" rel="noopener">${sources[k][0]}</a>`).join(' · ')+'</p>';sheet.showModal();sheet.scrollTop=0}
+const bar=()=>{$('sort').lastElementChild.textContent='Sort: '+SORTS.find(s=>s[0]===by)[1];views_.forEach((b,i)=>b.setAttribute('aria-pressed',i===view))};bar();
+const changed=()=>{bar();show();keep();toBar()};
+$('sort').addEventListener('click',sheetShow);
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){by=b.dataset.by;sheet.close();changed()}else if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
+views_.forEach((b,i)=>b.addEventListener('click',()=>{if(view===i)return;view=i;changed()}));
 function show(){
   const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
   $('kind').hidden=!!w.length;const from=w.length?plants:plants.filter(p=>!!p.f===flowers);let hit=from.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
-  const card=p=>{const ok=p.r,t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
-    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}</span><i lang="ar">${p.ar}</i></a>`};
-  let g='',h='';for(const p of hit){if(p.g!==g){g=p.g;h+=`<h2>${g}</h2>`}h+=card(p)}
+  const card=p=>{const ok=p.r,n=line(info[p.id]||{}),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
+    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
+  let h='';if(hit.length)for(const[g,a]of order(hit))h+=`<h2>${g}</h2>`+a.map(card).join('');
   list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
-const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers}))}catch{}};
+const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers,by,view}))}catch{}};
 q.addEventListener('input',()=>{show();toBar()});
 const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
 // The iPhone moves the page to make room for the keyboard. So the bar goes to the top before the keyboard opens, and if the page still moves, the bar follows what is visible.
@@ -162,9 +206,10 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
 PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault();q.value='';show();q.focus()});
 list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
 const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',u&&page===1)};PL.addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
-fetch('data/plants.json').then(r=>r.json()).then(d=>{plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
+const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
+Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>({}))]).then(([d,i,s])=>{info=i;sources=s;plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
   let was;if(location.hash==='#plants'||stay!==null)try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
-  if(was){q.value=was.q;kind(!!was.f)}show();if(was)PL.scrollTop=was.y;top_()});
+  if(was){q.value=was.q;kind(!!was.f);if(SORTS.some(s=>s[0]===was.by))by=was.by;view=+was.view||0;bar()}show();if(was)PL.scrollTop=was.y;top_()});
 // after a refresh: the same page, the same search
 let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.removeItem('leafly-page')}catch{}
 window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionStorage.setItem('leafly-page',page)}catch{}};

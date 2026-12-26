@@ -35,6 +35,10 @@ for n in sorted(details):
         if note: check(n, f'{title}, note', note[0], note[1] if len(note) > 1 else '')
         if any(k in x for k in ('range', 'bad')): check(n, f'{title}, drawing', '1', x.get('s'))
         if any(k in x for k in ('depth', 'temp', 'space')) and not any(s for *_, s in rows): bad.append(f'{n}: {title}: drawing has no source')
+for n, d in load('data/sort.json').items():  # the numbers the list is sorted by
+    if n not in names: bad.append(f'sort "{n}": no plant with this id')
+    for k, v in d.items():
+        for x in (v if k in ('ec', 'ph') else [v]): check(f'sort {n}', k, x[:-1], x[-1])
 if bad: sys.exit('STOP, the plant data is not right:\n- ' + '\n- '.join(bad))
 for p in plants:
     for k in 'iwr': p.pop(k, None)
