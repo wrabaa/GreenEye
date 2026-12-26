@@ -1,0 +1,13 @@
+{
+"crop":"okra",
+"en":"Red okra",
+"ar":"بامية حمراء",
+"say":"Red pods. Loves heat.",
+"facts":[["Ready","60-70 days","CLO","For okra in general","days from seed"],["Sun","Full","CLO"],["Space","30 cm","CLO"]],
+"cal":[],
+"life":[["From seed to first pods",70,"#E9B44C"]],
+"ticks":[[0,"Seed"],[70,"First pods, day 60-70"]],
+"steps":{
+
+}
+}

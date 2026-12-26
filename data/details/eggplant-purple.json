@@ -1,0 +1,13 @@
+{
+"crop":"eggplant",
+"en":"Purple eggplant",
+"ar":"باذنجان بنفسجي",
+"say":"A violet one.",
+"facts":[["Sprouts","5-8 days","OR"],["Ready","70 days","S","Counted after moving it outside. This is the number for the family in general","days outside"],["Sun","Full","UE"],["Space","60 cm","UE"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",3,5,"#4F9C8C","S","Counted: 45 days after the tray"],["Harvest",5,7,"#E9B44C","S","Counted: 70 days after moving"]],
+"life":[["Sprout",8,"#DAF1DE"],["Young plant in the tray",37,"#8EB69B"],["Growing outside",70,"#E9B44C"]],
+"ticks":[[0,"Seed"],[45,"Day 45"],[115,"Ready, day 115"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","250","S"],["This seed's own numbers","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

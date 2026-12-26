@@ -1,0 +1,13 @@
+{
+"crop":"cucumber",
+"en":"Pickling cucumber",
+"ar":"خيار كورنيشون",
+"say":"Small ones, for the jar.",
+"facts":[["Sprouts","4-6 days","OR"],["Ready","65 days","S","Counted from sowing. This is the number for the family in general","days from seed"],["Sun","Full","UCU"],["Space","60 cm","UCU"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",5,8,"#E9B44C","S","Counted: 65 days after sowing"]],
+"life":[["Sprout",6,"#DAF1DE"],["Growing",59,"#E9B44C"]],
+"ticks":[[0,"Seed"],[65,"Ready, day 65"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","35","S"],["This seed's own numbers","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

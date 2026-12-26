@@ -1,0 +1,13 @@
+{
+"crop":"cucumber",
+"en":"Cucumber",
+"ar":"خيار",
+"say":"Smooth, early and crunchy.",
+"facts":[["Sprouts","4-6 days","OR"],["Ready","55 days","T-beth","Counted from sowing.","days from seed"],["Sun","Full","UCU"],["Space","60 cm","UCU"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",4,8,"#E9B44C","S,T-beth","Counted: 55 days after sowing"]],
+"life":[["Sprout",6,"#DAF1DE"],["Growing",49,"#E9B44C"]],
+"ticks":[[0,"Seed"],[55,"Ready, day 55"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","35","T-beth"],["Beth Alpha","55 days. From seed. 15 cm, smooth. Early","T-beth"],["Where","Majama Agri",""]]]
+}
+}

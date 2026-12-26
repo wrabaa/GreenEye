@@ -11,6 +11,13 @@ waiting = set()
 files = {n: hashlib.sha256(open(n, 'rb').read()).hexdigest() for n in sorted(names)
          if n and os.path.isfile(n) and not skip.match(n) and n not in waiting}
 s = open('sw.js', encoding='utf-8').read()
+# The version on the first page goes up by one whenever any app file changed
+old = re.search(r'/\* FILES \*/(.*?)/\* END \*/', s, flags=re.S)
+if old and json.loads(old[1]) != files:
+    h = open('index.html', encoding='utf-8').read()
+    h = re.sub(r'(id="ver">Version 1\.)(\d+)', lambda m: m[1] + str(int(m[2]) + 1), h)
+    open('index.html', 'w', encoding='utf-8').write(h)
+    files['index.html'] = hashlib.sha256(open('index.html', 'rb').read()).hexdigest()
 s = re.sub(r'(/\* FILES \*/).*?(/\* END \*/)', lambda m: m[1] + json.dumps(files, indent=0, ensure_ascii=False) + m[2], s, flags=re.S)
 open('sw.js', 'w', encoding='utf-8').write(s)
 print(len(files), 'files,', round(sum(os.path.getsize(f) for f in files) / 1e6, 1), 'MB saved on the phone')
