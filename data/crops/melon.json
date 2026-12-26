@@ -11,7 +11,7 @@
 ["sow","Sow",{"depth":2},[["How deep","2 cm","S"],["Outside","Mar - Jun","S"]],"It does not like to be moved: use a peat pot.","S"],
 ["sprout","Sprout",{"temp":[16,24,35,38],"s":"OR"},[["Best soil","24-35 °C","OR"]]],
 ["move","Space",{"space":[60,150]},[["Booklet","150 x 60 cm","S"],["Soil warmer than","18 °C","UME"]]],
-["grow","Grow",{},[["Sun","Full","UME"],["Water, in soil","2.5-5 cm a week","UME"],["Water near ripening","Give less","UME"],["Lamp light, a day","15 mol or more","MS"],["pH and EC, for towers","No source yet",""]],"",""],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5, 6.0, "Hydro Experts"]]],["EC, for towers",0,5,[[1.0, 2.2, "Hydro Experts"]]]],"s":"HE"},[["Sun","Full","UME"],["Water, in soil","2.5-5 cm a week","UME"],["Water near ripening","Give less","UME"],["Lamp light, a day","15 mol or more","MS"]],"",""],
 ["bad","Problems",{"bad":[["Few fruit","Poor bee visits, very hot weather or dry soil."]],"s":"UME"},[["Also watch","Aphids, cucumber beetles, powdery mildew","UME"]]],
 ["pick","Harvest",{},[["From flower to ripe","35-45 days","UME"],["Stem","Comes off easily","UME"],["Skin behind the net","Turns from green to yellow","UME"]]],
 ["eat","Eat and keep",{},[["Keeps","1-2 weeks at 7-10 °C","UME"]]]

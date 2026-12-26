@@ -11,7 +11,7 @@
 ["sow","Sow",{"depth":3},[["How deep","2-3 cm","S"],["Outside","Apr - Sep","S"]],"It does not like to be moved: sow it in its place.","S"],
 ["sprout","Sprout",{"temp":[16,21,35,38],"s":"OR"},[["Best soil","21-35 °C","OR"]]],
 ["move","Space",{"space":[60,150]},[["Between plants, Utah","60 cm","USQ"],["Between rows","120-180 cm","USQ"],["Booklet","150 x 60 cm","S"],["Soil warmer than","18 °C","USQ"]]],
-["grow","Grow",{"range":[["pH",5,7.5,[[6,6,"OK"]]],["EC, for towers",0,5,[[1.8,2.4,"OK"]]]],"s":"OK"},[["Sun","Full","USQ"],["Water, in soil","2.5-5 cm a week","USQ"],["Food, in soil","When the stems start to run","USQ"],["Lamp light, a day","15 mol or more","MS"]],"The first flowers are usually male: fruit comes after.","USQ"],
+["grow","Grow",{"range":[["pH",5,7.5,[[6,6,"Oklahoma State"],[6,6.5,"Hydro Experts, squash"]]],["EC, for towers",0,5,[[1.8,2.4,"Oklahoma State"],[1.8,2.4,"Hydro Experts, squash"]]]],"s":"OK,HE"},[["Sun","Full","USQ"],["Water, in soil","2.5-5 cm a week","USQ"],["Food, in soil","When the stems start to run","USQ"],["Lamp light, a day","15 mol or more","MS"]],"The first flowers are usually male: fruit comes after.","USQ"],
 ["bad","Problems",{"bad":[["Squash bugs","Knock them into a bucket of soapy water."]],"s":"UCS"},[["Small or bent fruit","Poor pollination","UMZ"]]],
 ["pick","Harvest",{},[["From flower to picking","3-5 days","USQ"],["Pick when","Young, skin still tender","UCS"]]],
 ["eat","Eat and keep",{},[["Fresh","2-4 days at 7-13 °C","USQ"],["Bitter taste?","Spit it out. Do not eat","PC"],["Save your own seeds","Better not: crossed seeds can turn bitter","PC"]]]

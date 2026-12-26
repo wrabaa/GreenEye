@@ -11,7 +11,7 @@
 ["sow","Sow",{"depth":2},[["How deep","2 cm","S"],["Outside","Apr - May","S"]]],
 ["sprout","Sprout",{"temp":[16,21,35,41],"s":"OR"},[["Best soil","21-35 °C","OR"]]],
 ["move","Space",{"space":[100,150]},[["Booklet","150 x 100 cm","S"],["Soil warmer than","18 °C","UWA"]]],
-["grow","Grow",{},[["Sun","Full","UWA"],["Water, in soil","2.5-5 cm a week","UWA"],["Water near ripening","Give less","UWA"],["Lamp light, a day","15 mol or more","MS"],["pH and EC, for towers","No source yet",""]],"",""],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5, 6.0, "Hydro Experts, melons"]]],["EC, for towers",0,5,[[1.0, 2.2, "Hydro Experts, melons"]]]],"s":"HE"},[["Sun","Full","UWA"],["Water, in soil","2.5-5 cm a week","UWA"],["Water near ripening","Give less","UWA"],["Lamp light, a day","15 mol or more","MS"]],"",""],
 ["bad","Problems",{"bad":[["Rotting ends","Very dry soil while growing. Black plastic mulch helps."]],"s":"UWA"},[["Also watch","Aphids, cucumber beetles, powdery mildew","UWA"]]],
 ["pick","Harvest",{},[["From flower to ripe","35-45 days","UWA"],["Curl beside the fruit","Brown and dry","UWA"],["Spot on the ground","Turns from white to yellow","UWA"],["Skin","Turns from shiny to dull","UWA"]]],
 ["eat","Eat and keep",{},[["Keeps","1-2 weeks at 7-10 °C","UWA"]]]

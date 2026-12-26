@@ -10,7 +10,7 @@
 "steps":{
 "bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Serpente di Sicilia","90 days. 60-80 cm long, 3-4 kg","T-serpent"],["Where","Majama Agri",""]]],
 "sprout":["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
-"grow":["grow","Grow",{},[["Sun","Full","USQ"],["pH and EC, for towers","No source yet",""]]],
+"grow":["grow", "Grow", {"range": [["pH", 5, 7.5, [[5.5, 7.5, "Hydro Experts"]]], ["EC, for towers", 0, 5, [[1.4, 2.4, "Hydro Experts"]]]], "s": "HE"}, [["Sun", "Full", "USQ"]]],
 "pick":["pick","Harvest",{},[["Ready","90 days after sprouting","T-serpent"],["The maker sells it","To eat fresh","T-serpent"]]],
 "eat":["eat","Eat and keep",{},[["Bitter taste?","Spit it out. Do not eat","PC"],["How long it keeps","No source yet",""],["Save your own seeds","Better not: crossed seeds can turn bitter","PC"]]]
 }
