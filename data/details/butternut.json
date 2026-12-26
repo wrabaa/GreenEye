@@ -1,0 +1,13 @@
+{
+"crop":"pumpkin",
+"en":"Butternut",
+"ar":"يقطين باترنات",
+"say":"Sweet, shaped like a bell.",
+"facts":[["Ready","100 days","T-butternut","","days after sprouting"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,9,"#E9B44C","S,T-butternut","Counted: 100 days after sprouting"]],
+"life":[["Growing",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[100,"Ready, about day 100"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Butternut Liscia","100 days. 22x11 cm, about 2 kg","T-butternut"],["Where","Majama Agri",""]]]
+}
+}

@@ -1,0 +1,13 @@
+{
+"crop":"zucchini",
+"en":"Round zucchini",
+"ar":"كوسا مدورة",
+"say":"Small dark green balls.",
+"facts":[["Ready","60 days","T-piacenza","","days from seed"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,9,"#8EB69B","S"],["Harvest",6,11,"#E9B44C","S,T-piacenza","Counted: 60 days from seed"]],
+"life":[["Growing",60,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","8","S"],["Tondo di Piacenza","60 days. 8 cm round. Bush","T-piacenza"],["Where","Majama Agri",""]]]
+}
+}

@@ -1,0 +1,13 @@
+{
+"crop":"pumpkin",
+"en":"White pumpkin",
+"ar":"لقطين أبيض",
+"say":"Pale as the moon.",
+"facts":[["Ready","90 days","S","For the family in general","days from seed"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,9,"#E9B44C","S","Counted: 90 days from seed"]],
+"life":[["Growing",90,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["This seed's own numbers","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

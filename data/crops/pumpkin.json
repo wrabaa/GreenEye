@@ -1,0 +1,19 @@
+{
+"en":"Pumpkin",
+"ar":"لقطين",
+"say":"Big leaves, long patience.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":3},[["How deep","2-3 cm","S"],["Outside","Apr - Jun","S"]],"It does not like to be moved: sow it in its place.","S"],
+["sprout","Sprout",{"temp":[16,21,32,38],"s":"OR"},[["Best soil","21-32 °C","OR"]]],
+["move","Space",{"space":[60,150]},[["Between plants, Utah","60 cm","USQ"],["Between rows","120-180 cm","USQ"],["Booklet","150 x 60 cm","S"],["Soil warmer than","18 °C","USQ"]]],
+["grow","Grow",{},[["Sun","Full","USQ"],["Water, in soil","2.5-5 cm a week","USQ"],["Food, in soil","When the stems start to run","USQ"],["Lamp light, a day","15 mol or more","MS"],["Soil pH","6.0-6.5","UMP"],["pH and EC, for towers","No source yet",""]],"It needs a lot of room.","UMP"],
+["bad","Problems",{"bad":[["Squash bugs","Knock them into a bucket of soapy water."]],"s":"UCS"},[]],
+["pick","Harvest",{},[["From flower to ripe","45-55 days","USQ"],["Cut with","A few cm of stem","UMP"],["Before","A hard freeze","UMP"]]],
+["eat","Eat and keep",{},[["Cure first","1-2 weeks in dry sun","UMP"],["Keep at","10-13 °C, dry","USQ"],["Lasts","About 2-3 months","OSQ"],["Bitter taste?","Spit it out. Do not eat","PC"],["Save your own seeds","Better not: crossed seeds can turn bitter","PC"]]]
+]
+}

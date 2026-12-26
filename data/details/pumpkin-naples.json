@@ -1,0 +1,13 @@
+{
+"crop":"pumpkin",
+"en":"Long Naples pumpkin",
+"ar":"يقطين نابولي الطويل",
+"say":"Very long and heavy.",
+"facts":[["Ready","90 days","T-naples","","days after sprouting"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,9,"#E9B44C","S,T-naples","Counted: 90 days after sprouting"]],
+"life":[["Growing",90,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Lunga di Napoli","90 days. 50-70 cm, 10-12 kg","T-naples"],["Where","Majama Agri",""]]]
+}
+}
