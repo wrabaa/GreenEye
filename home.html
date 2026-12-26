@@ -16,7 +16,7 @@
 .tw .ph{height:98px;display:grid;place-items:center}.tw img{width:86px;height:98px;object-fit:contain}
 .tw b{display:block;font-weight:300;font-size:21px}.tw small{display:block;font-size:13px;color:#A9C9B2}.tw em{display:block;margin-top:4px;font-style:normal;font-size:13px;color:#E9B44C}
 .tw>svg{width:18px;height:18px;color:#8EB69B}
-button.tw{display:flex;justify-content:center;gap:10px;min-height:76px;font-size:18px;cursor:pointer}
+#more{position:absolute;right:-8px;bottom:0;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(3,12,10,.3) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* Leafly colours, dark to light */
 :root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -220,13 +220,14 @@ Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>
   if(was){q.value=was.q;kind(!!was.f);if(SORTS.some(s=>s[0]===was.by))by=was.by;view=+was.view||0;bar()}show();if(was)PL.scrollTop=was.y;top_()});
 // ---- Hydro towers ----
 const HT=views[3];HT.classList.add('scroll');HT.querySelector('p').remove();HT.insertAdjacentHTML('beforeend','<div id="towers"></div>');
+HT.querySelector('h1').insertAdjacentHTML('beforeend','<button id="more" aria-label="Add a tower"><svg viewBox="-12 -12 24 24"><path d="M0-7V7M-7 0H7"/></svg></button>');
 let towerPlants={},towerInfo={};
 function towers(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('towers').innerHTML=T.load().map(t=>{const first=t.plants[0],p=first&&towerPlants[first.id];
     const names=[...new Set(t.plants.map(x=>(towerPlants[x.id]?.en||x.id).split(' (')[0]))],w=t.water,n=t.plants.reduce((s,x)=>s+(+x.n||0),0);
     const read=[w.ph&&'pH '+w.ph,w.ec&&'EC '+w.ec,w.temp&&w.temp+' °C'].filter(Boolean).join(' · '),j=T.next(t);
-    return `<a class="tw" href="tower.html#${t.id}"><span class="ph">${p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' plants':''):'Empty. Tap to plant'}</small>${read?`<small>${esc(read)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')+'<button class="tw" id="more">+ Add a tower</button>'}
-$('towers').addEventListener('click',e=>{if(!e.target.closest('#more'))return;const a=T.load();let n=a.length+1;while(a.some(t=>t.name==='Tower '+n))n++;a.push(T.blank(n));if(T.save(a))towers()});
+    return `<a class="tw" href="tower.html#${t.id}"><span class="ph">${p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' plants':''):'Empty. Tap to plant'}</small>${read?`<small>${esc(read)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
+$('more').addEventListener('click',()=>{const a=T.load();let n=a.length+1;while(a.some(t=>t.name==='Tower '+n))n++;a.push(T.blank(n));if(T.save(a)){towers();$('towers').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}});
 towers();addEventListener('pageshow',towers);
 Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(([d])=>{d.forEach(p=>towerPlants[p.id]=p);towers()});
 // after a refresh: the same page, the same search
