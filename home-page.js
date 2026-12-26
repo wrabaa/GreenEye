@@ -93,12 +93,19 @@ function update(){const s=read();if(s.lat!=null&&(!s.at||Date.now()-s.at>18e5))g
 const box=document.createElement('dialog');box.id='where';document.body.append(box);
 const show=(title,text,btn)=>{box.innerHTML=`<h3>${title}</h3><p>${text}</p>${btn}`;if(!box.open)box.showModal()};
 const question=()=>show('Please share your location','So Leafly can show your weather.','<button class="yes">Yes</button><button class="no">Not now</button>');
-const failed=text=>{note='';draw();show('No weather yet',text,'<button class="yes">Try again</button><button class="no">Close</button>')};
+const failed=text=>{note='';draw();show('No weather yet',`${text}</p><p>Or type your town. It stays on this phone.`,'<form><input name="town" placeholder="Your town" autocomplete="off" required><button class="yes">Find it</button></form><div id="hits"></div><button class="again">Try my location again</button><button class="no">Close</button>')};
+// The way round a phone that says no: his town, typed once (names and places from Open-Meteo).
+box.addEventListener('submit',async e=>{e.preventDefault();const name=e.target.town.value.trim(),hits=box.querySelector('#hits');if(!name)return;e.target.town.blur();hits.textContent='Looking…';
+  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=4&language=en`);if(!r.ok)throw Error(r.status);const list=(await r.json()).results||[];
+    hits.textContent=list.length?'':'Not found. Try another spelling, or a bigger town near you.';
+    for(const t of list){const b=document.createElement('button');b.className='hit';b.textContent=[t.name,t.admin1,t.country].filter(Boolean).join(', ');
+      b.onclick=()=>{box.close();keep({asked:1});get_(t.latitude.toFixed(2),t.longitude.toFixed(2))};hits.append(b)}}
+  catch{hits.textContent='No answer. Check the internet and try again.'}});
 function ask(quiet){keep({...read(),asked:1});
   if(!navigator.geolocation)return failed('This phone cannot give a location.');
   navigator.geolocation.getCurrentPosition(p=>{box.close();get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
-    e=>{if(quiet||read().data)return;failed(e.code===1?'Your iPhone is blocking it. Open Settings, then Privacy & Security, Location Services, Safari Websites, and choose "While Using".':'The phone could not find where you are.')},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
-box.addEventListener('click',e=>{const c=e.target.className;if(c==='yes'){box.innerHTML='<h3>One moment…</h3><p>If your iPhone asks, tap Allow.</p><button class="no">Close</button>';ask()}else if(c==='no'){keep({...read(),asked:1});box.close();draw()}});
+    e=>{if(quiet||read().data)return;failed(e.code===1?'Your iPhone is not giving Leafly your location.':'The phone could not find where you are.')},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
+box.addEventListener('click',e=>{const c=e.target.className;if(c==='again'||(c==='yes'&&!e.target.closest('form'))){box.innerHTML='<h3>One moment…</h3><p>If your iPhone asks, tap Allow.</p><button class="no">Close</button>';ask()}else if(c==='no'){keep({...read(),asked:1});box.close();draw()}});
 // a tap on the weather asks again, so it follows him
 sky.addEventListener('click',()=>read().data?ask(true):question());
 draw();if(read().lat!=null)update();else if(!read().asked)question();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
