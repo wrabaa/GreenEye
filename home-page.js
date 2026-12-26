@@ -46,7 +46,10 @@ function draw(){if(!all.length||held)return;
   const sky=H.querySelector('#sky');
   box.innerHTML=order().map(k=>`<div class="sec" data-k="${k}">${S[k]||''}</div>`).join('')+`<p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet. Hold any part to move it.</p>`;
   if(sky)box.querySelector('[data-k=sky]').append(sky);
+  const off=list('leafly-hide');box.querySelectorAll('.sec').forEach(x=>x.classList.toggle('gone',off.includes(x.dataset.k)));
   const s=shut();box.querySelectorAll('.sec>h2').forEach(t=>{const x=t.parentNode,c=s.includes(x.dataset.k);x.classList.toggle('shut',c);t.setAttribute('role','button');t.setAttribute('aria-expanded',!c)})}
+const list=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+window.redrawHome=()=>draw();
 // Tap a title to fold that part away or open it again. Remembered on the phone.
 function shut(){try{return JSON.parse(localStorage.getItem('leafly-shut'))||[]}catch{return[]}}
 async function load(){if(!all.length)return;const ids=[...T.load().flatMap(t=>t.plants.map(p=>p.id)),...R.load().flatMap(t=>t.seeds.map(s=>s.id))],m=new Date().getMonth()+1,nx=m%12+1;
@@ -93,27 +96,30 @@ function draw(){const s=read(),d=s.data;
   sky.innerHTML=`<img src="images/weather/${pic}.webp" alt=""><div><b>${Math.round(c.temperature_2m)}°</b><span>${words}<small>${high}° / ${low}°${rain!=null?' · rain '+rain+'%':''}</small></span></div>${tip?`<p>${tip}</p>`:''}${old?`<p class="old">From ${when}</p>`:''}`;
   sky.querySelector('img').addEventListener('error',e=>e.target.remove())}
 async function get_(lat,lon){keep({...read(),lat,lon}); // the place first, so it is asked only once
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const data=await r.json();keep({lat,lon,at:Date.now(),data});note='';draw()}
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const data=await r.json();keep({...read(),lat,lon,at:Date.now(),data});note='';draw()}
   catch(e){if(!read().data){note='No weather answer yet. Tap to try again';draw()}}}
 function update(){const s=read();if(s.lat!=null&&(!s.at||Date.now()-s.at>18e5))get_(s.lat,s.lon)}
 // The first time only: our own question, then the phone's "Allow". Both must come from his tap, or an iPhone may stay quiet.
 const box=document.createElement('dialog');box.id='where';document.body.append(box);
 const show=(title,text,btn)=>{box.innerHTML=`<h3>${title}</h3><p>${text}</p>${btn}`;if(!box.open)box.showModal()};
 const question=()=>show('Please share your location','So Leafly can show your weather.','<button class="yes">Yes</button><button class="no">Not now</button>');
-const failed=text=>{note='';draw();show('No weather yet',`${text}</p><p>Or type your town. It stays on this phone.`,'<form><input name="town" placeholder="Your town" autocomplete="off" required><button class="yes">Find it</button></form><div id="hits"></div><button class="again">Try my location again</button><button class="no">Close</button>')};
+const FORM='<form><input name="town" placeholder="Your town" autocomplete="off" required><button class="yes">Find it</button></form><div id="hits"></div>';
+const failed=text=>{note='';draw();show('No weather yet',`${text}</p><p>Or type your town. It stays on this phone.`,FORM+'<button class="again">Try my location again</button><button class="no">Close</button>')};
+// Settings uses this to change the town
+window.chooseTown=()=>show('My town','Type your town. It stays on this phone.',FORM+'<button class="again">Use my location</button><button class="no">Close</button>');
 // The way round a phone that says no: his town, typed once (names and places from Open-Meteo).
 box.addEventListener('submit',async e=>{e.preventDefault();const name=e.target.town.value.trim(),hits=box.querySelector('#hits');if(!name)return;e.target.town.blur();hits.textContent='Looking…';
   try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=4&language=en`);if(!r.ok)throw Error(r.status);const list=(await r.json()).results||[];
     hits.textContent=list.length?'':'Not found. Try another spelling, or a bigger town near you.';
     for(const t of list){const b=document.createElement('button');b.className='hit';b.textContent=[t.name,t.admin1,t.country].filter(Boolean).join(', ');
-      b.onclick=()=>{box.close();keep({asked:1});get_(t.latitude.toFixed(2),t.longitude.toFixed(2))};hits.append(b)}}
+      b.onclick=()=>{box.close();keep({asked:1,name:t.name});get_(t.latitude.toFixed(2),t.longitude.toFixed(2))};hits.append(b)}}
   catch{hits.textContent='No answer. Check the internet and try again.'}});
 function ask(quiet){keep({...read(),asked:1});
   if(!navigator.geolocation)return failed('This phone cannot give a location.');
-  navigator.geolocation.getCurrentPosition(p=>{box.close();get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
+  navigator.geolocation.getCurrentPosition(p=>{box.close();const s=read();delete s.name;keep(s);get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
     e=>{if(quiet||read().data)return;failed(e.code===1?'Your iPhone is not giving Leafly your location.':'The phone could not find where you are.')},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
 box.addEventListener('click',e=>{const c=e.target.className;if(c==='again'||(c==='yes'&&!e.target.closest('form'))){box.innerHTML='<h3>One moment…</h3><p>If your iPhone asks, tap Allow.</p><button class="no">Close</button>';ask()}else if(c==='no'){keep({...read(),asked:1});box.close();draw()}});
 // a tap on the weather asks again, so it follows him
-sky.addEventListener('click',()=>read().data?ask(true):question());
+sky.addEventListener('click',()=>{const s=read();if(s.name&&s.lat!=null)get_(s.lat,s.lon);else s.data?ask(true):question()});
 draw();if(read().lat!=null)update();else if(!read().asked)question();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
 })();

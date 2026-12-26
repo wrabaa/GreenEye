@@ -48,6 +48,7 @@
   async function run(){busy=true;dispatchEvent(new Event('refreshing'));grow(1);box.classList.add('go','wait');box.style.opacity=1;box.style.transform='translate(-50%,0)';el.classList.add('back');el.style.transform='translateY(64px)';
     const[t]=await Promise.all([look().catch(()=>'It did not work. Try again'),wait(1100)]);if(!t)return;
     box.classList.remove('wait');tell(t);dispatchEvent(new Event('refreshed'));await wait(1500);busy=false;home()}
+  window.refreshNow=()=>{el=window.pullTarget?.();if(el&&!busy){document.body.classList.add('pulling');run()}}; // the button in Settings
   grow(0);
   let fresh;try{fresh=sessionStorage.getItem('leafly-fresh');sessionStorage.removeItem('leafly-fresh')}catch{}
   if(fresh){busy=true;grow(1);tell('New version is here');requestAnimationFrame(()=>{box.classList.add('go');box.style.opacity=1;box.style.transform='translate(-50%,0)'});setTimeout(()=>{busy=false;home()},2000)}

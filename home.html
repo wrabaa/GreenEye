@@ -43,6 +43,7 @@
 #where .hit{margin-top:8px;background:rgba(255,255,255,.08);color:inherit;font-size:15px}#where #hits{margin-top:6px}#where .again{background:none;color:inherit;margin-top:6px;font-size:15px}
 #where .no{background:none;color:inherit;opacity:.65;margin-top:4px;font-size:15px}
 .sec>h2{position:relative;padding:4px 30px 4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}.sec>h2:after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid #8EB69B;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s}.sec.shut>h2:after{transform:rotate(-45deg)}.sec.shut>:not(h2){display:none}
+.sec.gone{display:none}#prefs [aria-pressed=true]{color:inherit}#prefs [aria-pressed=false] span{opacity:.5}#prefs [aria-pressed=false] small{color:#E9B44C}#prefs h4{margin:22px 0 4px;font-weight:300;font-size:13px;letter-spacing:.6px;color:#8EB69B;text-transform:uppercase}
 .sec{transition:filter .2s}.sec a{-webkit-user-drag:none}.sec.held{position:relative;z-index:5;transition:none;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) brightness(1.18);will-change:transform}
 #track .scroll.moving{overflow:hidden}
 #sky>div{margin-left:45%;display:flex;align-items:center;gap:14px;text-shadow:0 1px 8px #051F20}#sky b{font:400 52px/1 Heavy,system-ui,sans-serif}#sky small{display:block;font-size:13px;color:#C6DECC}
@@ -93,12 +94,12 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 #sort{display:flex!important;align-items:center;gap:7px;padding:0 6px!important;color:var(--g6)!important;white-space:nowrap}#sort svg{width:16px;height:16px}
 #view{display:flex;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(226,236,226,.22)}
 #view button{height:38px;margin:3px;padding:0 13px;border-radius:19px;transition:background .25s,color .25s}#view [aria-pressed=true]{background:var(--g6);color:#051F20}
-#sheet{position:fixed;inset:auto 0 0;width:100%;max-width:430px;max-height:82vh;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;margin:0 auto;border:0;padding:22px 22px calc(env(safe-area-inset-bottom) + 24px);border-radius:32px 32px 0 0;background:#10332d;color:var(--g6);box-shadow:inset 0 1px 0 rgba(226,236,226,.3);font:300 17px/1.3 Tight,system-ui,sans-serif}
-#sheet::backdrop{background:rgba(2,14,14,.6)}
-#sheet h3{margin:0 0 8px;font-weight:300;font-size:22px}
-#sheet button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font:inherit;border-top:1px solid rgba(218,241,222,.14)}
-#sheet button small{font-size:13px;color:#A9C9B2;text-align:right}#sheet [aria-pressed=true]{color:#E9B44C}
-#sheet p{margin:12px 0 0;font-size:13px;line-height:1.5;color:#A9C9B2}#sheet a{color:var(--g6);text-underline-offset:3px}
+:is(#sheet,#prefs){position:fixed;inset:auto 0 0;width:100%;max-width:430px;max-height:82vh;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;margin:0 auto;border:0;padding:22px 22px calc(env(safe-area-inset-bottom) + 24px);border-radius:32px 32px 0 0;background:#10332d;color:var(--g6);box-shadow:inset 0 1px 0 rgba(226,236,226,.3);font:300 17px/1.3 Tight,system-ui,sans-serif}
+:is(#sheet,#prefs)::backdrop{background:rgba(2,14,14,.6)}
+:is(#sheet,#prefs) h3{margin:0 0 8px;font-weight:300;font-size:22px}
+:is(#sheet,#prefs) button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font:inherit;border-top:1px solid rgba(218,241,222,.14)}
+:is(#sheet,#prefs) button small{font-size:13px;color:#A9C9B2;text-align:right}:is(#sheet,#prefs) [aria-pressed=true]{color:#E9B44C}
+:is(#sheet,#prefs) p{margin:12px 0 0;font-size:13px;line-height:1.5;color:#A9C9B2}#sheet a{color:var(--g6);text-underline-offset:3px}
 .plant em{display:block;margin-top:2px;font:normal 300 13px/1.35 Tight,system-ui,sans-serif;color:#E9B44C}
 #list{text-align:left;padding-bottom:150px;min-height:100vh;min-height:100lvh}
 /* Food and flowers are two sections. While searching, both are searched. */
@@ -166,11 +167,12 @@ PAGES.forEach((p,i)=>{
 const tabs=[...$('menu').children],views=[...$('track').children];
 function place(dx){$('track').style.transform=`translateX(calc(${-page*100}% + ${dx}px))`;$('bg').style.transform=`translateX(${Math.max(-48,Math.min(0,-page*12+dx*.03))}px)`}
 // Only the open page's clip runs. In the sprout clip it grows once, then only the last quiet part repeats.
-const films=views.map(v=>v.querySelector('video')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const films=views.map(v=>v.querySelector('video')),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,still=()=>calm||localStorage.getItem('leafly-still')==='1';
 films.forEach((v,i)=>{
   if(CLIPS[i]==='home')v.addEventListener('ended',()=>{v.currentTime=110/30;if(i===page)v.play().catch(()=>{})});else v.loop=true;
   v.addEventListener('error',()=>{if(v.src.startsWith('blob:'))return;fetch(v.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);play()}).catch(()=>{})})});
-function play(){films.forEach((v,k)=>{if(k===page&&!still&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
+function play(){films.forEach((v,k)=>{if(!v)return;if(still()){v.pause();if(v.currentTime)v.load()} /* clips off: the still picture shows */
+  else if(k===page&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
 document.addEventListener('visibilitychange',play);
 addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips until the first touch
 function go(i){const old=page;page=Math.max(0,Math.min(PAGES.length-1,i));
@@ -282,6 +284,7 @@ window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionSt
 if(stay!==null||location.hash==='#plants'||location.hash==='#trays'||location.hash==='#towers'){drag(true);go(stay!==null?+stay:location.hash==='#towers'?3:location.hash==='#trays'?2:1);$('track').offsetWidth;drag(false)}
 </script>
 <script src="home-page.js"></script>
+<script src="settings.js"></script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body>

@@ -94,7 +94,7 @@ function power(){const p=t.power;
   <div class="row" id="total">${total()}</div></div>
   <p class="say">Pump timing in one university tower: lettuce runs all day, strawberries 7-10 runs of one hour.</p>`}
 // The tower clip on top of every tower (it plays only here and on the Hydro Tower page).
-const film=document.createElement('video'),clip='my-towers',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const film=document.createElement('video'),clip='my-towers',still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
 Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',poster:`images/${clip}.jpg`,src:`animation/${clip}.mp4`});film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');
 film.addEventListener('error',()=>{if(film.src.startsWith('blob:'))return;fetch(film.src).then(r=>r.blob()).then(b=>{film.src=URL.createObjectURL(b);play()}).catch(()=>{})});
 const play=()=>{if(!still&&!document.hidden)film.play().catch(()=>{});else film.pause()};

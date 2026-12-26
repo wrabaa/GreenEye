@@ -75,7 +75,7 @@ const CLIPS=['home','plants','methods','search','seed-tray','harvest','earthworm
 const order=(()=>{try{const o=JSON.parse(sessionStorage.getItem('leafly-tclips'));if(o&&o.length===CLIPS.length)return o}catch{}
   const o=[...CLIPS];for(let i=o.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
   try{sessionStorage.setItem('leafly-tclips',JSON.stringify(o))}catch{}return o})();
-const film=document.createElement('video'),clip=order[order.length-1-Math.max(0,all.indexOf(t))%order.length],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const film=document.createElement('video'),clip=order[order.length-1-Math.max(0,all.indexOf(t))%order.length],still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
 Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',poster:`images/${clip}.jpg`,src:`animation/${clip}.mp4`});film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');
 film.addEventListener('error',()=>{if(film.src.startsWith('blob:'))return;fetch(film.src).then(r=>r.blob()).then(b=>{film.src=URL.createObjectURL(b);play()}).catch(()=>{})});
 const play=()=>{if(!still&&!document.hidden)film.play().catch(()=>{});else film.pause()};
