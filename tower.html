@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#051F20"><title>Leafly</title>
+<!-- One hydro tower. It opens from the cards in home.html: tower.html#<tower id> -->
+<style>
+:root{--g1:#051F20;--g5:#8EB69B;--g6:#DAF1DE;--sun:#E9B44C;--bad:#F0917A;--note:24px}
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}
+@font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--g1);color:var(--g6);font:300 16px/1.45 Tight,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+@view-transition{navigation:auto}
+#page{height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 76px) 16px calc(env(safe-area-inset-bottom) + 60px);max-width:430px;margin:0 auto}
+.glass{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(226,236,226,.24),inset 0 0 12px rgba(226,240,226,.1)}
+#back{position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1 input{width:100%;border:0;background:none;padding:0;outline:0;color:rgba(218,241,222,.86);font:400 46px/1.1 Heavy,system-ui,sans-serif;text-transform:uppercase}
+h2{margin:30px 4px 12px;font-weight:300;font-size:24px}
+.box{border-radius:24px;padding:4px 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border-top:1px solid rgba(218,241,222,.12);padding:8px 0}
+.row:first-child{border:0}
+.row small{display:block;color:#A9C9B2;font-size:13px;line-height:1.35}
+.late{color:var(--bad)}.now{color:var(--sun)}
+.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(226,236,226,.35)}
+.wide{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:25px;background:var(--g6);color:var(--g1)}
+.ghost{background:none;color:var(--g6);box-shadow:inset 0 0 0 1px rgba(226,236,226,.35)}
+.pl{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
+.pl img{width:54px;height:66px;object-fit:contain}
+.pl .two{display:flex;gap:8px;margin-top:6px;align-items:center}
+input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(2,14,14,.45);box-shadow:inset 0 0 0 1px rgba(226,236,226,.2);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0}
+.grid label{font-size:13px;color:#A9C9B2}.grid input{display:block;width:100%;margin-top:4px}
+p.say{margin:10px 4px 0;font-size:14px;color:#C6DECC}
+p.say.late{color:var(--bad)}
+.src{font-size:13px;color:#A9C9B2;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#10332d;color:var(--g6)}
+dialog::backdrop{background:rgba(2,14,14,.6)}
+dialog input{width:100%}
+#found{height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain}
+#found button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(218,241,222,.12)}
+#found img{width:54px;height:56px;object-fit:contain}
+</style></head>
+<body>
+<a id="back" class="glass" href="home.html#towers" aria-label="Back" style="color:inherit"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
+<main id="page"></main>
+<dialog id="pick" aria-label="Add a plant"><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off"><div id="found"></div></dialog>
+<script src="towers.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
+const SRC={okph:['Oklahoma State University: EC and pH guide','https://extension.okstate.edu/fact-sheets/electrical-conductivity-and-ph-guide-for-hydroponics.html'],
+okt:['Oklahoma State University: building a tower','https://extension.okstate.edu/fact-sheets/building-a-vertical-hydroponic-tower.html'],
+vt:['Virginia Tech: root rot','https://www.pubs.ext.vt.edu/SPES/spes-834-pythium-root-rot-in-hydroponic-lettuce-identification-prevention-and-management.html'],
+dal:['Texas A&M AgriLife, Dallas County: tower care','https://www.dallascounty.org/departments/tx-agrilife/blog/cooper/2025/aeroponic-towers.php'],
+tg:['Tower Garden, a tower maker: care habits','https://us.towergarden.com/blogs/growing-tips/habits-of-successful-tower-gardeners-are-you-doing-these-6-things']};
+const WATCH=[['Roots brown, soft or smelling sour','Root rot. Healthy roots are white and firm. Cool the water and clean the system.','vt'],
+['Water warmer than 22 °C','Rot spreads fast from 20 to 30 °C. Keep it near or below 22.','vt'],
+['Wilting while there is water','Look at the roots first.','vt'],
+['Green slime in the tank','Algae. Keep the tank closed so no light gets in.','okt'],
+['Weak or dry plants at the top','Check the pump runs and nothing is blocked.','tg'],
+['Water level low','Top up with water. Then check EC and pH again.','okph']];
+let all=T.load(),t=all.find(x=>x.id===location.hash.slice(1)),plants=[],byId={},info={},ready={};
+if(!t)location.replace('home.html#towers');
+const save=()=>{if(!T.save(all))alert('This phone did not save it.')};
+const name=id=>(byId[id]?.en||id).split(' (')[0];
+const img=id=>byId[id]?.i?`<img src="images/plants/small/${id}.webp" alt="">`:'<span></span>';
+async function need(id){if(!byId[id]?.r||id in ready)return;try{const d=await get('details/'+id);const f=d.facts.find(f=>f[0]==='Ready');ready[id]=f&&/\d/.test(f[1])?{n:f[1].match(/\d+/g).map(Number),kind:f[4]||'days'}:null}catch{ready[id]=null}}
+function harvest(p){const r=ready[p.id];if(!r)return'Harvest: no source yet';const seed=/seed|sprout|all/.test(r.kind);
+  if(!p.date)return'Put a date to see the harvest';const a=T.add(p.date,r.n[0]),b=T.add(p.date,r.n[r.n.length-1]);
+  return`Harvest about ${T.nice(a)}${a!==b?' to '+T.nice(b):''}${T.until(a)<=0?' · look now':''}`}
+const dateName=id=>{const r=ready[id];return !r?'Planted':/seed|all/.test(r.kind)?'Seed sown':/sprout/.test(r.kind)?'Sprouted':'Put in tower'};
+function water(){const ph=T.target(t,'ph',info),ec=T.target(t,'ec',info),w=t.water,say=[];
+  const line=(k,x)=>{if(!t.plants.length)return'Add a plant first';if(!x.known.length)return'No source yet';
+    if(x.clash)return'These plants want different water';return T.range(x.lo,x.hi)};
+  for(const[k,x,label]of[['ec',ec,'EC'],['ph',ph,'pH']]){
+    if(x.clash)say.push(['late',`${label}: they do not fit together. `+x.known.map(([i,l,h])=>`${name(i)} ${T.range(l,h)}`).join(' · ')+'. Better move one to another tower.']);
+    if(x.none?.length&&x.known.length)say.push(['',`${label}: no source yet for ${x.none.map(name).join(', ')}.`]);
+    const v=parseFloat(w[k]);if(isNaN(v)||x.lo==null||x.clash)continue;
+    if(v>x.hi)say.push(['late',k==='ec'?'EC is high: add water, then measure again.':'pH is high: add pH down, a little at a time.']);
+    else if(v<x.lo)say.push(['late',k==='ec'?'EC is low: add nutrient, a little at a time.':'pH is low: add pH up, a little at a time.']);
+    else say.push(['',label+' is good.'])}
+  if(parseFloat(w.temp)>22)say.push(['late','The water is warm. Cool it: 22 °C or less.']);
+  if(say.length>1)say.push(['','Fix EC first, then pH.']);
+  return`<h2>Water</h2><div class="box glass"><div class="row"><span>pH these plants want<small>Hydroponic guides</small></span><b>${line('ph',ph)}</b></div><div class="row"><span>EC these plants want<small>Food strength</small></span><b>${line('ec',ec)}</b></div>
+  <div class="grid">${[['litres','Tank, litres','1'],['ph','My pH now','0.1'],['ec','My EC now','0.1'],['temp','Water °C','0.5']].map(([k,l,s])=>`<label>${l}<input type="number" inputmode="decimal" step="${s}" data-w="${k}" value="${esc(w[k])}"></label>`).join('')}</div></div>
+  <button class="wide" data-act="read">Save today's reading</button>${w.date?`<p class="say">Last reading ${T.nice(w.date)}</p>`:''}${say.map(([c,s])=>`<p class="say ${c}">${s}</p>`).join('')}`}
+function total(){const n=k=>parseFloat(t.power[k])||0,day=(n('pumpW')*n('pumpH')+n('lampW')*n('lampH'))/1000;
+  return`<span>Electricity a day<small>${day?(day*30).toFixed(1)+' kWh in 30 days':'Read the watts on the pump and lamp'}</small></span><b>${day?day.toFixed(2)+' kWh':'-'}</b>`}
+function power(){const p=t.power;
+  return`<h2>Power</h2><div class="box glass"><div class="grid">${[['pumpW','Pump, watts'],['pumpH','Pump, hours a day'],['lampW','Lamps, watts'],['lampH','Lamps, hours a day']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-p="${k}" value="${esc(p[k])}"></label>`).join('')}</div>
+  <div class="row" id="total">${total()}</div></div>
+  <p class="say">Pump timing in one university tower: lettuce runs all day, strawberries 7-10 runs of one hour.</p>`}
+function draw(){const y=$('page').scrollTop;
+  const jobs=T.JOBS.map(j=>T.job(t,j));
+  $('page').innerHTML=`<h1><input id="name" value="${esc(t.name)}" aria-label="Tower name" maxlength="24"></h1>
+  <h2>Planted</h2><div class="box glass">${t.plants.map((p,i)=>`<div class="row pl">${img(p.id)}<span><a href="plant.html#${p.id}" style="color:inherit;text-decoration:none">${esc(name(p.id))}</a><small id="h${i}">${harvest(p)}</small><span class="two"><input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="n" value="${esc(p.n)}" style="width:64px" aria-label="How many plants" placeholder="qty"><input type="date" data-i="${i}" data-k="date" value="${esc(p.date)}" style="width:150px" aria-label="${dateName(p.id)}"></span><small>How many · ${dateName(p.id)}</small></span><button data-del="${i}" aria-label="Remove ${esc(name(p.id))}"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></div>`).join('')||'<div class="row">Nothing planted yet</div>'}</div>
+  <button class="wide ghost" data-act="add">+ Add a plant</button>
+  ${water()}
+  <h2>To do</h2><div class="box glass">${jobs.map(j=>`<div class="row"><span>${j.name}<small><span class="${j.left<0?'late':j.left===0?'now':''}">${j.say}</span> · every ${j.every===1?'day':j.every===182?'6 months':j.every===365?'year':j.every+' days'}</small></span><button class="btn" data-done="${j.k}">Done</button></div>`).join('')}</div>
+  ${power()}
+  <h2>Watch for</h2><div class="box glass">${WATCH.map(([a,b])=>`<div class="row"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
+  <p class="src">Saved on this phone only. Sources: ${Object.values(SRC).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}. Plant water numbers: see Sort on the Plants page.</p>
+  <button class="wide ghost late" data-act="remove">Remove this tower</button>`;
+  $('page').scrollTop=y}
+$('page').addEventListener('change',e=>{const x=e.target,d=x.dataset;
+  if(x.id==='name')t.name=x.value.trim()||t.name;else if(d.w)t.water[d.w]=x.value;else if(d.p)t.power[d.p]=x.value;else if(d.k)t.plants[d.i][d.k]=x.value;else return;
+  save();if(d.p)$('total').innerHTML=total();if(d.k)$('h'+d.i).textContent=harvest(t.plants[d.i])});
+$('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.done){t.done[d.done]=T.today()}
+  else if(d.del!=null){if(!confirm('Remove '+name(t.plants[d.del].id)+' from this tower?'))return;t.plants.splice(d.del,1)}
+  else if(d.act==='read'){t.water.date=T.today();t.done.check=T.today()}
+  else if(d.act==='add'){$('q').value='';find();$('pick').showModal();return}
+  else if(d.act==='remove'){if(!confirm('Remove '+t.name+' and all it has?'))return;all=all.filter(x=>x!==t);save();location.replace('home.html#towers');return}
+  else return;save();draw()});
+function find(){const w=$('q').value.toLowerCase().trim();
+  $('found').innerHTML=plants.filter(p=>!p.f&&(!w||(p.en+' '+p.ar+' '+(p.types||[]).flat().join(' ')).toLowerCase().includes(w))).sort((a,b)=>(b.i||0)-(a.i||0)).map(p=>`<button data-id="${p.id}">${img(p.id)}<span>${esc(p.en)}</span></button>`).join('')||'<p>No plant with this name.</p>'}
+$('q').addEventListener('input',find);
+$('found').addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;t.plants.push({id:b.dataset.id,n:'',date:T.today()});save();$('pick').close();await need(b.dataset.id);draw()});
+$('pick').addEventListener('click',e=>{if(e.target===$('pick')&&e.clientY<$('pick').getBoundingClientRect().top)$('pick').close()});
+window.pullTarget=()=>$('page');
+if(t)Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(async([d,s])=>{plants=d;info=s;d.forEach(p=>byId[p.id]=p);await Promise.all(t.plants.map(p=>need(p.id)));draw()});
+</script>
+<script src="refresh.js"></script>
+<script src="offline.js"></script>
+</body></html>
