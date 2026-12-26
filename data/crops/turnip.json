@@ -1,0 +1,19 @@
+{
+"en":"Turnip",
+"ar":"لفت",
+"say":"A cool weather root.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","500","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1-2 cm","S"],["How deep, Utah","0.6 cm","UTU"],["Outside","Jul - Sep","S"],["Sow again","Every 4 weeks","UTU"]]],
+["sprout","Sprout",{"temp":[4,16,29,41],"s":"OR"},[["At 20 °C","2 days","OR"],["In the garden, Utah","7-10 days","UTU"]]],
+["move","Thin and space",{"space":[8,10]},[["Thin when","3-4 true leaves","UTU"],["Between plants, Utah","8-10 cm","UTU"],["Between rows, Utah","30-45 cm","UTU"],["Booklet","20 x 15 cm","S"]]],
+["grow","Grow",{},[["Sun","Full","UTU"],["Soil","Deep, rich, drains well","UTU"],["Water","2.5-5 cm a week","UTU"],["Feed","6 weeks after sprouting","UTU"],["Cold","Takes light frost","UTU"],["pH and EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Flea beetles","Small round holes, worst on young plants."],["Poor taste","Hot weather, or left to grow too big."]],"s":"UMT"},[]],
+["pick","Harvest",{},[["From seed, Utah","60-80 days","UTU"],["Pick when","Wider than 5 cm","UTU"]]],
+["eat","Eat and keep",{},[["Keeps","3-4 months at 2 °C, damp air","UTU"]]]
+]
+}

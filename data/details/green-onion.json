@@ -1,0 +1,16 @@
+{
+"crop":"onion",
+"en":"Green onion",
+"ar":"بصل أخضر",
+"say":"Cut and eat, the whole thing.",
+"facts":[["Sprouts","5 days","OR"],["Ready","50-100 days","UON,T-lisbon","","days from seed"],["pH","6.0-7.0","HE"],["EC","1.8-2.2","HE"]],
+"cal":[["Sow outside",2,3,"#8EB69B","S"],["Harvest",4,6,"#E9B44C","S,UON","Counted: 50-100 days after sowing"]],
+"life":[["Sprout",5,"#DAF1DE"],["Growing",95,"#E9B44C"]],
+"ticks":[[0,"Seed"],[50,"First cut"],[100,"Ready, about day 100"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","330","S"],["White Lisbon","100 days. White, does not keep","T-lisbon"],["Where","Majama Agri",""]]],
+"grow":["grow","Grow",{},[["Water","Keep the soil moist","UON"],["Weeds","Matter most the first 2 months","UON"],["pH, for towers","6.0-7.0","HE"],["EC, for towers","1.8-2.2","HE"]],"",""],
+"pick":["pick","Harvest",{},[["Utah","From 50 days","UON"],["The maker","100 days","T-lisbon"]]],
+"eat":["eat","Keep",{},[["Keeps","Not long: eat it fresh","T-lisbon"]]]
+}
+}

@@ -1,0 +1,16 @@
+{
+"en":"Licorice",
+"ar":"عرق السوس",
+"say":"A plant for patient people.",
+"facts":[["Sprouts","About 2 weeks","KSL"],["Ready","2-3 years","KSL"],["Sun","Full","WCL"],["Space","60 cm","KSL"]],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["First","Cold for some weeks, scratch, soak 2 hours","KSL"],["Why","80% sprout, only 20% without it","KSL"],["How deep","0.5 cm","WCL"]]],
+["move","Space",{"space":[60,100]},[["Between plants","60 cm, it spreads","KSL"],["A seller says","1 m","WCL"]]],
+["grow","Grow",{},[["Soil pH","6.5-8, drains well","KSL"],["Height","60-150 cm","KSL"],["Pests","Very few seen","KSL"],["pH and EC, for towers","No source yet",""]],"",""],
+["pick","Harvest",{},[["The roots","In the 2nd or 3rd year","KSL"]]]
+]
+}

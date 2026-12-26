@@ -1,0 +1,13 @@
+{
+"crop":"turnip",
+"en":"Black turnip",
+"ar":"لفت أسود",
+"say":"Black skin, white inside.",
+"facts":[["Sprouts","2 days","OR"],["Ready","95 days","S","","days from seed"],["Sun","Full","UTU"],["Space","8-10 cm","UTU"]],
+"cal":[["Sow outside",7,9,"#8EB69B","S"],["Harvest",10,12,"#E9B44C","S","Counted: 95 days after sowing"]],
+"life":[["Sprout",2,"#DAF1DE"],["Growing",93,"#E9B44C"]],
+"ticks":[[0,"Seed"],[95,"Ready, about day 95"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","500","S"],["These seeds: their own numbers","No source yet",""],["Where to buy","No source yet",""]]]
+}
+}

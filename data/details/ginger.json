@@ -1,0 +1,17 @@
+{
+"en":"Ginger",
+"ar":"زنجبيل",
+"say":"Warm, slow and worth it.",
+"facts":[["Ready","8-10 months","TXG"],["Space","15-20 cm","NCG"]],
+"cal":[["Start indoors",2,3,"#DAF1DE","ILG","Advice for Illinois, to give it more warm time"]],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The start",{},[["Grow it from","A fresh root, not seed","VTG"],["Where","Majama Agri",""]]],
+["sow","Plant",{"depth":3},[["How deep","2.5 cm of soil","UFG"],["When","Early spring","UFG"],["Start indoors","Feb - Mar","ILG"]]],
+["move","Space",{"space":[15,38]},[["Between plants","15-20 cm","NCG"],["Between plants, Florida","38 cm","UFG"],["Pot","At least 30 cm deep, wide is better","MDG"]]],
+["grow","Grow",{},[["Needs","Warmth and damp air","MDG"],["Soil","Good soil with food and moisture","UFG"],["Sun","No source yet",""],["pH and EC, for towers","No source yet",""]],"",""],
+["pick","Harvest",{},[["Young ginger","4-6 months","AEK"],["Full ginger","8-10 months","TXG"],["Sign","The tops die down","UFG"]]],
+["eat","Keep",{},[["Fridge, unpeeled","Up to 3 weeks","VTG"],["Freezer","Up to 6 months","VTG"],["Replant","Save some pieces and plant them soon","TXG"]]]
+]
+}

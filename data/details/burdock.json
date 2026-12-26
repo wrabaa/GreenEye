@@ -1,0 +1,16 @@
+{
+"en":"Burdock",
+"ar":"أرقطيون",
+"say":"A long deep root.",
+"facts":[["Sprouts","1-2 weeks","KSB"],["Ready","90-120 days","OMG","","days from seed"],["Space","15-30 cm","OMG"]],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2},[["How deep","2 cm","JSB"],["Where","Straight into its place","OMG"],["Soil","Loose and 30-60 cm deep","JSB"]]],
+["move","Space",{"space":[15,45]},[["Between plants","15-30 cm","OMG"],["Kansas says","At least 45 cm","KSB"],["Between rows","60-90 cm","OMG"]]],
+["grow","Grow",{},[["Soil","Loam, neutral to alkaline","KSB"],["Pests","No serious ones seen","KSB"],["Careful","Do not let it go to seed: it spreads","OMG"],["pH and EC, for towers","No source yet",""]],"",""],
+["pick","Harvest",{},[["Roots","90-120 days","OMG"],["Too late","The roots turn woody","OMG"]]]
+]
+}
