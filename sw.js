@@ -88,7 +88,7 @@ const FILES=/* FILES */{
 "data/sources.json": "bd4a1a69380eab45bd341467b8f8be19cd38f4f963c498a427f1ee66fd5c57ef",
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
-"home.html": "2d94b33aece3c7f2c32e535755e7ddeef05fd7dcb3968b37f08f270fdb3e604b",
+"home.html": "dba81b37e9692088401a8b2352ea6c8497f397cf59c6f76346a58f0343a20ad4",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
@@ -224,11 +224,11 @@ const FILES=/* FILES */{
 "images/plants/zucchini.webp": "ef0bd40c0d0abbfbcb93c959b54f9877f7703c5e25e45fd95909cfe9806b5367",
 "images/search.jpg": "17dc9787f6cef0869e36d5f6a8ef8398327523d106abc625636aaa454e14b806",
 "images/seed-tray.jpg": "3fd113015b63ca33ab847c41dcb782187f295b647de197a17cb3965b514cbc51",
-"index.html": "c389d47a16c97fa6cef9d086595472dd1c34e202e16ecf6d1ed0a86ca45f3c27",
+"index.html": "b9e235bc1f83aac5f565026fcf765018f3ac2e2953688db06342c1ae66bb7c6e",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c",
-"plant.html": "e49583cd0a1e8c871dc0f30da85d2dff1bd72c235a3553e86f135a3a7b3c6316",
+"plant.html": "fc0d779eb766a10db7ecf3613ae98dcff8ca034d7e853a1122d64795aa3d4191",
 "refresh.js": "41c421f16056ee4577ac5e967d4a4ddb6b4a3607ab210787bf06b2cb1b908fa8",
-"tower.html": "1da1334db7b564402efbe897ccb33b55820721148a3e1450a388c2bfcf4a69da",
+"tower.html": "87b97d99173977c9b4d2c025cc3a802da014560e1f23d1b7250bf7f1a6cabafa",
 "towers.js": "357580daeb0fea47d069e19548b539d761611a25755273ee6bd49648c0ca2130"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
