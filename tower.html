@@ -14,6 +14,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .glass{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(226,236,226,.24),inset 0 0 12px rgba(226,240,226,.1)}
 #back{position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clip{position:relative;height:35vh;height:35lvh;margin:calc(-76px - env(safe-area-inset-top)) -16px -28px;pointer-events:none;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);overflow:hidden}
+.clip video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.clip video[src*=earthworm]{transform:translateY(-13%)}
+h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8)}
 h1 input{width:100%;border:0;background:none;padding:0;outline:0;color:rgba(218,241,222,.86);font:400 46px/1.1 Heavy,system-ui,sans-serif;text-transform:uppercase}
 h2{margin:30px 4px 12px;font-weight:300;font-size:24px}
 .box{border-radius:24px;padding:4px 16px}
@@ -90,9 +93,19 @@ function power(){const p=t.power;
   return`<h2>Power</h2><div class="box glass"><div class="grid">${[['pumpW','Pump, watts'],['pumpH','Pump, hours a day'],['lampW','Lamps, watts'],['lampH','Lamps, hours a day']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-p="${k}" value="${esc(p[k])}"></label>`).join('')}</div>
   <div class="row" id="total">${total()}</div></div>
   <p class="say">Pump timing in one university tower: lettuce runs all day, strawberries 7-10 runs of one hour.</p>`}
+// A clip on top of every tower. Shuffled at each opening of the app; the towers next to each other get different ones.
+const CLIPS=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
+const order=(()=>{try{const o=JSON.parse(sessionStorage.getItem('leafly-tclips'));if(o&&o.length===CLIPS.length)return o}catch{}
+  const o=[...CLIPS];for(let i=o.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  try{sessionStorage.setItem('leafly-tclips',JSON.stringify(o))}catch{}return o})();
+const film=document.createElement('video'),clip=order[Math.max(0,all.indexOf(t))%order.length],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',poster:`images/${clip}.jpg`,src:`animation/${clip}.mp4`});film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');
+film.addEventListener('error',()=>{if(film.src.startsWith('blob:'))return;fetch(film.src).then(r=>r.blob()).then(b=>{film.src=URL.createObjectURL(b);play()}).catch(()=>{})});
+const play=()=>{if(!still&&!document.hidden)film.play().catch(()=>{});else film.pause()};
+document.addEventListener('visibilitychange',play);addEventListener('touchend',play,{passive:true});
 function draw(){const y=$('page').scrollTop;
   const jobs=T.JOBS.map(j=>T.job(t,j));
-  $('page').innerHTML=`<h1><input id="name" value="${esc(t.name)}" aria-label="Tower name" maxlength="24"></h1>
+  $('page').innerHTML=`<div class="clip"></div><h1><input id="name" value="${esc(t.name)}" aria-label="Tower name" maxlength="24"></h1>
   <h2>Planted</h2><div class="box glass">${t.plants.map((p,i)=>`<div class="row pl">${img(p.id)}<span><a href="plant.html#${p.id}" style="color:inherit;text-decoration:none">${esc(name(p.id))}</a><small id="h${i}">${harvest(p)}</small><span class="two"><input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="n" value="${esc(p.n)}" style="width:64px" aria-label="How many plants" placeholder="qty"><input type="date" data-i="${i}" data-k="date" value="${esc(p.date)}" style="width:150px" aria-label="${dateName(p.id)}"></span><small>How many · ${dateName(p.id)}</small></span><button data-del="${i}" aria-label="Remove ${esc(name(p.id))}"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></div>`).join('')||'<div class="row">Nothing planted yet</div>'}</div>
   <button class="wide ghost" data-act="add">+ Add a plant</button>
   ${water()}
@@ -101,7 +114,7 @@ function draw(){const y=$('page').scrollTop;
   <h2>Watch for</h2><div class="box glass">${WATCH.map(([a,b])=>`<div class="row"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
   <p class="src">Saved on this phone only. Sources: ${Object.values(SRC).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}. Plant water numbers: see Sort on the Plants page.</p>
   <button class="wide ghost late" data-act="remove">Remove this tower</button>`;
-  $('page').scrollTop=y}
+  $('page').querySelector('.clip').append(film);play();$('page').scrollTop=y}
 $('page').addEventListener('change',e=>{const x=e.target,d=x.dataset;
   if(x.id==='name')t.name=x.value.trim()||t.name;else if(d.w)t.water[d.w]=x.value;else if(d.p)t.power[d.p]=x.value;else if(d.k)t.plants[d.i][d.k]=x.value;else return;
   save();if(d.p)$('total').innerHTML=total();if(d.k)$('h'+d.i).textContent=harvest(t.plants[d.i])});
