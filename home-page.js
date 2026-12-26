@@ -14,7 +14,10 @@ const where=(id,m)=>{const c=(page[id]?.cal||[]).filter(x=>/^(sow|in a tray)/i.t
 async function need(ids){await Promise.all(ids.filter(id=>by[id]?.r&&!(id in page)).map(async id=>{try{page[id]=await get('details/'+id)}catch{}}))}
 const strip=(ids,m)=>ids.length?`<div class="strip">${ids.slice().sort((a,b)=>(by[b].i||0)-(by[a].i||0)).map(id=>`<a href="${by[id].r?'plant.html#'+id:'home.html#plants'}"${by[id].r?'':' data-soon'}><span>${pic(id)}</span><b>${esc(name(id))}</b><small>${where(id,m)}</small></a>`).join('')}</div>`:'<div class="card line">Nothing in the booklet for this month</div>';
 const row=(href,a,b,end='')=>`<a class="line" href="${href}"><span>${a}<small>${b}</small></span>${end}</a>`;
-function draw(){if(!all.length)return;
+// The parts of the page, in his order. Hold one, drag it up or down, let go (the same as the cards in RISEN).
+const PARTS=['sky','todo','trays','towers','sow','ready','next'];
+function order(){let o=[];try{o=JSON.parse(localStorage.getItem('leafly-order'))||[]}catch{}o=o.filter(k=>PARTS.includes(k));PARTS.forEach((k,i)=>{if(!o.includes(k))o.splice(i,0,k)});return o}
+function draw(){if(!all.length||held)return;
   const towers=T.load(),trays=R.load(),now=new Date(),m=now.getMonth()+1,nx=m%12+1;
   H.querySelector('.day').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   // to do today
@@ -29,18 +32,36 @@ function draw(){if(!all.length)return;
     const what=[look.length&&'Look for sprouts: '+look.map(s=>name(s.id)).join(', '),...due.map(j=>j.name)].filter(Boolean);
     if(what.length)todo.unshift(row('tray.html#'+t.id,esc(t.name),esc(what.join(' · ')),`<em class="${due.some(j=>j.left<0)?'late':''}">${what.length}</em>`))}
   const nowIds=all.filter(p=>!p.f&&inMonth(p.id,m)).map(p=>p.id),nextIds=all.filter(p=>!p.f&&inMonth(p.id,nx)&&!inMonth(p.id,m)).map(p=>p.id),month=n=>new Date(2000,n-1,1).toLocaleDateString('en-GB',{month:'long'});
-  box.innerHTML=`<h2>To do today</h2><div class="card">${todo.join('')||'<div class="line"><span>All good<small>Nothing to do today</small></span></div>'}</div>
-  <h2>Seed trays</h2><div class="card">${trays.map(t=>{const names=[...new Set(t.seeds.map(s=>name(s.id)))],up=t.seeds.filter(s=>s.up).length;
-      return row('tray.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to sow',t.seeds.length?`<em>${up} of ${t.seeds.length} up</em>`:'')}).join('')||'<div class="line">No tray yet</div>'}</div>
-  <h2>My towers</h2><div class="card">${towers.map(t=>{const names=[...new Set(t.plants.map(p=>name(p.id)))],t_=T.target(t,'ph',nums),w=t.water.ph;
-      return row('tower.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to plant',w?`<em>pH ${esc(w)}</em>`:t_.lo!=null&&!t_.clash?`<em>pH ${T.range(t_.lo,t_.hi)}</em>`:'')}).join('')||'<div class="line">No tower yet</div>'}</div>
-  <h2>Sow in ${month(m)} <i>${nowIds.length}</i></h2>${strip(nowIds,m)}
-  <h2>Ready soon</h2><div class="card">${ready.filter(r=>r.left>0).slice(0,4).map(r=>row('tower.html#'+r.t.id,esc(name(r.id)),'About '+T.nice(r.a)+(r.a!==r.b?' to '+T.nice(r.b):'')+' · '+esc(r.t.name),`<em>${r.left} days</em>`)).join('')||'<div class="line"><span>Nothing yet<small>Plant in a tower and put the date</small></span></div>'}</div>
-  <h2>Get ready for ${month(nx)} <i>${nextIds.length}</i></h2>${strip(nextIds,nx)}
-  <p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet.</p>`}
+  const S={
+  todo:`<h2>To do today</h2><div class="card">${todo.join('')||'<div class="line"><span>All good<small>Nothing to do today</small></span></div>'}</div>`,
+  trays:`<h2>Seed trays</h2><div class="card">${trays.map(t=>{const names=[...new Set(t.seeds.map(s=>name(s.id)))],up=t.seeds.filter(s=>s.up).length;
+      return row('tray.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to sow',t.seeds.length?`<em>${up} of ${t.seeds.length} up</em>`:'')}).join('')||'<div class="line">No tray yet</div>'}</div>`,
+  towers:`<h2>My towers</h2><div class="card">${towers.map(t=>{const names=[...new Set(t.plants.map(p=>name(p.id)))],t_=T.target(t,'ph',nums),w=t.water.ph;
+      return row('tower.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to plant',w?`<em>pH ${esc(w)}</em>`:t_.lo!=null&&!t_.clash?`<em>pH ${T.range(t_.lo,t_.hi)}</em>`:'')}).join('')||'<div class="line">No tower yet</div>'}</div>`,
+  sow:`<h2>Sow in ${month(m)} <i>${nowIds.length}</i></h2>${strip(nowIds,m)}`,
+  ready:`<h2>Ready soon</h2><div class="card">${ready.filter(r=>r.left>0).slice(0,4).map(r=>row('tower.html#'+r.t.id,esc(name(r.id)),'About '+T.nice(r.a)+(r.a!==r.b?' to '+T.nice(r.b):'')+' · '+esc(r.t.name),`<em>${r.left} days</em>`)).join('')||'<div class="line"><span>Nothing yet<small>Plant in a tower and put the date</small></span></div>'}</div>`,
+  next:`<h2>Get ready for ${month(nx)} <i>${nextIds.length}</i></h2>${strip(nextIds,nx)}`};
+  const sky=H.querySelector('#sky');
+  box.innerHTML=order().map(k=>`<div class="sec" data-k="${k}">${S[k]||''}</div>`).join('')+`<p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet. Hold any part to move it.</p>`;
+  if(sky)box.querySelector('[data-k=sky]').append(sky)}
 async function load(){if(!all.length)return;const ids=[...T.load().flatMap(t=>t.plants.map(p=>p.id)),...R.load().flatMap(t=>t.seeds.map(s=>s.id))],m=new Date().getMonth()+1,nx=m%12+1;
   await need([...new Set([...ids,...all.filter(p=>!p.f&&(inMonth(p.id,m)||inMonth(p.id,nx))).map(p=>p.id)])]);draw()}
 box.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1600)}});
+let held=null,timer=0,sx=0,sy=0,grab=0,ty=0,lastY=0,roll=0,eat=false;
+const stop=()=>{clearTimeout(timer);timer=0};
+function place(y){const at=()=>held.getBoundingClientRect().top-ty,move=()=>{ty=(y-grab)-at();held.style.transform=`translateY(${ty}px) scale(1.02)`};move();
+  const mid=y-grab+held.offsetHeight/2,before=[...box.querySelectorAll('.sec')].filter(x=>x!==held).find(x=>{const r=x.getBoundingClientRect();return mid<r.top+r.height/2})||box.querySelector('.note');
+  if(before!==held.nextElementSibling){box.insertBefore(held,before);move()}}
+function edge(){cancelAnimationFrame(roll);roll=0;if(!held)return;const d=lastY<130?-(130-lastY)/8:lastY>innerHeight-170?(lastY-(innerHeight-170))/8:0;if(!d)return;H.scrollTop+=d;place(lastY);roll=requestAnimationFrame(edge)}
+box.addEventListener('touchstart',e=>{if(held||e.touches.length!==1)return;const sec=e.target.closest('.sec');if(!sec)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;stop();
+  timer=setTimeout(()=>{timer=0;held=sec;grab=sy-sec.getBoundingClientRect().top;ty=0;lastY=sy;sec.classList.add('held');H.classList.add('moving');navigator.vibrate?.(12)},450)},{passive:true});
+box.addEventListener('touchmove',e=>{const t=e.touches[0];if(timer&&Math.hypot(t.clientX-sx,t.clientY-sy)>8)stop(); // moved first = scroll or swipe
+  if(!held)return;e.preventDefault();e.stopPropagation();lastY=t.clientY;place(lastY);if(!roll)roll=requestAnimationFrame(edge)},{passive:false});
+function drop(e){stop();if(!held)return;e.stopPropagation();cancelAnimationFrame(roll);roll=0;held.style.transform='';held.classList.remove('held');H.classList.remove('moving');held=null;eat=true;setTimeout(()=>eat=false,400);
+  try{localStorage.setItem('leafly-order',JSON.stringify([...box.querySelectorAll('.sec')].map(x=>x.dataset.k)))}catch{}}
+box.addEventListener('touchend',drop);box.addEventListener('touchcancel',drop);
+box.addEventListener('click',e=>{if(eat){e.stopPropagation();e.preventDefault();eat=false}},true);
+box.addEventListener('contextmenu',e=>e.preventDefault());
 H.addEventListener('scroll',()=>$('set').classList.toggle('away',page_()===0&&H.scrollTop>90),{passive:true});
 const page_=()=>views.findIndex(v=>!v.inert);
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{if(i===0)$('set').classList.toggle('away',H.scrollTop>90)}));
@@ -56,7 +77,7 @@ const KEY='leafly-sky',read=()=>{try{return JSON.parse(localStorage.getItem(KEY)
 const KINDS=[[1,'sunny','Sunny'],[2,'partly','Partly cloudy'],[3,'cloudy','Cloudy'],[48,'fog','Fog'],[67,'rain','Rain'],[77,'snow','Snow'],[82,'rain','Showers'],[86,'snow','Snow showers'],[99,'storm','Storm']];
 let note='';
 function draw(){const s=read(),d=s.data;
-  if(!d){sky.innerHTML=`<button class="ask">${note||'Show today\'s weather<small>Tap, then allow your place</small>'}</button>`;sky.className='';return}
+  if(!d){sky.innerHTML=`<button class="ask"><b>Share my location</b><small>${note||'For today\'s weather. Then tap Allow'}</small></button>`;sky.className='';return}
   const c=d.current,day=d.daily,k=KINDS.find(x=>c.weather_code<=x[0])||KINDS[1],night=!c.is_day&&k[1]==='sunny',pic=night?'night':k[1],words=night?'Clear night':k[2];
   const low=Math.round(day.temperature_2m_min[0]),high=Math.round(day.temperature_2m_max[0]),rain=day.precipitation_probability_max[0];
   const tip=low<=2?'Very cold tonight. Cover young plants.':low<=8?'Cold night. Warm lovers stay inside.':high>=30?'Hot day. Check the tower water.':'';
@@ -64,13 +85,17 @@ function draw(){const s=read(),d=s.data;
   sky.className=pic;
   sky.innerHTML=`<img src="images/weather/${pic}.webp" alt=""><div><b>${Math.round(c.temperature_2m)}°</b><span>${words}<small>${high}° / ${low}°${rain!=null?' · rain '+rain+'%':''}</small></span></div>${tip?`<p>${tip}</p>`:''}${old?`<p class="old">From ${when}</p>`:''}`;
   sky.querySelector('img').addEventListener('error',e=>e.target.remove())}
-async function get_(lat,lon){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw 0;const data=await r.json();keep({lat,lon,at:Date.now(),data});note='';draw()}catch{if(!read().data){note='No weather yet<small>Needs internet. Tap to try again</small>';draw()}}}
+async function get_(lat,lon){keep({...read(),lat,lon}); // the place first, so it is asked only once
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const data=await r.json();keep({lat,lon,at:Date.now(),data});note='';draw()}
+  catch(e){if(!read().data){note='Got your place, but no weather answer. Tap to try again';draw()}}}
 function update(){const s=read();if(s.lat!=null&&(!s.at||Date.now()-s.at>18e5))get_(s.lat,s.lon)}
-// Ask the phone where it is. It does this by itself the first time; a tap tries again.
-function ask(){if(!navigator.geolocation){note='This phone gives no place';draw();return}
-  note='Looking for your place<small>Tap Allow</small>';draw();
-  navigator.geolocation.getCurrentPosition(p=>get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)),
-    e=>{if(read().data)return;note=e.code===1?'Location is off for Leafly<small>iPhone Settings · Privacy · Location Services. Then tap here</small>':'Could not find your place<small>Tap to try again</small>';draw()},{timeout:15000,maximumAge:36e5})}
+// Ask the phone where it is, the way QIYAM does: by itself on opening, and again at every tap.
+let waiting=0;
+function ask(){if(!navigator.geolocation){note='This phone cannot give a location';draw();return}
+  note='Asking the phone…';draw();clearTimeout(waiting);
+  waiting=setTimeout(()=>{if(!read().data&&note==='Asking the phone…'){note='The phone did not answer. Tap again';draw()}},20000);
+  navigator.geolocation.getCurrentPosition(p=>{clearTimeout(waiting);get_(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2))},
+    e=>{clearTimeout(waiting);if(read().data)return;note=e.code===1?'The phone says no. Open Settings, Privacy & Security, Location Services, Safari Websites, "While Using"':e.code===2?'The phone cannot find where you are. Tap again':'It took too long. Tap again';draw()},{timeout:15000,maximumAge:18e5,enableHighAccuracy:false})}
 // A tap asks again where the phone is, so the weather follows him
 sky.addEventListener('click',ask);
 draw();if(read().lat==null)ask();else update();addEventListener('pageshow',update);document.addEventListener('visibilitychange',()=>document.hidden||update());
