@@ -13,8 +13,9 @@ const fact=(id,k)=>{const f=page[id]?.facts?.find(f=>f[0]===k);return f&&/\d/.te
 const where=(id,m)=>{const c=(page[id]?.cal||[]).filter(x=>/^(sow|in a tray)/i.test(x[0])&&(x[1]<=x[2]?m>=x[1]&&m<=x[2]:m>=x[1]||m<=x[2])).map(x=>/tray/i.test(x[0])?'tray':'outside');return[...new Set(c)].join(' or ')};
 async function need(ids){await Promise.all(ids.filter(id=>by[id]?.r&&!(id in page)).map(async id=>{try{page[id]=await get('details/'+id)}catch{}}))}
 const strip=(ids,m)=>ids.length?`<div class="strip">${ids.slice().sort((a,b)=>(by[b].i||0)-(by[a].i||0)).map(id=>`<a href="${by[id].r?'plant.html#'+id:'home.html#plants'}"${by[id].r?'':' data-soon'}><span>${pic(id)}</span><b>${esc(name(id))}</b><small>${where(id,m)}</small></a>`).join('')}</div>`:'<div class="card line">Nothing in the booklet for this month</div>';
-const row=(href,a,b,end='')=>`<a class="line" href="${href}"><span>${a}<small>${b}</small></span>${end}</a>`;
-// a tower or tray row: the picture of what is in it comes first
+// Every row has the same picture column, so all names start on one line. of() = the picture of what is in a tower or tray.
+const of=list=>{const f=list.find(x=>by[x.id]?.i)||list[0];return f?pic(f.id):LEAF};
+const empty=(a,b)=>`<div class="line tl"><i class="tp">${LEAF}</i><span>${a}<small>${b}</small></span></div>`;
 const towerRow=(href,img,a,b,end='')=>`<a class="line tl" href="${href}"><i class="tp">${img}</i><span>${a}<small>${b}</small></span>${end}</a>`;
 // The parts of the page, in his order. Hold one, drag it up or down, let go (the same as the cards in RISEN).
 const PARTS=['sky','todo','trays','towers','sow','ready','next'];
@@ -25,23 +26,23 @@ function draw(){if(!all.length||held)return;
   // to do today
   const todo=[];
   for(const t of towers){if(!t.plants.length)continue;const due=T.JOBS.map(j=>T.job(t,j)).filter(j=>j.left===null||j.left<=0);
-    if(due.length)todo.push(row('tower.html#'+t.id,esc(t.name),due.map(j=>j.name).join(' · '),`<em class="${due.some(j=>j.left<0)?'late':''}">${due.length}</em>`))}
+    if(due.length)todo.push(towerRow('tower.html#'+t.id,of(t.plants),esc(t.name),due.map(j=>j.name).join(' · '),`<em class="${due.some(j=>j.left<0)?'late':''}">${due.length}</em>`))}
   const ready=[];
   for(const t of towers)for(const p of t.plants){const r=fact(p.id,'Ready');if(!r||!p.date)continue;const a=T.add(p.date,r.n[0]),b=T.add(p.date,r.n[r.n.length-1]);ready.push({t,id:p.id,a,b,left:T.until(a)})}
   ready.sort((x,y)=>x.left-y.left);
-  for(const r of ready)if(r.left<=0)todo.push(row('tower.html#'+r.t.id,esc(name(r.id)),'Look, it may be ready · '+esc(r.t.name)));
+  for(const r of ready)if(r.left<=0)todo.push(towerRow('tower.html#'+r.t.id,pic(r.id),esc(name(r.id)),'Look, it may be ready · '+esc(r.t.name)));
   for(const t of trays){const look=t.seeds.filter(s=>R.state(page[s.id],s).look),due=R.jobs(t).filter(j=>j.left===null||j.left<=0);
     const what=[look.length&&'Look for sprouts: '+look.map(s=>name(s.id)).join(', '),...due.map(j=>j.name)].filter(Boolean);
-    if(what.length)todo.unshift(row('tray.html#'+t.id,esc(t.name),esc(what.join(' · ')),`<em class="${due.some(j=>j.left<0)?'late':''}">${what.length}</em>`))}
+    if(what.length)todo.unshift(towerRow('tray.html#'+t.id,of(t.seeds),esc(t.name),esc(what.join(' · ')),`<em class="${due.some(j=>j.left<0)?'late':''}">${what.length}</em>`))}
   const nowIds=all.filter(p=>!p.f&&inMonth(p.id,m)).map(p=>p.id),nextIds=all.filter(p=>!p.f&&inMonth(p.id,nx)&&!inMonth(p.id,m)).map(p=>p.id),month=n=>new Date(2000,n-1,1).toLocaleDateString('en-GB',{month:'long'});
   const S={
-  todo:`<h2>To do today</h2><div class="card">${todo.join('')||'<div class="line"><span>All good<small>Nothing to do today</small></span></div>'}</div>`,
+  todo:`<h2>To do today</h2><div class="card">${todo.join('')||empty('All good','Nothing to do today')}</div>`,
   trays:`<h2>Seed trays</h2><div class="card">${trays.map(t=>{const names=[...new Set(t.seeds.map(s=>name(s.id)))],up=t.seeds.filter(s=>s.up).length,first=t.seeds.find(s=>by[s.id]?.i)||t.seeds[0];
       return towerRow('tray.html#'+t.id,first?pic(first.id):LEAF,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to sow',t.seeds.length?`<em>${up} of ${t.seeds.length} up</em>`:'')}).join('')||'<div class="line">No tray yet</div>'}</div>`,
   towers:`<h2>My towers</h2><div class="card">${towers.map(t=>{const names=[...new Set(t.plants.map(p=>name(p.id)))],t_=T.target(t,'ph',nums),w=t.water.ph,first=t.plants.find(p=>by[p.id]?.i)||t.plants[0];
       return towerRow('tower.html#'+t.id,first?pic(first.id):LEAF,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to plant',w?`<em>pH ${esc(w)}</em>`:t_.lo!=null&&!t_.clash?`<em>pH ${T.range(t_.lo,t_.hi)}</em>`:'')}).join('')||'<div class="line">No tower yet</div>'}</div>`,
   sow:`<h2>Sow in ${month(m)} <i>${nowIds.length}</i></h2>${strip(nowIds,m)}`,
-  ready:`<h2>Ready soon</h2><div class="card">${ready.filter(r=>r.left>0).slice(0,4).map(r=>row('tower.html#'+r.t.id,esc(name(r.id)),'About '+T.nice(r.a)+(r.a!==r.b?' to '+T.nice(r.b):'')+' · '+esc(r.t.name),`<em>${r.left} days</em>`)).join('')||'<div class="line"><span>Nothing yet<small>Plant in a tower and put the date</small></span></div>'}</div>`,
+  ready:`<h2>Ready soon</h2><div class="card">${ready.filter(r=>r.left>0).slice(0,4).map(r=>towerRow('tower.html#'+r.t.id,pic(r.id),esc(name(r.id)),'About '+T.nice(r.a)+(r.a!==r.b?' to '+T.nice(r.b):'')+' · '+esc(r.t.name),`<em>${r.left} days</em>`)).join('')||empty('Nothing yet','Plant in a tower and put the date')}</div>`,
   next:`<h2>Get ready for ${month(nx)} <i>${nextIds.length}</i></h2>${strip(nextIds,nx)}`};
   const sky=H.querySelector('#sky');
   box.innerHTML=order().map(k=>`<div class="sec" data-k="${k}">${S[k]||''}</div>`).join('')+`<p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet. Hold any part to move it.</p>`;
