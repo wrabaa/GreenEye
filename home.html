@@ -12,11 +12,40 @@
 <style>
 /* Hydro towers: glass cards, the same glass as the menu */
 #towers{display:grid;gap:10px;padding:14px 0 150px;text-align:left}
-.tw{position:relative;display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;min-height:104px;padding:10px 16px 10px 8px;border:0;border-radius:26px;color:var(--g6);text-decoration:none;text-align:left;font:300 14px/1.4 Tight,system-ui,sans-serif;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(3,12,10,.22) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(226,236,226,.36),inset 0 0 9px rgba(226,240,226,.2),0 10px 26px -10px rgba(0,8,6,.6)}
+.tw{position:relative;display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;min-height:104px;padding:10px 16px 10px 8px;border:0;border-radius:26px;color:var(--g6);text-decoration:none;text-align:left;font:300 14px/1.4 Tight,system-ui,sans-serif;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .tw .ph{height:98px;display:grid;place-items:center}.tw img{width:86px;height:98px;object-fit:contain}
 .tw b{display:block;font-weight:300;font-size:21px}.tw small{display:block;font-size:13px;color:#A9C9B2}.tw em{display:block;margin-top:4px;font-style:normal;font-size:13px;color:#E9B44C}
 .tw>svg{width:18px;height:18px;color:#8EB69B}
 #more{position:absolute;right:-8px;bottom:0;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(3,12,10,.3) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* Cards, everywhere but the plant pages: no line around, they fade from the middle down */
+.card{border-radius:24px;padding:2px 14px 6px;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+#today{text-align:left;padding:0 0 150px}
+.day{margin-top:6px!important}
+#today h2,.strip+h2{margin:14px 4px 6px;font:300 20px/1.3 Tight,system-ui,sans-serif;color:var(--g6)}#today h2 i{font-style:normal;font-size:14px;color:#8EB69B;margin-left:6px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:6px 0;color:var(--g6);text-decoration:none;text-align:left;font:300 16px/1.35 Tight,system-ui,sans-serif}
+.line+.line{background:linear-gradient(90deg,transparent,rgba(218,241,222,.13) 20% 80%,transparent) top/100% 1px no-repeat}
+.line small{display:block;font-size:13px;color:#A9C9B2}.line em{flex:none;font-style:normal;font-size:14px;color:#E9B44C}.line em.late{color:#F0917A}
+button.line{display:flex;place-items:unset;border:0;cursor:pointer}.line button{width:40px;height:40px;font:300 22px Tight,system-ui,sans-serif}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px 2px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;border-radius:22px;color:var(--g6);text-align:center;text-decoration:none;font:300 13px/1.25 Tight,system-ui,sans-serif;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+.strip a span{display:grid;place-items:center;height:80px}.strip img{max-width:76px;height:80px;object-fit:contain}.strip b{font-weight:300}.strip small{color:#8EB69B}
+.note{margin:12px 4px 0;font:300 13px/1.5 Tight,system-ui,sans-serif;color:#8EB69B}
+#sown{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#10332d;color:var(--g6)}#sown::backdrop{background:rgba(2,14,14,.6)}
+#sown input{width:100%;height:40px;border:0;border-radius:12px;padding:0 12px;background:rgba(2,14,14,.45);color:var(--g6);font:300 16px Tight,system-ui,sans-serif;outline:0;-webkit-appearance:none;-webkit-user-select:text;user-select:text}
+#sown>div{height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain}
+#sown>div button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;justify-items:start;width:100%;min-height:56px;text-align:left;font:300 16px Tight,system-ui,sans-serif}
+#sown img{width:54px;height:56px;object-fit:contain}
+/* The weather: no frame, the picture melts into the page */
+#sky{position:relative;margin:8px -24px 0;min-height:118px;display:flex;flex-direction:column;justify-content:center;padding:14px 30px;text-align:left;color:var(--g6);font:300 15px/1.35 Tight,system-ui,sans-serif;isolation:isolate}
+#sky:before,#sky>img{content:"";position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent 100%);mask:radial-gradient(closest-side,#000 40%,transparent 100%)}
+#sky:before{inset:-14px 0;height:auto;background:radial-gradient(60% 70% at 70% 40%,rgba(143,182,155,.22),transparent 70%)}
+#sky.sunny:before{background:radial-gradient(55% 75% at 72% 40%,rgba(233,180,76,.34),transparent 72%)}
+#sky.rain:before,#sky.storm:before{background:radial-gradient(60% 75% at 70% 40%,rgba(98,150,190,.3),transparent 72%)}
+#sky.cloudy:before,#sky.fog:before,#sky.snow:before{background:radial-gradient(60% 75% at 70% 40%,rgba(200,220,225,.22),transparent 72%)}
+#sky.night:before{background:radial-gradient(55% 75% at 72% 40%,rgba(110,120,200,.26),transparent 72%)}
+#sky>div{display:flex;align-items:center;gap:14px;text-shadow:0 1px 8px #051F20}#sky b{font:400 52px/1 Heavy,system-ui,sans-serif}#sky small{display:block;font-size:13px;color:#C6DECC}
+#sky p{margin:4px 0 0;font:300 14px/1.35 Tight,system-ui,sans-serif;color:#E9B44C;text-shadow:0 1px 8px #051F20;letter-spacing:0}#sky p.old{color:#8EB69B}
+#sky .ask{display:block;width:100%;min-height:90px;text-align:center;font:300 17px/1.5 Tight,system-ui,sans-serif}
 /* Leafly colours, dark to light */
 :root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -147,7 +176,7 @@ tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 // Swipe: the page follows the finger. The four pages swipe; Search opens by tap, and swiping back leaves it.
 let x0,y0,t0,dx=0,way='';
 const drag=on=>[$('track'),$('bg')].forEach(e=>e.classList.toggle('drag',on));
-addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;way=e.touches.length>1||sheet.open?'none':''},{passive:true});
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;way=e.touches.length>1||document.querySelector('dialog[open]')||e.target.closest?.('.strip')?'none':''},{passive:true});
 addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!way&&Math.hypot(x,y)>8){way=Math.abs(x)>Math.abs(y)*1.3?'side':'none';if(way==='side')drag(true)}if(way!=='side')return;dx=x;if((page===0&&x>0)||(page>=3&&x<0))dx=x*.25;place(dx)},{passive:true});
 function drop(){if(way!=='side')return;way='';drag(false);const fast=Math.abs(dx)>30&&Date.now()-t0<300,far=Math.abs(dx)>innerWidth*.3;const n=page+(dx<0?1:-1);(fast||far)&&n>=0&&!(page>=3&&dx<0)?go(n):place(0)}
 addEventListener('touchend',drop,{passive:true});addEventListener('touchcancel',()=>{dx=0;drop()},{passive:true});
@@ -235,6 +264,7 @@ let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.remo
 window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionStorage.setItem('leafly-page',page)}catch{}};
 if(stay!==null||location.hash==='#plants'||location.hash==='#towers'){drag(true);go(stay!==null?+stay:location.hash==='#towers'?3:1);$('track').offsetWidth;drag(false)}
 </script>
+<script src="home-page.js"></script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body>

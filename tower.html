@@ -11,8 +11,8 @@ button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 @view-transition{navigation:auto}
 #page{height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 76px) 16px calc(env(safe-area-inset-bottom) + 60px);max-width:430px;margin:0 auto}
-.glass{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(226,236,226,.24),inset 0 0 12px rgba(226,240,226,.1)}
-#back{position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.glass{background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+#back{box-shadow:inset 0 0 0 1px rgba(226,236,226,.24);position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .clip{position:relative;height:35vh;height:35lvh;margin:calc(-76px - env(safe-area-inset-top)) -16px -12vh;pointer-events:none;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);overflow:hidden}
 .clip video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.clip video[src*=earthworm]{transform:translateY(-13%)}
@@ -24,13 +24,13 @@ h2{margin:16px 4px 8px;font-weight:300;font-size:21px}
 .row:first-child{border:0}
 .row small{display:block;color:#A9C9B2;font-size:13px;line-height:1.35}
 .late{color:var(--bad)}.now{color:var(--sun)}
-.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(226,236,226,.35)}
+.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:rgba(218,241,222,.1)}
 .wide{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:25px;background:var(--g6);color:var(--g1)}
-.ghost{background:none;color:var(--g6);box-shadow:inset 0 0 0 1px rgba(226,236,226,.35)}
+.ghost{color:var(--g6);background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .pl{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
 .pl img{width:54px;height:66px;object-fit:contain}
 .pl .two{display:flex;gap:8px;margin-top:6px;align-items:center}
-input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(2,14,14,.45);box-shadow:inset 0 0 0 1px rgba(226,236,226,.2);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
+input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(2,14,14,.45);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}
 .grid label{font-size:13px;color:#A9C9B2}.grid input{display:block;width:100%;margin-top:4px}
 p.say{margin:6px 4px 0;font-size:14px;color:#C6DECC}
@@ -44,7 +44,7 @@ dialog input{width:100%}
 #found img{width:54px;height:56px;object-fit:contain}
 </style></head>
 <body>
-<a id="back" class="glass" href="home.html#towers" aria-label="Back" style="color:inherit"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
+<a id="back" class="glass" href="home.html#towers" aria-label="Back" style="color:inherit" onclick="if(/home\.html|\/$/.test(document.referrer)&&history.length>1){event.preventDefault();history.back()}"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
 <main id="page"></main>
 <dialog id="pick" aria-label="Add a plant"><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off"><div id="found"></div></dialog>
 <script src="towers.js"></script>
