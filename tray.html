@@ -71,7 +71,7 @@ const name=id=>(byId[id]?.en||id).split(' (')[0];
 const img=id=>byId[id]?.i?`<img src="images/plants/small/${id}.webp" alt="">`:'<span></span>';
 async function need(id){if(!byId[id]?.r||id in page)return;try{page[id]=await get('details/'+id)}catch{}}
 // A clip on top of every tray. The same shuffle as the towers, counted from the other end.
-const CLIPS=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
+const CLIPS=['home','plants','methods','search','seed-tray','harvest','earthworm','ph','nutrient'];
 const order=(()=>{try{const o=JSON.parse(sessionStorage.getItem('leafly-tclips'));if(o&&o.length===CLIPS.length)return o}catch{}
   const o=[...CLIPS];for(let i=o.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
   try{sessionStorage.setItem('leafly-tclips',JSON.stringify(o))}catch{}return o})();
