@@ -11,12 +11,12 @@
 <title>Leafly</title>
 <style>
 /* Hydro towers: glass cards, the same glass as the menu */
-#towers{display:grid;gap:10px;padding:14px 0 150px;text-align:left}
+#trays,#towers{display:grid;gap:10px;padding:14px 0 150px;text-align:left}
 .tw{position:relative;display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;min-height:104px;padding:10px 16px 10px 8px;border:0;border-radius:26px;color:var(--g6);text-decoration:none;text-align:left;font:300 14px/1.4 Tight,system-ui,sans-serif;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .tw .ph{height:98px;display:grid;place-items:center}.tw img{width:86px;height:98px;object-fit:contain}
 .tw b{display:block;font-weight:300;font-size:21px}.tw small{display:block;font-size:13px;color:#A9C9B2}.tw em{display:block;margin-top:4px;font-style:normal;font-size:13px;color:#E9B44C}
 .tw>svg{width:18px;height:18px;color:#8EB69B}
-#more{position:absolute;right:-8px;bottom:0;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(3,12,10,.3) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#more,.plus{position:absolute;right:-8px;bottom:0;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,236,226,.42),inset 0 0 9px rgba(226,240,226,.26);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(3,12,10,.3) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* Cards, everywhere but the plant pages: no line around, they fade from the middle down */
 .card{border-radius:24px;padding:2px 14px 6px;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 #today{text-align:left;padding:0 0 150px}
@@ -25,16 +25,10 @@
 .line{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:6px 0;color:var(--g6);text-decoration:none;text-align:left;font:300 16px/1.35 Tight,system-ui,sans-serif}
 .line+.line{background:linear-gradient(90deg,transparent,rgba(218,241,222,.13) 20% 80%,transparent) top/100% 1px no-repeat}
 .line small{display:block;font-size:13px;color:#A9C9B2}.line em{flex:none;font-style:normal;font-size:14px;color:#E9B44C}.line em.late{color:#F0917A}
-button.line{display:flex;place-items:unset;border:0;cursor:pointer}.line button{width:40px;height:40px;font:300 22px Tight,system-ui,sans-serif}
 .strip{display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px 2px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .strip a{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;border-radius:22px;color:var(--g6);text-align:center;text-decoration:none;font:300 13px/1.25 Tight,system-ui,sans-serif;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .strip a span{display:grid;place-items:center;height:80px}.strip img{max-width:76px;height:80px;object-fit:contain}.strip b{font-weight:300}.strip small{color:#8EB69B}
 .note{margin:12px 4px 0;font:300 13px/1.5 Tight,system-ui,sans-serif;color:#8EB69B}
-#sown{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#10332d;color:var(--g6)}#sown::backdrop{background:rgba(2,14,14,.6)}
-#sown input{width:100%;height:40px;border:0;border-radius:12px;padding:0 12px;background:rgba(2,14,14,.45);color:var(--g6);font:300 16px Tight,system-ui,sans-serif;outline:0;-webkit-appearance:none;-webkit-user-select:text;user-select:text}
-#sown>div{height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain}
-#sown>div button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;justify-items:start;width:100%;min-height:56px;text-align:left;font:300 16px Tight,system-ui,sans-serif}
-#sown img{width:54px;height:56px;object-fit:contain}
 /* The weather: no frame, the picture melts into the page */
 #sky{position:relative;margin:8px -24px 0;min-height:118px;display:flex;flex-direction:column;justify-content:center;padding:14px 30px;text-align:left;color:var(--g6);font:300 15px/1.35 Tight,system-ui,sans-serif;isolation:isolate}
 #sky:before,#sky>img{content:"";position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent 100%);mask:radial-gradient(closest-side,#000 40%,transparent 100%)}
@@ -146,9 +140,10 @@ button:active svg{transform:scale(.85)}
 <button id="set" class="pill" aria-label="Settings"><svg viewBox="-12 -12 24 24" style="position:relative"><path d="M-9-5H1M7-5H9M-9 5H-7M-1 5H9"/><circle cx="4" cy="-5" r="2.8"/><circle cx="-4" cy="5" r="2.8"/></svg></button>
 <nav id="menu" aria-label="Pages"></nav>
 <script src="towers.js"></script>
+<script src="trays.js"></script>
 <script>
 const $=i=>document.getElementById(i);
-const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Methods','M0-5C-3-7.500-6-7.500-9-7V6C-6 5.500-3 5.500 0 8 3 5.500 6 5.500 9 6V-7C6-7.500 3-7.500 0-5ZM0-5V8'],['Hydro Tower','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
+const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Seed Trays','M-10-1H10L8 7H-8ZM-3.500-1V7M3.500-1V7M-6.500-1V-4M-6.500-4C-8.500-4-9.500-5-9.500-7-7.500-7-6.500-6-6.500-4ZM0-1V-6M0-5C0-7.500 1.500-8.500 4-8.500 4-6.500 2.500-5 0-5ZM6.500-1V-4M6.500-4C6.500-6 7.500-7 9.500-7 9.500-5 8.500-4 6.500-4Z'],['Hydro Tower','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
 // A new shuffle each time the app opens: every page gets a different clip and keeps it until the next opening.
 const ALL=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
 const CLIPS=(()=>{try{const now=JSON.parse(sessionStorage.getItem('leafly-now'));if(now)return now}catch{} // back from a plant: same clips
@@ -242,7 +237,7 @@ if(eye)['resize','scroll'].forEach(n=>eye.addEventListener(n,follow));q.addEvent
 q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
 PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault();q.value='';show();q.focus()});
 list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
-const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',page===1?u:page===3&&views[3].scrollTop>90)};PL.addEventListener('scroll',top_,{passive:true});views[3].addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
+const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',page===1?u:views[page].scrollTop>90)};PL.addEventListener('scroll',top_,{passive:true});views[3].addEventListener('scroll',top_,{passive:true});views[2].addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
 const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
 Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>({}))]).then(([d,i,s])=>{info=i;sources=s;plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
   let was;if(location.hash==='#plants'||stay!==null)try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
@@ -259,10 +254,23 @@ function towers(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;',
 $('more').addEventListener('click',()=>{const a=T.load();let n=a.length+1;while(a.some(t=>t.name==='Tower '+n))n++;a.push(T.blank(n));if(T.save(a)){towers();$('towers').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}});
 towers();addEventListener('pageshow',towers);
 Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(([d])=>{d.forEach(p=>towerPlants[p.id]=p);towers()});
+// ---- Seed trays: the same cards as the towers ----
+const ST=views[2];ST.classList.add('scroll');ST.querySelector('p').remove();ST.insertAdjacentHTML('beforeend','<div id="trays"></div>');
+ST.querySelector('h1').insertAdjacentHTML('beforeend','<button id="moreTray" class="plus" aria-label="Add a tray"><svg viewBox="-12 -12 24 24"><path d="M0-7V7M-7 0H7"/></svg></button>');
+let trayPages={};
+function trays(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('trays').innerHTML=R.load().map(t=>{const first=t.seeds[0],p=first&&towerPlants[first.id];
+    const names=[...new Set(t.seeds.map(x=>(towerPlants[x.id]?.en||x.id).split(' (')[0]))],n=t.seeds.reduce((s,x)=>s+(+x.n||0),0);
+    const look=t.seeds.find(s=>R.state(trayPages[s.id],s).look),next=look?R.state(trayPages[look.id],look):first&&R.state(trayPages[first.id],first),j=R.jobs(t)[0];
+    return `<a class="tw" href="tray.html#${t.id}"><span class="ph">${p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' cells':''):'Empty. Tap to sow'}</small>${next?`<small>${esc(next.say)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
+$('moreTray').addEventListener('click',()=>{const a=R.load();let n=a.length+1;while(a.some(t=>t.name==='Tray '+n))n++;a.push(R.blank(n));if(R.save(a)){trays();$('trays').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}});
+async function trayData(){const d=await get('plants');d.forEach(p=>towerPlants[p.id]=p);
+  await Promise.all([...new Set(R.load().flatMap(t=>t.seeds.map(s=>s.id)))].filter(id=>towerPlants[id]?.r&&!(id in trayPages)).map(async id=>{try{trayPages[id]=await get('details/'+id)}catch{}}));trays()}
+trays();trayData();addEventListener('pageshow',trayData);
 // after a refresh: the same page, the same search
 let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.removeItem('leafly-page')}catch{}
 window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionStorage.setItem('leafly-page',page)}catch{}};
-if(stay!==null||location.hash==='#plants'||location.hash==='#towers'){drag(true);go(stay!==null?+stay:location.hash==='#towers'?3:1);$('track').offsetWidth;drag(false)}
+if(stay!==null||location.hash==='#plants'||location.hash==='#trays'||location.hash==='#towers'){drag(true);go(stay!==null?+stay:location.hash==='#towers'?3:location.hash==='#trays'?2:1);$('track').offsetWidth;drag(false)}
 </script>
 <script src="home-page.js"></script>
 <script src="refresh.js"></script>

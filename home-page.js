@@ -1,10 +1,8 @@
-// The first page: what to do today, the towers, what to sow, the seed tray and what is coming. Loaded by home.html after its own script.
+// The first page: what to do today, the seed trays, the towers, what to sow and what is coming. Loaded by home.html after its own script.
 (()=>{
 const H=views[0];H.classList.add('scroll');H.querySelector('p').remove();
 H.insertAdjacentHTML('beforeend','<p class="day"></p><div id="today"></div>');
-document.body.insertAdjacentHTML('beforeend','<dialog id="sown" aria-label="What did you sow?"><input type="search" placeholder="What did you sow?" aria-label="Search a plant" autocomplete="off"><div></div></dialog>');
-const box=H.querySelector('#today'),dlg=document.getElementById('sown'),find=dlg.querySelector('input'),found=dlg.querySelector('div');
-const KEY='leafly-tray',tray=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch{return[]}},keepTray=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch{alert('This phone did not save it.')}};
+const box=H.querySelector('#today');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let all=[],by={},nums={},page={};
 const name=id=>(by[id]?.en||id).split(' (')[0];
@@ -17,7 +15,7 @@ async function need(ids){await Promise.all(ids.filter(id=>by[id]?.r&&!(id in pag
 const strip=(ids,m)=>ids.length?`<div class="strip">${ids.slice().sort((a,b)=>(by[b].i||0)-(by[a].i||0)).map(id=>`<a href="${by[id].r?'plant.html#'+id:'home.html#plants'}"${by[id].r?'':' data-soon'}><span>${pic(id)}</span><b>${esc(name(id))}</b><small>${where(id,m)}</small></a>`).join('')}</div>`:'<div class="card line">Nothing in the booklet for this month</div>';
 const row=(href,a,b,end='')=>`<a class="line" href="${href}"><span>${a}<small>${b}</small></span>${end}</a>`;
 function draw(){if(!all.length)return;
-  const towers=T.load(),sowings=tray(),now=new Date(),m=now.getMonth()+1,nx=m%12+1;
+  const towers=T.load(),trays=R.load(),now=new Date(),m=now.getMonth()+1,nx=m%12+1;
   H.querySelector('.day').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   // to do today
   const todo=[];
@@ -27,30 +25,22 @@ function draw(){if(!all.length)return;
   for(const t of towers)for(const p of t.plants){const r=fact(p.id,'Ready');if(!r||!p.date)continue;const a=T.add(p.date,r.n[0]),b=T.add(p.date,r.n[r.n.length-1]);ready.push({t,id:p.id,a,b,left:T.until(a)})}
   ready.sort((x,y)=>x.left-y.left);
   for(const r of ready)if(r.left<=0)todo.push(row('tower.html#'+r.t.id,esc(name(r.id)),'Look, it may be ready · '+esc(r.t.name)));
-  const seeds=sowings.map((s,i)=>{const r=fact(s.id,'Sprouts');if(!r)return{s,i,say:'Sown '+T.nice(s.date)+' · sprout days: no source yet'};
-    const a=T.add(s.date,r.n[0]),b=T.add(s.date,r.n[r.n.length-1]),left=T.until(a);
-    return{s,i,left,say:left<=0?'Should be up. Look at it':'Sprouts about '+T.nice(a)+(a!==b?' to '+T.nice(b):'')}});
-  for(const x of seeds)if(x.left<=0)todo.push(`<div class="line"><span>${esc(name(x.s.id))}<small>In the seed tray: should be up</small></span></div>`);
+  for(const t of trays){const look=t.seeds.filter(s=>R.state(page[s.id],s).look),due=R.jobs(t).filter(j=>j.left===null||j.left<=0);
+    const what=[look.length&&'Look for sprouts: '+look.map(s=>name(s.id)).join(', '),...due.map(j=>j.name)].filter(Boolean);
+    if(what.length)todo.unshift(row('tray.html#'+t.id,esc(t.name),esc(what.join(' · ')),`<em class="${due.some(j=>j.left<0)?'late':''}">${what.length}</em>`))}
   const nowIds=all.filter(p=>!p.f&&inMonth(p.id,m)).map(p=>p.id),nextIds=all.filter(p=>!p.f&&inMonth(p.id,nx)&&!inMonth(p.id,m)).map(p=>p.id),month=n=>new Date(2000,n-1,1).toLocaleDateString('en-GB',{month:'long'});
   box.innerHTML=`<h2>To do today</h2><div class="card">${todo.join('')||'<div class="line"><span>All good<small>Nothing to do today</small></span></div>'}</div>
+  <h2>Seed trays</h2><div class="card">${trays.map(t=>{const names=[...new Set(t.seeds.map(s=>name(s.id)))],up=t.seeds.filter(s=>s.up).length;
+      return row('tray.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to sow',t.seeds.length?`<em>${up} of ${t.seeds.length} up</em>`:'')}).join('')||'<div class="line">No tray yet</div>'}</div>
   <h2>My towers</h2><div class="card">${towers.map(t=>{const names=[...new Set(t.plants.map(p=>name(p.id)))],t_=T.target(t,'ph',nums),w=t.water.ph;
       return row('tower.html#'+t.id,esc(t.name),names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):''):'Empty. Tap to plant',w?`<em>pH ${esc(w)}</em>`:t_.lo!=null&&!t_.clash?`<em>pH ${T.range(t_.lo,t_.hi)}</em>`:'')}).join('')||'<div class="line">No tower yet</div>'}</div>
   <h2>Sow in ${month(m)} <i>${nowIds.length}</i></h2>${strip(nowIds,m)}
-  <h2>Seed tray</h2><div class="card">${seeds.map(x=>`<div class="line"><span>${esc(name(x.s.id))}<small>${x.say}</small></span><button data-out="${x.i}" aria-label="Remove ${esc(name(x.s.id))}">×</button></div>`).join('')}<button class="line add">+ Add what I sowed</button></div>
   <h2>Ready soon</h2><div class="card">${ready.filter(r=>r.left>0).slice(0,4).map(r=>row('tower.html#'+r.t.id,esc(name(r.id)),'About '+T.nice(r.a)+(r.a!==r.b?' to '+T.nice(r.b):'')+' · '+esc(r.t.name),`<em>${r.left} days</em>`)).join('')||'<div class="line"><span>Nothing yet<small>Plant in a tower and put the date</small></span></div>'}</div>
   <h2>Get ready for ${month(nx)} <i>${nextIds.length}</i></h2>${strip(nextIds,nx)}
   <p class="note">Sowing months are from the Italian seed maker. We have no good Lebanon months yet.</p>`}
-async function load(){if(!all.length)return;const ids=[...T.load().flatMap(t=>t.plants.map(p=>p.id)),...tray().map(s=>s.id)],m=new Date().getMonth()+1,nx=m%12+1;
+async function load(){if(!all.length)return;const ids=[...T.load().flatMap(t=>t.plants.map(p=>p.id)),...R.load().flatMap(t=>t.seeds.map(s=>s.id))],m=new Date().getMonth()+1,nx=m%12+1;
   await need([...new Set([...ids,...all.filter(p=>!p.f&&(inMonth(p.id,m)||inMonth(p.id,nx))).map(p=>p.id)])]);draw()}
-box.addEventListener('click',e=>{const out=e.target.closest('[data-out]');
-  if(out){const a=tray(),s=a[out.dataset.out];if(s&&confirm('Take '+name(s.id)+' out of the seed tray?')){a.splice(out.dataset.out,1);keepTray(a);draw()}return}
-  if(e.target.closest('.add')){find.value='';list_();dlg.showModal();return}
-  if(e.target.closest('[data-soon]')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1600)}});
-function list_(){const w=find.value.toLowerCase().trim();
-  found.innerHTML=all.filter(p=>!p.f&&(!w||(p.en+' '+p.ar+' '+(p.types||[]).flat().join(' ')).toLowerCase().includes(w))).sort((a,b)=>(b.i||0)-(a.i||0)).map(p=>`<button data-id="${p.id}"><span>${pic(p.id)}</span>${esc(p.en)}</button>`).join('')||'<p>No plant with this name.</p>'}
-find.addEventListener('input',list_);
-found.addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;const a=tray();a.push({id:b.dataset.id,date:T.today()});keepTray(a);dlg.close();await need([b.dataset.id]);draw()});
-dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()});
+box.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1600)}});
 H.addEventListener('scroll',()=>$('set').classList.toggle('away',page_()===0&&H.scrollTop>90),{passive:true});
 const page_=()=>views.findIndex(v=>!v.inert);
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{if(i===0)$('set').classList.toggle('away',H.scrollTop>90)}));

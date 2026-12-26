@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#051F20"><title>Leafly</title>
+<!-- One seed tray. It opens from the cards in home.html: tray.html#<tray id> -->
+<style>
+:root{--g1:#051F20;--g5:#8EB69B;--g6:#DAF1DE;--sun:#E9B44C;--bad:#F0917A;--note:24px}
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}
+@font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--g1);color:var(--g6);font:300 16px/1.45 Tight,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+@view-transition{navigation:auto}
+#page{height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 76px) 16px calc(env(safe-area-inset-bottom) + 60px);max-width:430px;margin:0 auto}
+.glass{background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+#back{box-shadow:inset 0 0 0 1px rgba(226,236,226,.24);position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clip{position:relative;height:35vh;height:35lvh;margin:calc(-76px - env(safe-area-inset-top)) -16px -12vh;pointer-events:none;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);overflow:hidden}
+.clip video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.clip video[src*=earthworm]{transform:translateY(-13%)}
+h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8)}
+h1 input{width:100%;border:0;background:none;padding:0;outline:0;color:rgba(218,241,222,.86);font:400 46px/1.1 Heavy,system-ui,sans-serif;text-transform:uppercase}
+h2{margin:16px 4px 8px;font-weight:300;font-size:21px}
+.box{border-radius:22px;padding:2px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(218,241,222,.12);padding:6px 0}
+.row:first-child{border:0}
+.row small{display:block;color:#A9C9B2;font-size:13px;line-height:1.35}
+.late{color:var(--bad)}.now{color:var(--sun)}
+.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:rgba(218,241,222,.1)}
+.wide{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:25px;background:var(--g6);color:var(--g1)}
+.ghost{color:var(--g6);background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+.pl{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
+.pl img{width:54px;height:66px;object-fit:contain}
+.pl .two{display:flex;gap:8px;margin-top:6px;align-items:center}
+input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(2,14,14,.45);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}
+.grid label{font-size:13px;color:#A9C9B2}.grid input{display:block;width:100%;margin-top:4px}
+p.say{margin:6px 4px 0;font-size:14px;color:#C6DECC}
+p.say.late{color:var(--bad)}
+.src{font-size:13px;color:#A9C9B2;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#10332d;color:var(--g6)}
+dialog::backdrop{background:rgba(2,14,14,.6)}
+dialog input{width:100%}
+#found{height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain}
+#found button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(218,241,222,.12)}
+#found img{width:54px;height:56px;object-fit:contain}
+input[type=text],select{width:100%;height:40px;border:0;border-radius:12px;padding:0 10px;margin-top:4px;background:rgba(2,14,14,.45);outline:0;-webkit-user-select:text;user-select:text;font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#towersPick button{display:block;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(218,241,222,.12)}
+</style></head>
+<body>
+<a id="back" class="glass" href="home.html#trays" aria-label="Back" style="color:inherit" onclick="if(/home\.html|\/$/.test(document.referrer)&&history.length>1){event.preventDefault();history.back()}"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
+<main id="page"></main>
+<dialog id="pick" aria-label="Add a seed"><input id="q" type="search" placeholder="What did you sow?" aria-label="Search a plant" autocomplete="off"><div id="found"></div></dialog>
+<dialog id="move" aria-label="Move to a tower"><h2>Move to which tower?</h2><div id="towersPick"></div></dialog>
+<script src="towers.js"></script>
+<script src="trays.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
+const SRC={umn:['University of Minnesota Extension: starting seeds indoors','https://extension.umn.edu/planting-and-growing-guides/starting-seeds-indoors']};
+const WATCH=[['Long, thin, pale stems','Not enough light. Lamp 12 to 16 hours, 5 to 10 cm above the leaves.'],
+['A seedling falls over at the soil','Damping off, a rot. Keep the mix moist, not soaked, and warm. Take the sick one out.'],
+['The clear cover touches the leaves','Take the cover off.'],
+['Two or more in one cell','When true leaves come, cut the weak ones with scissors. Do not pull.'],
+['Roots coming out under the cell','Move it up: to the tower or a bigger pot. Hold the root ball, never the stem.'],
+['Going outside','Start 2 weeks before: a few hours in the shade first, then more sun each day.']];
+const CARE=[['Seeds in each cell','One. Two or more if the seeds are old'],['How deep','About twice the width of the seed'],['Warmth','Air above 16 °C. Warmth from below helps'],['Light','12 to 16 hours a day, lamp 5 to 10 cm up'],['Water','Mist, or from below. Pour away the extra'],['Food','None until several true leaves. Then 1/4 strength, once a week'],['Before using the tray again','Soak 30 minutes in disinfectant, rinse']];
+let all=R.load(),t=all.find(x=>x.id===location.hash.slice(1)),plants=[],byId={},page={};
+if(!t)location.replace('home.html#trays');
+const save=()=>{if(!R.save(all))alert('This phone did not save it.')};
+const name=id=>(byId[id]?.en||id).split(' (')[0];
+const img=id=>byId[id]?.i?`<img src="images/plants/small/${id}.webp" alt="">`:'<span></span>';
+async function need(id){if(!byId[id]?.r||id in page)return;try{page[id]=await get('details/'+id)}catch{}}
+// A clip on top of every tray. The same shuffle as the towers, counted from the other end.
+const CLIPS=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
+const order=(()=>{try{const o=JSON.parse(sessionStorage.getItem('leafly-tclips'));if(o&&o.length===CLIPS.length)return o}catch{}
+  const o=[...CLIPS];for(let i=o.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  try{sessionStorage.setItem('leafly-tclips',JSON.stringify(o))}catch{}return o})();
+const film=document.createElement('video'),clip=order[order.length-1-Math.max(0,all.indexOf(t))%order.length],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',poster:`images/${clip}.jpg`,src:`animation/${clip}.mp4`});film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');
+film.addEventListener('error',()=>{if(film.src.startsWith('blob:'))return;fetch(film.src).then(r=>r.blob()).then(b=>{film.src=URL.createObjectURL(b);play()}).catch(()=>{})});
+const play=()=>{if(!still&&!document.hidden)film.play().catch(()=>{});else film.pause()};
+document.addEventListener('visibilitychange',play);addEventListener('touchend',play,{passive:true});
+function total(){const n=k=>parseFloat(t.power[k])||0,day=(n('lampW')*n('lampH')+n('matW')*n('matH'))/1000;
+  return`<span>Electricity a day<small>${day?(day*30).toFixed(1)+' kWh in 30 days':'Read the watts on the lamp and heat mat'}</small></span><b>${day?day.toFixed(2)+' kWh':'-'}</b>`}
+function draw(){const y=$('page').scrollTop,jobs=R.jobs(t),used=t.seeds.reduce((s,x)=>s+(+x.n||0),0);
+  $('page').innerHTML=`<div class="clip"></div><h1><input id="name" value="${esc(t.name)}" aria-label="Tray name" maxlength="24"></h1>
+  <h2>Sown</h2><div class="box glass">${t.seeds.map((s,i)=>{const st=R.state(page[s.id],s);return`<div class="row pl">${img(s.id)}<span><a href="plant.html#${s.id}" style="color:inherit;text-decoration:none">${esc(name(s.id))}</a><small class="${st.look?'now':''}">${st.say}</small><span class="two"><input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="n" value="${esc(s.n)}" style="width:64px" aria-label="How many cells" placeholder="cells"><input type="date" data-i="${i}" data-k="date" value="${esc(s.date)}" style="width:150px" aria-label="Sown on"></span><small>Cells · Sown on</small><span class="acts">${!s.up?`<button class="btn" data-up="${i}">It sprouted</button>`:!s.leaves?`<button class="btn" data-leaf="${i}">It has true leaves</button>`:''}<button class="btn" data-go="${i}">Move to a tower</button></span></span><button data-del="${i}" aria-label="Remove ${esc(name(s.id))}"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></div>`}).join('')||'<div class="row">Nothing sown yet</div>'}</div>
+  <button class="wide ghost" data-act="add">+ Add what I sowed</button>
+  <h2>The tray</h2><div class="box glass"><div class="grid"><label>Cells in the tray<input type="number" inputmode="numeric" data-t="cells" value="${esc(t.cells)}"></label><label>What is in the cells<input type="text" data-t="medium" value="${esc(t.medium)}" maxlength="30" placeholder="mix, sponge…"></label></div>${+t.cells?`<div class="row"><span>Cells used</span><b class="${used>+t.cells?'late':''}" id="used">${used} of ${+t.cells}</b></div>`:''}</div>
+  <h2>To do</h2><div class="box glass">${jobs.map(j=>`<div class="row"><span>${j.name}<small><span class="${j.left<0?'late':j.left===0?'now':''}">${j.say}</span> · every ${j.every===1?'day':j.every+' days'}</small></span><button class="btn" data-done="${j.k}">Done</button></div>`).join('')||'<div class="row">Sow something first</div>'}</div>
+  <h2>How to care</h2><div class="box glass">${CARE.map(([a,b])=>`<div class="row"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
+  <h2>Power</h2><div class="box glass"><div class="grid">${[['lampW','Lamp, watts'],['lampH','Lamp, hours a day'],['matW','Heat mat, watts'],['matH','Heat mat, hours a day']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-p="${k}" value="${esc(t.power[k])}"></label>`).join('')}</div><div class="row" id="total">${total()}</div></div>
+  <h2>Watch for</h2><div class="box glass">${WATCH.map(([a,b])=>`<div class="row"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
+  <p class="src">Saved on this phone only. Care from: <a href="${SRC.umn[1]}" target="_blank" rel="noopener">${SRC.umn[0]}</a>. Sprout days: see each plant's page.</p>
+  <button class="wide ghost late" data-act="remove">Remove this tray</button>`;
+  $('page').querySelector('.clip').append(film);play();$('page').scrollTop=y}
+$('page').addEventListener('change',e=>{const x=e.target,d=x.dataset;
+  if(x.id==='name')t.name=x.value.trim()||t.name;else if(d.t)t[d.t]=x.value;else if(d.p)t.power[d.p]=x.value;else if(d.k)t.seeds[d.i][d.k]=x.value;else return;
+  save();if(d.p)$('total').innerHTML=total();else if(d.t==='cells'||d.k==='n'){const u=$('used');if(u){u.textContent=t.seeds.reduce((s,y)=>s+(+y.n||0),0)+' of '+(+t.cells);u.className=t.seeds.reduce((s,y)=>s+(+y.n||0),0)>+t.cells?'late':''}else if(d.t)setTimeout(draw,300)}else if(d.k==='date')draw()});
+let moving=null;
+$('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.done)t.done[d.done]=T.today();
+  else if(d.up!=null)t.seeds[d.up].up=T.today();
+  else if(d.leaf!=null)t.seeds[d.leaf].leaves=T.today();
+  else if(d.go!=null){moving=+d.go;$('towersPick').innerHTML=T.load().map(w=>`<button data-w="${w.id}">${esc(w.name)}</button>`).join('')||'<p>No tower yet. Add one first.</p>';$('move').showModal();return}
+  else if(d.del!=null){if(!confirm('Take '+name(t.seeds[d.del].id)+' out of this tray?'))return;t.seeds.splice(d.del,1)}
+  else if(d.act==='add'){$('q').value='';find();$('pick').showModal();return}
+  else if(d.act==='remove'){if(!confirm('Remove '+t.name+' and all it has?'))return;all=all.filter(x=>x!==t);save();location.replace('home.html#trays');return}
+  else return;save();draw()});
+$('towersPick').addEventListener('click',async e=>{const b=e.target.closest('[data-w]');if(!b)return;const towers=T.load(),w=towers.find(x=>x.id===b.dataset.w),s=t.seeds[moving];
+  // the tower counts the harvest from the sowing or sprouting day when the plant's source does
+  await need(s.id);const kind=page[s.id]?.facts.find(f=>f[0]==='Ready')?.[4]||'';
+  w.plants.push({id:s.id,n:s.n,date:/seed|all/.test(kind)?s.date:/sprout/.test(kind)?s.up||s.date:T.today()});if(!T.save(towers)){alert('This phone did not save it.');return}
+  t.seeds.splice(moving,1);save();$('move').close();draw()});
+function find(){const w=$('q').value.toLowerCase().trim();
+  $('found').innerHTML=plants.filter(p=>!p.f&&(!w||(p.en+' '+p.ar+' '+(p.types||[]).flat().join(' ')).toLowerCase().includes(w))).sort((a,b)=>(b.i||0)-(a.i||0)).map(p=>`<button data-id="${p.id}">${img(p.id)}<span>${esc(p.en)}</span></button>`).join('')||'<p>No plant with this name.</p>'}
+$('q').addEventListener('input',find);
+$('found').addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;t.seeds.push({id:b.dataset.id,n:'',date:T.today(),up:''});save();$('pick').close();await need(b.dataset.id);draw()});
+for(const id of['pick','move'])$(id).addEventListener('click',e=>{if(e.target===$(id)&&e.clientY<$(id).getBoundingClientRect().top)$(id).close()});
+window.pullTarget=()=>$('page');
+if(t)get('plants').then(async d=>{plants=d;d.forEach(p=>byId[p.id]=p);await Promise.all(t.seeds.map(s=>need(s.id)));draw()});
+</script>
+<script src="refresh.js"></script>
+<script src="offline.js"></script>
+</body></html>
