@@ -152,7 +152,7 @@ button:active svg{transform:scale(.85)}
 <script src="trays.js"></script>
 <script>
 const $=i=>document.getElementById(i);
-const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Seed Trays','M-10-1H10L8 7H-8ZM-3.500-1V7M3.500-1V7M-6.500-1V-4M-6.500-4C-8.500-4-9.500-5-9.500-7-7.500-7-6.500-6-6.500-4ZM0-1V-6M0-5C0-7.500 1.500-8.500 4-8.500 4-6.500 2.500-5 0-5ZM6.500-1V-4M6.500-4C6.500-6 7.500-7 9.500-7 9.500-5 8.500-4 6.500-4Z'],['Hydro Tower','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Search','M4.500 4.500 9 9M6-1.500A7.500 7.500 0 1 1-9-1.500 7.500 7.500 0 1 1 6-1.500']];
+const PAGES=[['Home','M-9-.5 0-8.500 9-.5M-6.500-2.500V8.500H-2V3H2V8.500H6.500V-2.500'],['Plants','M-8 9C-6 3-2-1 3-3M-5.500 4.500C-9-2-5-7 0-7.500 4-8 7-8 9-9 9.500-2 8 5 2 6-1 6.500-4 6-5.500 4.500'],['Seed Trays','M-10-1H10L8 7H-8ZM-3.500-1V7M3.500-1V7M-6.500-1V-4M-6.500-4C-8.500-4-9.500-5-9.500-7-7.500-7-6.500-6-6.500-4ZM0-1V-6M0-5C0-7.500 1.500-8.500 4-8.500 4-6.500 2.500-5 0-5ZM6.500-1V-4M6.500-4C6.500-6 7.500-7 9.500-7 9.500-5 8.500-4 6.500-4Z'],['Hydro Tower','M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.500 6-6 4-4 0-4Z'],['Nutrition','M0-4C-2-6-8-6-8 0-8 5-4.500 9-2.500 9-1.500 9-1 8 0 8 1 8 1.500 9 2.500 9 4.500 9 8 5 8 0 8-6 2-6 0-4ZM0-4C0-6 .500-8 2.500-9.500']];
 // A new shuffle each time the app opens: every page gets a different clip and keeps it until the next opening.
 const ALL=['home','plants','methods','my-towers','search','seed-tray','harvest','earthworm','ph','nutrient'];
 const CLIPS=(()=>{try{const now=JSON.parse(sessionStorage.getItem('leafly-now'));if(now&&now[3]==='my-towers')return now}catch{} // back from a plant: same clips
@@ -163,7 +163,7 @@ let page=0;
 PAGES.forEach((p,i)=>{
   $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${p[0].replace(' ','\n')}</span></button>`);
   const f=CLIPS[i];
-  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${f.replace('-',' ')}</p></section>`);
+  $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${p[0]==='Nutrition'?'Not built yet':f.replace('-',' ')}</p></section>`);
 });
 const tabs=[...$('menu').children],views=[...$('track').children];
 function place(dx){$('track').style.transform=`translateX(calc(${-page*100}% + ${dx}px))`;$('bg').style.transform=`translateX(${Math.max(-48,Math.min(0,-page*12+dx*.03))}px)`}
@@ -179,12 +179,12 @@ addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips 
 function go(i){const old=page;page=Math.max(0,Math.min(PAGES.length-1,i));
   if(old!==page){$('set').classList.remove('away');setTimeout(()=>{if(page!==old)views[old].scrollTop=0},450)} /* the page he left goes back to its top */ tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
-// Swipe: the page follows the finger. The four pages swipe; Search opens by tap, and swiping back leaves it.
+// Swipe: the page follows the finger.
 let x0,y0,t0,dx=0,way='';
 const drag=on=>[$('track'),$('bg')].forEach(e=>e.classList.toggle('drag',on));
 addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;way=e.touches.length>1||document.querySelector('dialog[open]')||e.target.closest?.('.strip')?'none':''},{passive:true});
-addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!way&&Math.hypot(x,y)>8){way=Math.abs(x)>Math.abs(y)*1.3?'side':'none';if(way==='side')drag(true)}if(way!=='side')return;dx=x;if((page===0&&x>0)||(page>=3&&x<0))dx=x*.25;place(dx)},{passive:true});
-function drop(){if(way!=='side')return;way='';drag(false);const fast=Math.abs(dx)>30&&Date.now()-t0<300,far=Math.abs(dx)>innerWidth*.3;const n=page+(dx<0?1:-1);(fast||far)&&n>=0&&!(page>=3&&dx<0)?go(n):place(0)}
+addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!way&&Math.hypot(x,y)>8){way=Math.abs(x)>Math.abs(y)*1.3?'side':'none';if(way==='side')drag(true)}if(way!=='side')return;dx=x;if((page===0&&x>0)||(page>=PAGES.length-1&&x<0))dx=x*.25;place(dx)},{passive:true});
+function drop(){if(way!=='side')return;way='';drag(false);const fast=Math.abs(dx)>30&&Date.now()-t0<300,far=Math.abs(dx)>innerWidth*.3;const n=page+(dx<0?1:-1);(fast||far)&&n>=0&&n<PAGES.length?go(n):place(0)}
 addEventListener('touchend',drop,{passive:true});addEventListener('touchcancel',()=>{dx=0;drop()},{passive:true});
 go(0);
 // ---- Plants: the list ----
