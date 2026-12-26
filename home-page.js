@@ -53,7 +53,7 @@ addEventListener('pageshow',load);
 const H=views[0],sky=document.createElement('div');sky.id='sky';H.querySelector('#today').before(sky);
 const KEY='leafly-sky',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},keep=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 // weather codes: [up to this code, picture name, words]
-const KINDS=[[1,'sunny','Sunny'],[3,'cloudy','Cloudy'],[48,'fog','Fog'],[67,'rain','Rain'],[77,'snow','Snow'],[82,'rain','Showers'],[86,'snow','Snow showers'],[99,'storm','Storm']];
+const KINDS=[[1,'sunny','Sunny'],[2,'partly','Partly cloudy'],[3,'cloudy','Cloudy'],[48,'fog','Fog'],[67,'rain','Rain'],[77,'snow','Snow'],[82,'rain','Showers'],[86,'snow','Snow showers'],[99,'storm','Storm']];
 let note='';
 function draw(){const s=read(),d=s.data;
   if(!d){sky.innerHTML=`<button class="ask">${note||'Show today\'s weather<small>Tap, then allow your place</small>'}</button>`;sky.className='';return}
