@@ -89,7 +89,7 @@ const FILES=/* FILES */{
 "fonts/anton.woff2": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
 "fonts/inter-tight-300.woff2": "e21cecec3a6775da6800fb4d5700809500f1b6cdb63e36b8a83e37b579c7ae88",
 "home-page.js": "b511ffc8e47b7e62b63bc616c4fa59b75f7490e9439a484c311d715c1613aaf5",
-"home.html": "d4aae30e867c846c19c0d434669d992a3edd7edff0dd86a330b40bc8b01a790b",
+"home.html": "0dabce324cdb3db9ed3312a8df20521044ef6dc416d2d29857cc7090b1d0d96e",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
@@ -232,13 +232,13 @@ const FILES=/* FILES */{
 "images/weather/snow.webp": "ca45d1548f23a5012557a35b30415fa5628b8d278c8484b2b0d8522163f7c878",
 "images/weather/storm.webp": "6367051b1ecfa87a094f67ffcb135cf3561a0e3582d700a6c16f8901370c8600",
 "images/weather/sunny.webp": "3c3caf487ec685f72849c27e621dd04e7d6bbd164b2c01e258275a52939a6b78",
-"index.html": "62f7c742fc1a0b2a6e56d6ab87904c4eb46e210400165cf5fa0e502f5c9a4a7e",
+"index.html": "d99e6fbcde1eebe183a7edf08d05864f574f595afcf5b0641da3eed1da8b952f",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c",
-"plant.html": "fc0d779eb766a10db7ecf3613ae98dcff8ca034d7e853a1122d64795aa3d4191",
+"plant.html": "c5aa19823dc8eecaeaf3ad4c77b7944ebd0a44ba6f926d7f92f7d8997eb72453",
 "refresh.js": "41c421f16056ee4577ac5e967d4a4ddb6b4a3607ab210787bf06b2cb1b908fa8",
-"tower.html": "8662ed5eee3052e1cf8b4111e63ae8eecf6d84eac8ee9bef30d5242594dde801",
+"tower.html": "2587583adb49f30dd7fa97da49027e7356af1bb33eecf70f0652c16b93cae0b2",
 "towers.js": "357580daeb0fea47d069e19548b539d761611a25755273ee6bd49648c0ca2130",
-"tray.html": "ba1cd6fbde2212e683cd617a26631032163781c39cafd07992e887fa8e48be06",
+"tray.html": "0b083ee09ee809d5ff8d5776c17e1c9c3c8917ba0db9a34e07bfae13240f90cf",
 "trays.js": "ee172d965fef131a097663f82c03c19d64e7dda8600c7b0bdb0f1595c7e39f1f"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;

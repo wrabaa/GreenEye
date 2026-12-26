@@ -164,7 +164,8 @@ films.forEach((v,i)=>{
 function play(){films.forEach((v,k)=>{if(k===page&&!still&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
 document.addEventListener('visibilitychange',play);
 addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips until the first touch
-function go(i){page=Math.max(0,Math.min(PAGES.length-1,i));tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}
+function go(i){const old=page;page=Math.max(0,Math.min(PAGES.length-1,i));
+  if(old!==page){$('set').classList.remove('away');setTimeout(()=>{if(page!==old)views[old].scrollTop=0},450)} /* the page he left goes back to its top */ tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 // Swipe: the page follows the finger. The four pages swipe; Search opens by tap, and swiping back leaves it.
 let x0,y0,t0,dx=0,way='';
@@ -225,7 +226,7 @@ function show(){
     return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
   let h='';if(hit.length)for(const[g,a]of order(hit))h+=`<h2>${g}</h2>`+a.map(card).join('');
   list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
-const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,y:PL.scrollTop,f:flowers,by,view}))}catch{}};
+const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,f:flowers,by,view}))}catch{}};
 q.addEventListener('input',()=>{show();toBar()});
 const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
 // The iPhone moves the page to make room for the keyboard. So the bar goes to the top before the keyboard opens, and if the page still moves, the bar follows what is visible.
@@ -239,7 +240,7 @@ const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL
 const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
 Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>({}))]).then(([d,i,s])=>{info=i;sources=s;plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
   let was;if(location.hash==='#plants'||stay!==null)try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
-  if(was){q.value=was.q;kind(!!was.f);if(SORTS.some(s=>s[0]===was.by))by=was.by;view=+was.view||0;bar()}show();if(was)PL.scrollTop=was.y;top_()});
+  if(was){q.value=was.q;kind(!!was.f);if(SORTS.some(s=>s[0]===was.by))by=was.by;view=+was.view||0;bar()}show();top_()});
 // ---- Hydro towers ----
 const HT=views[3];HT.classList.add('scroll');HT.querySelector('p').remove();HT.insertAdjacentHTML('beforeend','<div id="towers"></div>');
 HT.querySelector('h1').insertAdjacentHTML('beforeend','<button id="more" aria-label="Add a tower"><svg viewBox="-12 -12 24 24"><path d="M0-7V7M-7 0H7"/></svg></button>');
@@ -267,6 +268,7 @@ async function trayData(){const d=await get('plants');d.forEach(p=>towerPlants[p
 trays();trayData();addEventListener('pageshow',trayData);
 // after a refresh: the same page, the same search
 let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.removeItem('leafly-page')}catch{}
+const up=()=>views.forEach(v=>v.scrollTop=0);addEventListener('pageshow',up);document.addEventListener('visibilitychange',()=>document.hidden||up());
 window.pullTarget=()=>views[page];window.beforeRefresh=()=>{keep();try{sessionStorage.setItem('leafly-page',page)}catch{}};
 if(stay!==null||location.hash==='#plants'||location.hash==='#trays'||location.hash==='#towers'){drag(true);go(stay!==null?+stay:location.hash==='#towers'?3:location.hash==='#trays'?2:1);$('track').offsetWidth;drag(false)}
 </script>

@@ -131,5 +131,6 @@ Promise.all([get('data/plants.json'),get('data/sources.json')]).then(([all,src])
 const dlg=$('#src');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('h4',dlg).textContent=b.dataset.t;$('div',dlg).innerHTML=(b.dataset.n?`<p style="margin:0 0 12px;color:#C6DECC">${b.dataset.n}</p>`:'')+b.dataset.s.split(',').map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('');dlg.showModal()}else if(e.target===dlg||e.target===$('button',dlg))dlg.close()});
 </script>
 <script>window.pullTarget=()=>box.children[at]</script>
+<script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script></body></html>

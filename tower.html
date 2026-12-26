@@ -133,6 +133,7 @@ $('pick').addEventListener('click',e=>{if(e.target===$('pick')&&e.clientY<$('pic
 window.pullTarget=()=>$('page');
 if(t)Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(async([d,s])=>{plants=d;info=s;d.forEach(p=>byId[p.id]=p);await Promise.all(t.plants.map(p=>need(p.id)));draw()});
 </script>
+<script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body></html>

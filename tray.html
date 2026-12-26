@@ -120,6 +120,7 @@ for(const id of['pick','move'])$(id).addEventListener('click',e=>{if(e.target===
 window.pullTarget=()=>$('page');
 if(t)get('plants').then(async d=>{plants=d;d.forEach(p=>byId[p.id]=p);await Promise.all(t.seeds.map(s=>need(s.id)));draw()});
 </script>
+<script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body></html>
