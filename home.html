@@ -29,8 +29,8 @@
 .strip a{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;border-radius:22px;color:var(--g6);text-align:center;text-decoration:none;font:300 13px/1.25 Tight,system-ui,sans-serif;background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .strip a span{display:grid;place-items:center;height:80px}.strip img{max-width:76px;height:80px;object-fit:contain}.strip b{font-weight:300}.strip small{color:#8EB69B}
 .note{margin:12px 4px 0;font:300 13px/1.5 Tight,system-ui,sans-serif;color:#8EB69B}
-/* The weather: up on the clip, no frame. His picture floats on the right. */
-#sky{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 74px);height:calc(29lvh - env(safe-area-inset-top) - 80px);min-height:128px;display:flex;flex-direction:column;justify-content:center;padding:0 24px;text-align:left;color:var(--g6);font:300 15px/1.35 Tight,system-ui,sans-serif;isolation:isolate}
+/* The weather: under the page title, no frame. His picture floats on the right. */
+#sky{position:relative;margin:6px -24px 0;min-height:128px;display:flex;flex-direction:column;justify-content:center;padding:0 24px;text-align:left;color:var(--g6);font:300 15px/1.35 Tight,system-ui,sans-serif;isolation:isolate}
 #sky:before{content:"";position:absolute;z-index:-2;inset:-24px 0;background:radial-gradient(60% 70% at 28% 52%,rgba(5,31,32,.82),rgba(5,31,32,0) 75%)}
 #sky>img{position:absolute;z-index:-1;right:8px;top:0;width:44%;height:100%;object-fit:contain;object-position:right center;filter:drop-shadow(0 10px 16px rgba(0,8,6,.55));animation:float 7s ease-in-out infinite}
 #sky~#today{padding-top:2px}
