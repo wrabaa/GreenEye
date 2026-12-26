@@ -25,7 +25,9 @@
   addEventListener('touchstart',e=>{on='';if(busy||e.touches.length>1||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea'))return;
     el=window.pullTarget?.();if(!el||el.scrollTop>0)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;on='maybe'},{passive:true});
   addEventListener('touchmove',e=>{if(!on)return;const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;
-    if(on==='maybe'){if(!x&&!y)return;if(e.touches.length>1||y<=0||y<Math.abs(x)*1.3||el.scrollTop>0){on='';return}on='pull';box.classList.remove('go');el.classList.remove('back');document.body.classList.add('pulling');tell('')}
+    if(on==='maybe'){if(!x&&!y)return;if(e.touches.length>1||y<0||el.scrollTop>0){on='';return}
+      if(Math.hypot(x,y)<8){if(y>=Math.abs(x)&&e.cancelable)e.preventDefault();return}
+      if(y<Math.abs(x)*1.1){on='';return}on='pull';box.classList.remove('go');el.classList.remove('back');document.body.classList.add('pulling');tell('')}
     if(e.cancelable)e.preventDefault();show(Math.max(0,130*(1-Math.exp(-Math.max(0,y)/190))))},{passive:false});
   const end=ok=>{if(on!=='pull'){on='';return}on='';ok&&pull>=NEED?run():home()};
   addEventListener('touchend',()=>end(true));addEventListener('touchcancel',()=>end(false));
@@ -43,7 +45,7 @@
       if(state==='redundant')return'Not ready yet. Try in a minute'}
     if(w||newer){again();return}
     return'You have the newest'}
-  async function run(){busy=true;grow(1);box.classList.add('go','wait');box.style.opacity=1;box.style.transform='translate(-50%,0)';el.classList.add('back');el.style.transform='translateY(64px)';
+  async function run(){busy=true;dispatchEvent(new Event('refreshing'));grow(1);box.classList.add('go','wait');box.style.opacity=1;box.style.transform='translate(-50%,0)';el.classList.add('back');el.style.transform='translateY(64px)';
     const[t]=await Promise.all([look().catch(()=>'It did not work. Try again'),wait(1100)]);if(!t)return;
     box.classList.remove('wait');tell(t);dispatchEvent(new Event('refreshed'));await wait(1500);busy=false;home()}
   grow(0);
