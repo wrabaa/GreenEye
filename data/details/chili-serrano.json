@@ -1,0 +1,13 @@
+{
+"crop":"pepper",
+"en":"Serrano",
+"ar":"سيرانو",
+"say":"Small, slim and hot.",
+"facts":[["Sprouts","8-12 days","OR"],["Ready","75 days","T-serrano","Counted after moving it outside.","days outside"],["Sun","Full","UP"],["Space","50 cm","S,UP"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",4,6,"#4F9C8C","S","Counted: 90 days after the tray"],["Harvest",6,8,"#E9B44C","S,T-serrano","Counted: 75 days after moving"]],
+"life":[["Sprout",12,"#DAF1DE"],["Young plant in the tray",78,"#8EB69B"],["Growing outside",75,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Day 90"],[165,"Ready, day 165"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","150","T-serrano"],["Serrano","75 days. 6x1.5 cm. Plant 75 cm. 15,000 Scoville","T-serrano"],["Where","Majama Agri",""]]]
+}
+}
