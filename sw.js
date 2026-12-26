@@ -224,11 +224,11 @@ const FILES=/* FILES */{
 "images/plants/zucchini.webp": "ef0bd40c0d0abbfbcb93c959b54f9877f7703c5e25e45fd95909cfe9806b5367",
 "images/search.jpg": "17dc9787f6cef0869e36d5f6a8ef8398327523d106abc625636aaa454e14b806",
 "images/seed-tray.jpg": "3fd113015b63ca33ab847c41dcb782187f295b647de197a17cb3965b514cbc51",
-"index.html": "b9e235bc1f83aac5f565026fcf765018f3ac2e2953688db06342c1ae66bb7c6e",
+"index.html": "2e36a9309a9855cde3ba464344e6585d87fee0bafd6f57ad1173a1822b97126c",
 "offline.js": "6ff51e1d2788159aedd791903a32e256f6377ad84da26d751dd523f07e4e812c",
 "plant.html": "fc0d779eb766a10db7ecf3613ae98dcff8ca034d7e853a1122d64795aa3d4191",
 "refresh.js": "41c421f16056ee4577ac5e967d4a4ddb6b4a3607ab210787bf06b2cb1b908fa8",
-"tower.html": "87b97d99173977c9b4d2c025cc3a802da014560e1f23d1b7250bf7f1a6cabafa",
+"tower.html": "c3c8b56aaf0e6d9a598689641d2cf4c5aab3245aace8a8eb26616a9b11fa78c4",
 "towers.js": "357580daeb0fea47d069e19548b539d761611a25755273ee6bd49648c0ca2130"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
