@@ -1,0 +1,13 @@
+{
+"crop":"watermelon",
+"en":"Long watermelon",
+"ar":"بطيخ مطاول",
+"say":"Long, pale and heavy.",
+"facts":[["Ready","90 days","T-charleston","Each seed has its own number: see The bag","days in all"],["Sun","Full","UWA"],["Space","150 cm","S"]],
+"cal":[["Sow outside",4,5,"#8EB69B","S"],["Harvest",7,8,"#E9B44C","S,T-charleston","Counted: 90 days in all"]],
+"life":[["Growing",90,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","8-12","S"],["Charleston Gray","90 days. Long, 11-13 kg. Late","T-charleston"],["Where","Majama Agri",""]]]
+}
+}

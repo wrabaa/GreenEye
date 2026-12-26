@@ -1,0 +1,13 @@
+{
+"crop":"pepper",
+"en":"Topepo",
+"ar":"فليفلة توبيبو",
+"say":"Round, flat and thick.",
+"facts":[["Sprouts","8-12 days","OR"],["Ready","80 days","T-topepo","Counted after moving it outside","days outside"],["Sun","Full","UP"],["Space","50 cm","S,UP"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",4,6,"#4F9C8C","S","Counted: 90 days after the tray"],["Harvest",6,9,"#E9B44C","S,T-topepo","Counted: 80 days after moving"]],
+"life":[["Sprout",12,"#DAF1DE"],["Young plant in the tray",78,"#8EB69B"],["Growing outside",80,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Day 90"],[170,"Ready, about day 170"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","150","T-topepo"],["Topepo Rosso","80 days. 4x5 cm, flat and round. Medium late","T-topepo"],["Where","Majama Agri",""]]]
+}
+}

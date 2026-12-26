@@ -1,0 +1,19 @@
+{
+"en":"Strawberry",
+"ar":"فريز",
+"say":"Small plant, big reward.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","3000","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep","1 cm","S"],["In a tray","Apr - Oct","S"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Space",{"space":[20,20]},[["Booklet","20 x 20 cm","S"],["Utah, beds","30-38 cm","UST"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6,6,"Oklahoma State"],[6,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.8,2.2,"Oklahoma State"],[1.8,2.5,"Hydro Experts"]]]],"s":"OK,HE"},[["Sun","8 hours or more","UST"],["Water, in summer","Every 3-5 days","UST"],["Lamp light, a day","At least 10-12 mol","OSU"],["Best light, a day","20-25 mol","OSU"]],"",""],
+["bad","Problems",{"bad":[["Rot","Do not plant where strawberries, tomatoes or peppers just grew."]],"s":"UST"},[["Yellow between the veins","Often not enough iron","UST"]]],
+["pick","Harvest",{},[["Pick","Every other day, in the cool morning","UST"],["Before storing","Do not wash","UST"]]],
+["eat","Eat and keep",{},[["Keeps","In the fridge, in a bag with holes","UST"],["Wash","Just before eating","UST"]]]
+]
+}

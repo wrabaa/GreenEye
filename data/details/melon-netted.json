@@ -1,0 +1,13 @@
+{
+"crop":"melon",
+"en":"Netted melon",
+"ar":"شمام شبكي",
+"say":"A net on a golden skin.",
+"facts":[["Ready","90-110 days","T-ananas,T-retato","Each seed has its own number: see The bag","days after sprouting"],["Sun","Full","UME"],["Space","60 cm","S"]],
+"cal":[["Sow outside",3,6,"#8EB69B","S"],["Harvest",6,10,"#E9B44C","S,T-ananas,T-retato","Counted: 90-110 days after sprouting"]],
+"life":[["Growing",110,"#E9B44C"]],
+"ticks":[[0,"Seed"],[110,"Ready, about day 110"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","35","S"],["Ananas","110 days. 2 kg, cream inside. Late","T-ananas"],["Retato degli Ortolani","90 days. 1.8 kg, orange. Early","T-retato"],["Where","Majama Agri",""]]]
+}
+}

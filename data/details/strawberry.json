@@ -1,0 +1,13 @@
+{
+"crop":"strawberry",
+"en":"Strawberry",
+"ar":"فريز",
+"say":"Fruit through the seasons.",
+"facts":[["Ready","100 days","T-fragole","Each seed has its own number: see The bag","days from seed"],["Sun","8 hours","UST"],["Space","20 cm","S"]],
+"cal":[["In a tray",4,10,"#DAF1DE","S"],["Move or thin",6,11,"#4F9C8C","T-fragole"],["Harvest",7,12,"#E9B44C","S,T-fragole","Counted: 100 days from seed"]],
+"life":[["Growing",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[100,"Ready, about day 100"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","3000","S"],["4 Stagioni","100 days. Plant 20 cm high","T-fragole"],["Where","Majama Agri",""]]]
+}
+}

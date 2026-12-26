@@ -1,0 +1,13 @@
+{
+"crop":"watermelon",
+"en":"Sugar Baby watermelon",
+"ar":"بطيخ سكري",
+"say":"Small, dark and early.",
+"facts":[["Ready","75 days","T-sugarbaby","Each seed has its own number: see The bag","days in all"],["Sun","Full","UWA"],["Space","150 cm","S"]],
+"cal":[["Sow outside",4,5,"#8EB69B","S"],["Harvest",6,7,"#E9B44C","S,T-sugarbaby","Counted: 75 days in all"]],
+"life":[["Growing",75,"#E9B44C"]],
+"ticks":[[0,"Seed"],[75,"Ready, about day 75"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","8-12","S"],["Sugar Baby","75 days. Round, 5-8 kg. Early","T-sugarbaby"],["Where","Majama Agri",""]]]
+}
+}
