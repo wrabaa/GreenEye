@@ -224,7 +224,7 @@ function order(hit){
 function sheetShow(){const used=new Set();for(const d of Object.values(info))for(const k in d){const v=d[k];(Array.isArray(v[0])&&k!=='sow'?v.map(x=>x[2]):[v[1]]).forEach(s=>s.split(',').forEach(x=>used.add(x.startsWith('T-')?'T':x)))}
   sheet.innerHTML='<h3>Sort by</h3>'+SORTS.map(([k,n,t])=>`<button data-by="${k}" aria-pressed="${k===by}"><span>${n}</span><small>${t}</small></button>`).join('')+'<p>Sow months are Italian (the seed maker). We have no good Lebanon months yet. Where two sources disagree, both numbers show.</p><p>Sources: '+[...used].filter(k=>sources[k]).map(k=>`<a href="${sources[k][1]}" target="_blank" rel="noopener">${sources[k][0]}</a>`).join(' · ')+'</p>';sheet.showModal();sheet.scrollTop=0}
 const bar=()=>{$('sort').lastElementChild.textContent='Sort: '+SORTS.find(s=>s[0]===by)[1];views_.forEach((b,i)=>b.setAttribute('aria-pressed',i===view))};bar();
-const changed=()=>{bar();show();keep();toBar()};
+const changed=()=>{const at=PL.scrollTop;bar();show();keep(); /* the page stays where it is; only from far down it goes back to the start of the new list */ PL.scrollTop=Math.min(at,PL.querySelector('h1').offsetHeight+16)};
 $('sort').addEventListener('click',sheetShow);
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){by=b.dataset.by;sheet.close();changed()}else if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
 views_.forEach((b,i)=>b.addEventListener('click',()=>{if(view===i)return;view=i;changed()}));
