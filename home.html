@@ -118,6 +118,7 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .pic img{animation:float 6s ease-in-out infinite}.plant:nth-of-type(3n) img{animation-delay:-2s}.plant:nth-of-type(3n+1) img{animation-delay:-4s}
 .plant:has(img){min-height:114px;margin-bottom:20px}.pic:has(img){height:112px}
 .pic svg{width:24px;height:24px;color:#6fa88c;filter:none}
+.plant u{display:block;text-decoration:none;font:300 12px/1.5 Tight,system-ui,sans-serif;letter-spacing:.4px;color:#8EB69B}
 .plant b{display:block;font:300 17px/1.18 Tight,system-ui,sans-serif;color:var(--g6)}
 .plant i{font:400 15px/1.35 "Geeza Pro","Noto Naskh Arabic",system-ui;color:#A9C9B2;max-width:92px;text-align:right}
 .plant small{display:block;font:300 13px/1.25 Tight,system-ui,sans-serif;color:#A9C9B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -203,7 +204,7 @@ kinds.forEach((b,i)=>b.addEventListener('click',()=>{if(flowers===!!i)return;kin
 // ---- Sort, and soil or tower. The numbers are in data/sort.json; a plant with no number goes to the end, never guessed ----
 const SORTS=[['type','Type','Vegetables, herbs, flowers'],['name','Name','A to Z'],['sow','Sow date','What you can sow first'],['days','Harvest time','Fastest first'],['ph','pH','Low to high'],['ec','EC','Food strength, low to high'],['tall','Height','Short to tall']];
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let info={},sources={},by='type',view=0;const views_=[...$('view').children],sheet=$('sheet');
+let info={},sources={},codes={},by='type',view=0;const views_=[...$('view').children],sheet=$('sheet');
 // months to wait until the next sowing: 0 is now
 const wait=r=>{const m=new Date().getMonth()+1;return Math.min(...r.map(([a,b])=>(a<=b?m>=a&&m<=b:m>=a||m<=b)?0:(a-m+12)%12))};
 const num={sow:d=>d.sow&&wait(d.sow[0]),days:d=>d.days&&parseFloat(d.days[0]),ph:d=>d.ph&&d.ph[0][0]+d.ph[0][1],ec:d=>d.ec&&d.ec[0][0]+d.ec[0][1],tall:d=>d.tall&&parseFloat(d.tall[0])};
@@ -234,7 +235,7 @@ function show(){
   const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
   $('kind').hidden=!!w.length;const from=w.length?plants:plants.filter(p=>!!p.f===flowers);let hit=from.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
   const card=p=>{const ok=p.r,n=line(info[p.id]||{}),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
-    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
+    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${codes[p.id]?`<u>${codes[p.id][0][0]}${codes[p.id].length>1?' +'+(codes[p.id].length-1):''}</u>`:''}${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
   let h='';if(hit.length)for(const[g,a]of order(hit))h+=`<h2>${g}</h2>`+a.map(card).join('');
   list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
 const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,f:flowers,by,view}))}catch{}};
@@ -246,10 +247,10 @@ const eye=window.visualViewport,follow=()=>{const on=q===document.activeElement;
 if(eye)['resize','scroll'].forEach(n=>eye.addEventListener(n,follow));q.addEventListener('focus',()=>setTimeout(follow,60));q.addEventListener('blur',()=>setTimeout(follow,60));
 q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
 PL.querySelector('.find button').addEventListener('click',e=>{e.preventDefault();q.value='';show();q.focus()});
-list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');s.textContent='Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
+list.addEventListener('click',e=>{const a=e.target.closest('.plant');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();const s=$('say');const c=codes[a.hash.slice(1)];s.textContent=c?c.map(x=>x[0]).join(' · ')+'. Page coming':'Its page is coming';s.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>s.classList.remove('on'),1600)}else keep()});
 const top_=()=>{const u=PL.scrollTop>90;PL.classList.toggle('up',PL.scrollTop>PL.querySelector('h1').offsetHeight*.8);$('set').classList.toggle('away',page===1?u:views[page].scrollTop>90)};PL.addEventListener('scroll',top_,{passive:true});views[3].addEventListener('scroll',top_,{passive:true});views[2].addEventListener('scroll',top_,{passive:true});tabs.forEach(b=>b.addEventListener('click',top_));addEventListener('touchend',()=>setTimeout(top_,20),{passive:true});
 const get=n=>fetch('data/'+n+'.json').then(r=>r.json());
-Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>({}))]).then(([d,i,s])=>{info=i;sources=s;plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat()].join(' ')).split(' ')}));
+Promise.all([get('plants'),get('sort').catch(()=>({})),get('sources').catch(()=>({})),get('codes').catch(()=>({}))]).then(([d,i,s,c])=>{info=i;sources=s;codes=c;plants=d.map(p=>({...p,words:plain([p.en,p.ar,p.f?'flower':'',/,| and /.test(p.g)?'':p.g,...(p.types||[]).flat(),...(c[p.id]||[]).map(x=>x[0])].join(' ')).split(' ')}));
   let was;if(location.hash==='#plants'||stay!==null)try{was=JSON.parse(sessionStorage.getItem('leafly-plants'))}catch{}
   if(was){q.value=was.q;kind(!!was.f);if(SORTS.some(s=>s[0]===was.by))by=was.by;view=+was.view||0;bar()}show();top_()});
 // ---- Hydro towers ----

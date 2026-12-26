@@ -38,6 +38,7 @@ h1{margin:0;color:rgba(218,241,222,.86);font:400 56px/1.04 Heavy,system-ui,sans-
 .block{padding:22px 20px 0}
 h2{margin:0 0 14px;font-weight:300;font-size:28px;line-height:1.15}
 .wheel{padding:16px;border-radius:34px}
+.codes{padding:2px 18px}.codes .row:first-child{border:0}.codes b{white-space:nowrap}
 .wheel svg{display:block;width:100%;max-width:330px;margin:0 auto}
 .key{display:grid;gap:1px;margin:8px 4px 0}
 .key button{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;min-height:44px;text-align:left;border-bottom:1px solid rgba(218,241,222,.1)}
@@ -102,6 +103,7 @@ function fig(x){let h='';
 const view=p=>{const L=p.life.reduce((s,x)=>s+x[1],0);return`
 <header class="hero"><img src="images/plants/${p.id}.webp" alt="${p.en} plant"><div class="facts">${p.facts.map(([a,b,s,n,w])=>`<button class="fact glass" data-s="${s}" data-t="${a}: ${b}" data-n="${n||''}"><small>${a}</small><b>${b.replace(/ (days|cm)$/,'')}</b>${/ (days|cm)$/.test(b)?`<small>${w||b.split(' ').pop()}</small>`:''}</button>`).join('')}</div>
 <div class="name"><h1>${p.en}</h1><div class="ar" lang="ar">${p.ar}</div><p>${p.say}</p></div><div class="up"><svg class="ic" viewBox="-12 -12 24 24"><path d="M-6 3L0-3 6 3"/></svg>From the bag to the plate</div></header>
+${CODES[p.id]?`<section class="block"><h2>Majama code</h2><div class="wheel glass codes">${CODES[p.id].map(([c,n])=>`<div class="row"><span>${n}</span><b>${c}</b></div>`).join('')}</div></section>`:''}
 ${p.cal.length?`<section class="block"><h2>Its year</h2><div class="wheel glass">${wheel(p)}<div class="key">${p.cal.map(([n,a,b,c,s,x])=>`<button data-s="${s}" data-t="${n}: ${M[a-1]} to ${M[b-1]}" data-n="${x||''}"><i style="background:${c}"></i><span>${n}</span><b style="font-weight:300">${M[a-1]} - ${M[b-1]}</b></button>`).join('')}</div></div></section>`:`<section class="block"><h2>Its year</h2><p>No source yet for its months.</p></section>`}
 <section class="block"><h2>Its life, in days</h2><div class="life">${p.life.map(([n,d,c])=>`<span style="flex:${d} 0 0;background:${c}"></span>`).join('')}</div><div class="ticks">${p.ticks.map(([d,t])=>`<span style="left:${d/L*100}%">${t}</span>`).join('')}</div><div class="lk">${p.life.map(([n,d,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div></section>
 <section class="block" style="padding-top:28px"><h2>From the bag to the plate</h2></section>
@@ -117,14 +119,14 @@ function stem(pl){const road=$('.road',pl),svg=$('.road>svg',pl),steps=[...road.
   pl.onscroll=()=>{dots.style.opacity=pl.scrollTop>80?0:1;requestAnimationFrame(()=>road.isConnected&&draw())};new ResizeObserver(build).observe(road);document.fonts.ready.then(build)}
 // The data: data/plants.json is the list, data/details/<id>.json is one plant (with "crop", it only holds what differs from data/crops/<crop>.json), data/sources.json the sources.
 // Only the plant on the screen and its two neighbours are built, so 10 or 245 plants cost the same.
-const box=$('#plants'),dots=$('#dots'),get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});let SRC={},P=[],at=-1;const crops={};
+const box=$('#plants'),dots=$('#dots'),get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});let SRC={},P=[],CODES={},at=-1;const crops={};
 async function fill(i){const el=box.children[i];if(!el||el.state)return;el.state=1;const p=P[i];
   try{let d=await get(`data/details/${p.id}.json`);if(d.crop){const c=await(crops[d.crop]??=get(`data/crops/${d.crop}.json`));d={...c,...d,steps:c.steps.map(s=>d.steps?.[s[0]]||s)}}if(!el.state)return;d.steps[0][2]={...d.steps[0][2]};d.steps[0][2].types=p.types;el.innerHTML=view({...d,id:p.id});stem(el)}
   catch{el.state=0;if(i===at)el.innerHTML='<p style="padding:42vh 40px 0;text-align:center">This plant did not open. Go back and try again.</p>'}}
 function seen(){const i=Math.round(box.scrollLeft/box.clientWidth);if(i===at)return;at=i;[i,i+1,i-1].forEach(fill);
   [...box.children].forEach((el,k)=>{if(Math.abs(k-i)>2&&el.state){el.state=0;el.innerHTML=''}});[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));dots.style.opacity=1;
   history.replaceState(null,'','#'+P[i].id)}
-Promise.all([get('data/plants.json'),get('data/sources.json')]).then(([all,src])=>{SRC=src;P=all.filter(p=>p.r);
+Promise.all([get('data/plants.json'),get('data/sources.json'),get('data/codes.json').catch(()=>({}))]).then(([all,src,codes])=>{SRC=src;CODES=codes;P=all.filter(p=>p.r);
   box.innerHTML=P.map(p=>`<article class="plant" aria-label="${p.en}"></article>`).join('');dots.innerHTML=P.length<15?P.map(()=>'<i></i>').join(''):'';
   const i=P.findIndex(p=>'#'+p.id===decodeURIComponent(location.hash));if(i>0)box.scrollLeft=i*box.clientWidth;seen();box.addEventListener('scroll',seen,{passive:true})})
   .catch(()=>{box.innerHTML='<p style="padding:42vh 40px 0;width:100%;text-align:center">The plants did not open. Go back and try again.</p>'});
