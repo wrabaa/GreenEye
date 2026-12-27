@@ -4,7 +4,7 @@
 "ar":"شمام شبكي",
 "say":"A net on a golden skin.",
 "facts":[["Ready","90-110 days","T-ananas,T-retato","Each seed has its own number: see The bag","days after sprouting"],["Sun","Full","UME"],["Space","60 cm","S"]],
-"cal":[["Sow outside",3,6,"#8EB69B","S"],["Harvest",6,10,"#E9B44C","S,T-ananas,T-retato","Counted: 90-110 days after sprouting"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",6,10,"#E9B44C","S,T-ananas,T-retato","Counted: 90-110 days after sprouting"]],
 "life":[["Growing",110,"#E9B44C"]],
 "ticks":[[0,"Seed"],[110,"Ready, about day 110"]],
 "steps":{

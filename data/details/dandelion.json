@@ -2,7 +2,7 @@
 "en":"Dandelion",
 "ar":"طرخشقون",
 "say":"Bitter leaves, yellow flowers.",
-"facts":[["Sprouts","7-21 days","JDA"],["Ready","40-95 days","S,JDS","Booklet 40, Johnny's 95."],["Space","10-15 cm","JDA"]],
+"facts":[["Sprouts","7-21 days","JDA"],["Ready","40-95 days","S,JDS","Booklet 40, Johnny's 95.","days from seed"],["Space","10-15 cm","JDA"]],
 "cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",5,7,"#E9B44C","S","Counted: sowing months plus about 40 days"]],
 "life":[["Growing",40,"#DAF1DE"]],
 "ticks":[[0,"Seed"],[40,"Ready, about day 40-95"]],

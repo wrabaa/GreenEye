@@ -2,7 +2,7 @@
 "en":"Rocket",
 "ar":"روكا",
 "say":"Peppery leaves, fast to grow.",
-"facts":[["Sprouts","2-4 days","UMS"],["Ready","50 days","S,T-rucola"],["Space","23 cm","CLA"]],
+"facts":[["Sprouts","2-4 days","UMS"],["Ready","50 days","S,T-rucola","","days from seed"],["Space","23 cm","CLA"]],
 "cal":[["Sow outside",1,12,"#8EB69B","S"],["Harvest",1,12,"#E9B44C","S","Sown any month, ready about 50 days later"]],
 "life":[["Sprout",4,"#DAF1DE"],["Growing",46,"#E9B44C"]],
 "ticks":[[0,"Seed"],[50,"Ready, about day 50"]],

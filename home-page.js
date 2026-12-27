@@ -8,7 +8,7 @@ let all=[],by={},nums={},page={};
 const name=id=>(by[id]?.en||id).split(' (')[0];
 const pic=id=>by[id]?.i?`<img src="images/plants/small/${id}.webp" alt="" loading="lazy">`:LEAF;
 const inMonth=(id,m)=>!!nums[id]?.sow&&nums[id].sow[0].some(([a,b])=>a<=b?m>=a&&m<=b:m>=a||m<=b);
-const fact=(id,k)=>{const f=page[id]?.facts?.find(f=>f[0]===k);return f&&/\d/.test(f[1])?{n:f[1].match(/\d+/g).map(Number),kind:f[4]||''}:null};
+const fact=(id,k)=>{const f=page[id]?.facts?.find(f=>f[0]===k);return f&&/\d/.test(f[1])?{n:f[1].match(/\d+/g).map(x=>x*(/month/.test(f[1])?30:1)),kind:f[4]||''}:null};
 // tray or outside, only when the plant's own page says so
 const where=(id,m)=>{const c=(page[id]?.cal||[]).filter(x=>/^(sow|in a tray)/i.test(x[0])&&(x[1]<=x[2]?m>=x[1]&&m<=x[2]:m>=x[1]||m<=x[2])).map(x=>/tray/i.test(x[0])?'tray':'outside');return[...new Set(c)].join(' or ')};
 async function need(ids){await Promise.all(ids.filter(id=>by[id]?.r&&!(id in page)).map(async id=>{try{page[id]=await get('details/'+id)}catch{}}))}

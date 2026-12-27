@@ -4,7 +4,7 @@
 "ar":"شمام مزيح",
 "say":"Yellow with green lines.",
 "facts":[["Ready","80-110 days","S","For the family in general","days"],["Sun","Full","UME"],["Space","60 cm","S"]],
-"cal":[["Sow outside",3,6,"#8EB69B","S"],["Harvest",5,10,"#E9B44C","S","Counted: 80-110 days"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",5,10,"#E9B44C","S","Counted: 80-110 days"]],
 "life":[["Growing",110,"#E9B44C"]],
 "ticks":[[0,"Seed"],[110,"Ready, about day 110"]],
 "steps":{

@@ -2,7 +2,7 @@
 "en":"Wild rocket",
 "ar":"روكا برية",
 "say":"Thin, deeply cut, strong taste.",
-"facts":[["Ready","90 days","S,T-selva"],["Height","20 cm","T-selva"]],
+"facts":[["Ready","90 days","S,T-selva","","days from seed"],["Height","20 cm","T-selva"]],
 "cal":[["Sow outside",1,12,"#8EB69B","S"],["Harvest",1,12,"#E9B44C","S","Sown any month, ready about 90 days later"]],
 "life":[["Growing",90,"#DAF1DE"]],
 "ticks":[[0,"Seed"],[90,"Ready, about day 90"]],

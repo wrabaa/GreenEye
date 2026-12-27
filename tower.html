@@ -72,7 +72,7 @@ let all=T.load(),t=all.find(x=>x.id===location.hash.slice(1)),plants=[],byId={},
 if(!t)location.replace('home.html#towers');
 const save=()=>{if(!T.save(all))alert('This phone did not save it.')};
 // name() and img() come from feed.js
-async function need(id){if(!byId[id]?.r||id in ready)return;try{const d=await get('details/'+id);const f=d.facts.find(f=>f[0]==='Ready');ready[id]=f&&/\d/.test(f[1])?{n:f[1].match(/\d+/g).map(Number),kind:f[4]||'days'}:null}catch{ready[id]=null}}
+async function need(id){if(!byId[id]?.r||id in ready)return;try{const d=await get('details/'+id);const f=d.facts.find(f=>f[0]==='Ready');ready[id]=f&&/\d/.test(f[1])?{n:f[1].match(/\d+/g).map(x=>x*(/month/.test(f[1])?30:1)),kind:f[4]||'days'}:null}catch{ready[id]=null}}
 function harvest(p){const r=ready[p.id];if(!r)return'Harvest: no source yet';const seed=/seed|sprout|all/.test(r.kind);
   if(!p.date)return'Put a date to see the harvest';const a=T.add(p.date,r.n[0]),b=T.add(p.date,r.n[r.n.length-1]);
   return`Harvest about ${T.nice(a)}${a!==b?' to '+T.nice(b):''}${T.until(a)<=0?' · look now':''}`}

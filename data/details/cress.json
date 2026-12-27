@@ -2,7 +2,7 @@
 "en":"Cress",
 "ar":"رشاد",
 "say":"Tiny peppery leaves, very fast.",
-"facts":[["Ready","20 days","S","Booklet."],["Space","20-30 cm","UGC"],["Depth","0.6-1 cm","S,UGC"]],
+"facts":[["Ready","20 days","S","Booklet.","days from seed"],["Space","20-30 cm","UGC"],["Depth","0.6-1 cm","S,UGC"]],
 "cal":[["Sow in a tray",2,10,"#DAF1DE","S"],["Sow outside",3,9,"#8EB69B","S"],["Harvest",4,10,"#E9B44C","S","Counted: sowing months plus about 20 days"]],
 "life":[["Growing",20,"#DAF1DE"]],
 "ticks":[[0,"Seed"],[20,"Ready, about day 20"]],

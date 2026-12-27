@@ -2,7 +2,7 @@
 "en":"Corn salad",
 "ar":"خس النعجة",
 "say":"Soft round leaves for cool weather.",
-"facts":[["Sprouts","10-14 days","JMA"],["Ready","80 days","S","Booklet. Utah: young leaves 2-3 weeks after it comes up."],["Space","8-10 cm","ULL"]],
+"facts":[["Sprouts","10-14 days","JMA"],["Ready","80 days","S","Booklet. Utah: young leaves 2-3 weeks after it comes up.","days from seed"],["Space","8-10 cm","ULL"]],
 "cal":[["Sow outside",7,10,"#8EB69B","S"],["Harvest",10,12,"#E9B44C","S","Counted: sowing months plus about 80 days"],["Harvest",1,1,"#E9B44C","S","Counted: sowing months plus about 80 days"]],
 "life":[["Growing",80,"#DAF1DE"]],
 "ticks":[[0,"Seed"],[80,"Ready, about day 80"]],

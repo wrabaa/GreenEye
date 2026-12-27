@@ -2,7 +2,7 @@
 "en":"Spinach",
 "ar":"سبانخ",
 "say":"Soft green leaves for cool weather.",
-"facts":[["Sprouts","6 days","OR","At 20 °C."],["Ready","50 days","S,T-matador","Matador."],["Space","5-8 cm","USP,S"]],
+"facts":[["Sprouts","6 days","OR","At 20 °C."],["Ready","50 days","S,T-matador","Matador.","days from seed"],["Space","5-8 cm","USP,S"]],
 "cal":[["Sow outside",3,4,"#8EB69B","S"],["Harvest",5,6,"#E9B44C","S","Counted: 50 days after sowing"],["Sow outside",8,10,"#8EB69B","S"],["Harvest",10,12,"#E9B44C","S","Counted: 50 days after sowing"]],
 "life":[["Sprout",6,"#DAF1DE"],["Growing",44,"#E9B44C"]],
 "ticks":[[0,"Seed"],[50,"Ready, about day 50"]],
