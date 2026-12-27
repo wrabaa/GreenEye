@@ -1,0 +1,18 @@
+{
+"en":"Dandelion",
+"ar":"طرخشقون",
+"say":"Bitter leaves, yellow flowers.",
+"facts":[["Sprouts","7-21 days","JDA"],["Ready","40-95 days","S,JDS","Booklet 40, Johnny's 95."],["Space","10-15 cm","JDA"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",5,7,"#E9B44C","S","Counted: sowing months plus about 40 days"]],
+"life":[["Growing",40,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[40,"Ready, about day 40-95"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","900","S"],["Booklet","40 days","S"],["Johnny's, for leaves","95 days","JDS"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["Johnny's","Sow shallow, seeds need light","JDA"],["Outside","Apr - Jun","S"]]],
+["sprout","Sprout",{},[["Johnny's","7-21 days","JDA"]]],
+["move","Thin and space",{"space":[10,15]},[["Thin to, Johnny's","10-15 cm","JDA"],["Rows, Johnny's","30-45 cm","JDA"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.8,5.8,"Dandelion study"]]],["EC, for towers",0,5,[[1.2,1.6,"Dandelion study"]]]],"s":"DNS"},[["Water","No source yet",""]],"In one study 1.2-1.6 grew better than 1.0 or 1.8. pH made no big difference.","DNS"],
+["pick","Harvest",{},[["Leaves","Young and tender, before flowers","JDA"]]],
+["eat","Eat and keep",{},[["Keeps","No source yet",""]]]
+]
+}

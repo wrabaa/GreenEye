@@ -1,0 +1,13 @@
+{
+"crop":"kale",
+"en":"Black Tuscan kale",
+"ar":"كايل توسكانا الأسود",
+"say":"Long, bumpy, dark leaves.",
+"facts":[["Sprouts","5-7 days","MDC"],["Ready","100 days","T-nero","Nero di Toscana, after moving it outside.","days outside"],["Space","30-45 cm","UKL"]],
+"cal":[],
+"life":[["Sprout",7,"#DAF1DE"],["Young plant",33,"#8EB69B"],["Growing outside",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[40,"Day 40"],[140,"Ready, about day 140"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","330","S"],["Nero di Toscana, after moving","100 days. 70 cm high","T-nero"],["Maker spacing","70 x 60 cm","T-nero"],["Maker sowing depth","0.5 cm","T-nero"],["Where","Majama Agri",""]]]
+}
+}

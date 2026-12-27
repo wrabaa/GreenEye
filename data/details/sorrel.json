@@ -1,0 +1,18 @@
+{
+"en":"Sorrel",
+"ar":"حميضة",
+"say":"Sour lemony leaves. Comes back each year.",
+"facts":[["Sprouts","10-20 days","GSOR"],["Ready","60 days","S","Booklet."],["Space","15-30 cm","S,MSOR"]],
+"cal":[["Sow in a tray",3,3,"#DAF1DE","S"],["Sow outside",3,4,"#8EB69B","S"],["Harvest",5,6,"#E9B44C","S","Counted: sowing months plus about 60 days"]],
+"life":[["Growing",60,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","900","S"],["Booklet","60 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["Outside","Mar - Apr","S"],["In a tray","Mar","S"]]],
+["sprout","Sprout",{},[["Garden Organic","10-20 days","GSOR"]]],
+["move","Thin and space",{"space":[15,30]},[["Booklet","30 x 15 cm","S"],["Thin to, Florida","15-20 cm","FSOR"],["Minnesota","30 cm or more","MSOR"]]],
+["grow","Grow",{},[["Water","At least 2.5 cm a week","MSOR"],["pH for towers","No source yet",""],["EC, for towers","No source yet",""]],"",""],
+["pick","Harvest",{},[["When","Early spring until frost","MSOR"]]],
+["eat","Eat and keep",{},[["Keeps","No source yet",""]]]
+]
+}

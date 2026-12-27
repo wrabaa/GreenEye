@@ -1,0 +1,147 @@
+{
+"en": "Tarragon",
+"ar": "طرخون",
+"say": "Know this: seed tarragon has little taste.",
+"facts": [
+[
+"Ready",
+"60 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-oks"
+],
+[
+"Space",
+"40 x 30 cm",
+"S"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"5000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+40
+]
+},
+[
+[
+"Sgaravatti says",
+"40 x 30 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Hyjo, seller"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.0,
+1.8,
+"Hyjo, seller"
+]
+]
+]
+],
+"s": "H-hyjo"
+},
+[
+[
+"Grown from seed",
+"Little flavour",
+"H-vt"
+],
+[
+"For real taste",
+"Cuttings of French tarragon",
+"H-vt"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers come from a seller only.",
+"H-hyjo"
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Keep it longer",
+"Dry the leaves",
+"H-mo"
+]
+]
+]
+]
+}

@@ -1,0 +1,13 @@
+{
+"crop":"melon",
+"en":"Charentais melon",
+"ar":"شمام شارنتيه",
+"say":"Small, round and orange inside.",
+"facts":[["Ready","85 days","T-charentais,T-arancino","Each seed has its own number: see The bag","days after sprouting"],["Sun","Full","UME"],["Space","60 cm","S"]],
+"cal":[["Sow outside",3,6,"#8EB69B","S"],["Harvest",5,9,"#E9B44C","S,T-charentais,T-arancino","Counted: 85 days after sprouting"]],
+"life":[["Growing",85,"#E9B44C"]],
+"ticks":[[0,"Seed"],[85,"Ready, about day 85"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","35","S"],["Charentais","85 days. 1.2 kg. Early","T-charentais"],["Arancino","85 days. Very early","T-arancino"],["Where","Majama Agri",""]]]
+}
+}

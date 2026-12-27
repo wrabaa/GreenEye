@@ -1,0 +1,226 @@
+{
+"en": "Oregano",
+"ar": "أوريغانو",
+"say": "Small leaves, big taste. Loves heat.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"H-jo"
+],
+[
+"Ready",
+"90 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-ore"
+],
+[
+"Space",
+"25-45 cm",
+"S,H-jo,H-ore"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+3,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"12500",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"H-jo"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+45
+]
+},
+[
+[
+"Sgaravatti says",
+"25 x 25 cm",
+"S"
+],
+[
+"Johnny's says",
+"30 cm",
+"H-jo"
+],
+[
+"California says",
+"45 cm or more",
+"H-ore"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Rise Gardens, most herbs"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1,
+1.6,
+"Rise Gardens, herb group"
+]
+]
+]
+],
+"s": "H-rise"
+},
+[
+[
+"Water, once grown",
+"Little to medium",
+"H-ore"
+],
+[
+"Half shade",
+"Also fine",
+"H-ore"
+],
+[
+"Height",
+"50 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers are a seller's figures for a group of herbs.",
+"H-rise"
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Leaf spots",
+"More in damp air."
+],
+[
+"Slugs, root disease",
+"Soil too damp. Water less."
+]
+],
+"s": "H-ore"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Pick",
+"Often, new leaves come",
+"H-ore"
+],
+[
+"Cut back",
+"Before it flowers",
+"H-ore"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Fresh in the fridge",
+"About 1 week",
+"H-ore"
+],
+[
+"Keep it longer",
+"Dry it",
+"H-ore"
+]
+]
+]
+]
+}

@@ -1,0 +1,19 @@
+{
+"en":"Chicory, wild (hindbeh)",
+"ar":"هندبة برية",
+"say":"Long toothed leaves, hindbeh.",
+"facts":[["Ready","60 days","T-selvc","Maker's field chicory."],["Space","40 x 25 cm","S"],["Depth","0.6-1 cm","S,UCHI"]],
+"cal":[["Sow in a tray",4,8,"#DAF1DE","S"],["Sow outside",4,9,"#8EB69B","S"],["Harvest",6,11,"#E9B44C","S","Counted: sowing months plus about 60 days"]],
+"life":[["Growing",60,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","700","S"],["Field chicory, maker","60 days","T-selvc"],["Booklet, chicory","100-150 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6 cm","UCHI"],["Soil","Best 18-21 °C","UCHI"],["Outside","Apr - Sep","S"],["In a tray","Apr - Aug","S"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[25,25]},[["Between plants, booklet","25 cm","S"],["Between rows, booklet","40 cm","S"]]],
+["grow","Grow",{},[["Water","2.5-5 cm a week","UCHI"],["If dry","Slow and bitter","UCHI"],["pH for towers","No source yet",""],["EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Aphids","Small soft insects. They also spread viruses."],["Caterpillars","They eat the leaves."],["Weeds","Young chicory loses to them."]],"s":"UCHI"},[]],
+["pick","Harvest",{},[["When","Spring to autumn","T-red"]]],
+["eat","Eat and keep",{},[["Keeps","No source yet",""]]]
+]
+}

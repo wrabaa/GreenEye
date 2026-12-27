@@ -1,0 +1,19 @@
+{
+"en":"Celery",
+"ar":"كرفس",
+"say":"Crisp stalks. Slow and thirsty.",
+"facts":[["Sprouts","14-21 days","JCE"],["Ready","110 days","S","Booklet."],["Space","20-30 cm","S,UCE"]],
+"cal":[["Sow in a tray",2,5,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",7,10,"#E9B44C","S","Counted: sowing months plus about 110 days"]],
+"life":[["Growing",110,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[110,"Ready, about day 110"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","2500","S"],["Booklet","110 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":0.5},[["How deep, booklet","0.5 cm","S"],["How deep, Johnny's","0.3 cm","JCE"],["Seeds","Need light. Soak, change the water daily","JCE,UCE"],["Soil","21-24 °C","JCE"],["Outside","Mar - Jun","S"],["In a tray","Feb - May","S"]]],
+["sprout","Sprout",{},[["Johnny's","14-21 days","JCE"]]],
+["move","Thin and space",{"space":[20,30]},[["Between plants, booklet","20 cm","S"],["Between plants, Utah","30 cm","UCE"],["Rows, booklet","40 cm","S"],["Rows, Utah","60 cm","UCE"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.5,6.5,"Oklahoma State"],[6.0,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.8,2.4,"Oklahoma State"],[1.5,2.4,"Hydro Experts"]]]],"s":"OK,HE"},[["Water","2.5-5 cm a week","UCE"],["Roots","Shallow, do not dig deep near them","UCE"]],"",""],
+["bad","Problems",{"bad":[["Aphids","Soft insects under leaves. Leaves curl."],["Powdery mildew","White patches, old leaves first."],["Black heart","Centre leaves turn black. Low calcium, uneven water."]],"s":"UCE"},[]],
+["pick","Harvest",{},[["Stalks","Take outer ones at 30 cm or longer","UCE"],["Whole plant","At 7.5 cm thick or more","UCE"]]],
+["eat","Eat and keep",{},[["Keeps","Up to 2 weeks in the fridge","UCE"]]]
+]
+}

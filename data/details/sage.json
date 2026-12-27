@@ -1,0 +1,169 @@
+{
+"en": "Sage",
+"ar": "مريمية",
+"say": "A grey-green bush that likes sun.",
+"facts": [
+[
+"Sprouts",
+"7-21 days",
+"H-jo2"
+],
+[
+"Ready",
+"365 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-oks"
+],
+[
+"Space",
+"30 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"150",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1-2 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-21 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+60
+]
+},
+[
+[
+"Johnny's says",
+"30 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"60 x 50 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Hydro Experts"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.0,
+1.6,
+"Hydro Experts"
+]
+]
+]
+],
+"s": "HE"
+},
+[
+[
+"Half shade",
+"Also fine",
+"H-jo2"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut back",
+"Early spring, for new shoots",
+"H-oks"
+]
+]
+]
+]
+}

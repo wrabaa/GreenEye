@@ -1,0 +1,214 @@
+{
+"en": "Dill",
+"ar": "شبت",
+"say": "Quick feathery leaves. Sow a little again and again.",
+"facts": [
+[
+"Sprouts",
+"7-21 days",
+"H-dill"
+],
+[
+"Ready",
+"42-56 days",
+"H-dill"
+],
+[
+"Sun",
+"Full",
+"H-dill"
+],
+[
+"Space",
+"23 cm",
+"H-dill"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+3,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"800",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.5
+},
+[
+[
+"Sgaravatti says",
+"0.5 cm deep",
+"S"
+],
+[
+"Utah State says",
+"Cover lightly",
+"H-dill"
+],
+[
+"Sow again every",
+"4-6 weeks",
+"H-dill"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Utah State says",
+"7-21 days",
+"H-dill"
+]
+]
+],
+[
+"move",
+"Thin and space",
+{
+"space": [
+23,
+30
+]
+},
+[
+[
+"Thin to",
+"23 cm",
+"H-dill"
+],
+[
+"Rows",
+"30 cm apart",
+"H-dill"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"EC, for towers",
+0,
+5,
+[
+[
+0.5,
+4,
+"Iowa State study"
+]
+]
+]
+],
+"s": "HB"
+},
+[
+[
+"Water, once grown",
+"1-2 times a week",
+"H-dill"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"A study found the same harvest from EC 0.5 to 4.0.",
+"HB"
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"White powder on leaves",
+"Powdery mildew. Water less."
+],
+[
+"Aphids",
+"They come when it flowers."
+]
+],
+"s": "H-dill"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Leaves",
+"Any time",
+"H-dill"
+],
+[
+"Best taste",
+"When flowers start to open",
+"H-dill"
+],
+[
+"Seeds",
+"When the heads turn brown",
+"H-dill"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Keep it",
+"Freeze the sprigs",
+"H-dill"
+],
+[
+"Dried seeds",
+"Dark, cool place",
+"H-dill"
+]
+]
+]
+]
+}

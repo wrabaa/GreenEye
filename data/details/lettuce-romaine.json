@@ -1,0 +1,14 @@
+{
+"crop":"lettuce",
+"en":"Romaine lettuce",
+"ar":"خس بلدي",
+"say":"Tall, crisp leaves.",
+"facts":[["Sprouts","3 days","OR","At 20 °C."],["Ready","75 days","T-ortol","Verde degli Ortolani, the maker."],["Space","20-30 cm","ULT"]],
+"cal":[["Sow outside",4,10,"#8EB69B","S"],["Harvest",6,12,"#E9B44C","S,T-ortol","Counted: 70-75 days after sowing"]],
+"life":[["Sprout",3,"#DAF1DE"],["Growing",72,"#E9B44C"]],
+"ticks":[[0,"Seed"],[75,"Ready, about day 75"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","900","S"],["Verde degli Ortolani, maker","75 days. Dark green, summer to autumn","T-ortol"],["Booklet, romaine","70-75 days","S"],["Where","Majama Agri",""]]],
+"sow":["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","ULT"],["Booklet months","Apr - Oct","S"]]]
+}
+}

@@ -1,0 +1,13 @@
+{
+"crop":"cabbage",
+"en":"Red cabbage",
+"ar":"ملفوف أحمر",
+"say":"A purple head.",
+"facts":[["Sprouts","6 days","OR"],["Ready","100 days","T-tete","Tete Noire 3, after moving it outside.","days outside"],["Space","30-46 cm","UCB"]],
+"cal":[["Sow in a tray",3,6,"#DAF1DE","S"],["Move outside",4,7,"#4F9C8C","S","Counted: 30 days after the tray"],["Harvest",7,11,"#E9B44C","S,T-tete","Counted: 100 days after moving"]],
+"life":[["Sprout",6,"#DAF1DE"],["Young plant in the tray",24,"#8EB69B"],["Growing outside",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[30,"Day 30"],[130,"Ready, day 130"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","320","S"],["Tete Noire 3, after moving","100 days. 1.5-2 kg, round, late","T-tete"],["Booklet, all cabbages","70-100 days","S"],["Where","Majama Agri",""]]]
+}
+}

@@ -1,0 +1,13 @@
+{
+"crop":"pepper",
+"en":"Red bell pepper",
+"ar":"فليفلة حمرا",
+"say":"Big square fruit, red when ripe.",
+"facts":[["Sprouts","8-12 days","OR"],["Ready","80 days","T-asti-r","Counted after moving it outside.","days outside"],["Sun","Full","UP"],["Space","50 cm","S,UP"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",4,6,"#4F9C8C","S","Counted: 90 days after the tray"],["Harvest",6,9,"#E9B44C","S,T-asti-r","Counted: 80 days after moving"]],
+"life":[["Sprout",12,"#DAF1DE"],["Young plant in the tray",78,"#8EB69B"],["Growing outside",80,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Day 90"],[170,"Ready, day 170"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","150","T-asti-r"],["Quadrato d'Asti Rosso","80 days. 13x11 cm, square","T-asti-r"],["Where","Majama Agri",""]]]
+}
+}

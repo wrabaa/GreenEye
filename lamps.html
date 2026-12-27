@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#021212"><title>Leafly</title>
+<style>
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}@font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+:root{--g6:#DAF1DE}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#021212;color:var(--g6);font:300 16px/1.35 Tight,system-ui,sans-serif;overflow:hidden}
+@view-transition{navigation:auto}
+#page{position:fixed;z-index:1;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 10px 8px}
+#calc{position:relative;margin:auto auto 0;flex:none}
+/* Darker here only, so the words stay clear over the bright tower. It starts below the phone's clock. */
+#page #calc{background-color:rgba(2,18,18,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#page #calc label{color:var(--g6)}
+img#clip{top:env(safe-area-inset-top)}
+/* Low and short, so more of the tower shows (27 Dec 18:47) */
+#page #calc{padding:8px}#calc label{font-size:11px}#calc input{height:36px;margin-top:1px}#calc .out{margin-top:6px;gap:6px}#calc .in{gap:6px}#calc .out div{padding:4px}#calc .out b{font-size:21px}#page #calc .lcdone{min-height:40px;height:40px;margin-top:6px}
+/* The clip melts into the dark, like the plant pictures: black in it disappears, and the edges fade */
+#clip{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 55%,transparent 96%);mask:linear-gradient(#000 55%,transparent 96%)}
+</style><link rel="stylesheet" href="cards.css"></head>
+<body>
+<div id="page"><div id="calc" class="lc box glass"></div></div>
+<script src="lamps.js"></script>
+<script>
+Lamps.mount(document.getElementById('calc'));
+document.querySelector('.lcdone').onclick=()=>{if(/home\.html|\/$/.test(document.referrer)&&history.length>1)history.back();else location.href='home.html'};
+// His tower picture (images/lamps.webp) is the background. A clip can take its place when it comes: 'animation/lamps.mp4' (first picture: 'images/lamps.jpg'). Settings > Clips off keeps it still.
+const CLIP='',FIRST='';
+if(!CLIP){const i=new Image();Object.assign(i,{id:'clip',alt:'',src:'images/lamps.webp'});document.body.prepend(i)}
+if(CLIP){const v=document.createElement('video'),still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
+  Object.assign(v,{id:'clip',muted:true,loop:true,playsInline:true,preload:'auto',poster:FIRST,src:CLIP});v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');document.body.prepend(v);
+  const play=()=>{if(!still&&!document.hidden)v.play().catch(()=>{});else v.pause()};
+  v.addEventListener('error',()=>{if(!v.src.startsWith('blob:'))fetch(v.src).then(x=>x.blob()).then(x=>{v.src=URL.createObjectURL(x);play()}).catch(()=>{})});
+  document.addEventListener('visibilitychange',play);addEventListener('touchend',play,{passive:true});play()}
+</script>
+<script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
+<script src="refresh.js"></script>
+<script src="offline.js"></script>
+</body></html>

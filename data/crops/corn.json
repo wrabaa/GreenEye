@@ -1,0 +1,19 @@
+{
+"en":"Corn",
+"ar":"ذرة",
+"say":"Grow it in a block.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":3},[["How deep","2.5 cm","UCO"],["When","After the last frost","UCO"]]],
+["sprout","Sprout",{"temp":[10,16,35,41],"s":"OR"},[["Best soil","16-35 °C","OR"]]],
+["move","Space",{"space":[20,70]},[["Between plants, Utah","18-23 cm","UCO"],["Between rows","60-75 cm","UCO"],["Plant in","3 rows or more","UCO"]]],
+["grow","Grow",{},[["Sun","Full","UCO"],["Water","Keep the soil moist","UCO"],["Water matters most","When tassels and silks show","UCO"],["pH and EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Empty ear tips","Heat, crowding or poor pollination. Plant in 3 rows or more."]],"s":"UCO"},[["Also watch","Aphids, earworms, cutworms","UCO"]]],
+["pick","Harvest",{},[["After the silk shows","17-24 days","UCO"],["Silks","Dry and brown","UCO"],["Kernels","Give milky juice","UCO"]]],
+["eat","Eat and keep",{},[["Best","Eat at once","UCO"],["Keeps","A few days in the fridge","UCO"]]]
+]
+}

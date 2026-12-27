@@ -1,0 +1,13 @@
+{
+"crop":"chard",
+"en":"Green chard",
+"ar":"سلق أخضر",
+"say":"Smooth green leaves to cut.",
+"facts":[["Sprouts","7-14 days","UCD"],["Ready","60 days","S","Booklet."],["Space","15-30 cm","UCD,S"]],
+"cal":[["Sow outside",3,9,"#8EB69B","S"],["Harvest",5,11,"#E9B44C","S","Counted: 60 days after sowing"]],
+"life":[["Sprout",7,"#DAF1DE"],["Growing",53,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","60","S"],["Maryland","50-70 days","MDC"],["Where","Majama Agri",""]]]
+}
+}

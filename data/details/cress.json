@@ -1,0 +1,18 @@
+{
+"en":"Cress",
+"ar":"رشاد",
+"say":"Tiny peppery leaves, very fast.",
+"facts":[["Ready","20 days","S","Booklet."],["Space","20-30 cm","UGC"],["Depth","0.6-1 cm","S,UGC"]],
+"cal":[["Sow in a tray",2,10,"#DAF1DE","S"],["Sow outside",3,9,"#8EB69B","S"],["Harvest",4,10,"#E9B44C","S","Counted: sowing months plus about 20 days"]],
+"life":[["Growing",20,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[20,"Ready, about day 20"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","600","S"],["Booklet","20 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6 cm","UGC"],["Outside","Mar - Sep","S"],["In a tray","Feb - Oct","S"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[20,30]},[["Thin to, Utah","20-30 cm","UGC"],["Between rows, Utah","8-10 cm","UGC"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.2,2.4,"Hydro Experts"]]]],"s":"HE"},[["Water","Keep the soil very moist","UGC"],["If dry","The harvest drops a lot","UGC"]],"Hydro Experts gives these for mustard and cress.","HE"],
+["pick","Harvest",{},[["Start","2-3 weeks after it comes up, leaves about 5 cm","UGC"],["Again","Take old leaves, leave the young","UGC"]]],
+["eat","Eat and keep",{},[["Keeps","No source yet",""]]]
+]
+}

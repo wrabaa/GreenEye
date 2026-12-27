@@ -1,0 +1,13 @@
+{
+"crop":"watermelon",
+"en":"Striped watermelon",
+"ar":"بطيخ",
+"say":"Round, striped and red inside.",
+"facts":[["Ready","85 days","T-crimson,T-klondike","Each seed has its own number: see The bag","days in all"],["Sun","Full","UWA"],["Space","150 cm","S"]],
+"cal":[["Sow outside",4,5,"#8EB69B","S"],["Harvest",6,8,"#E9B44C","S,T-crimson,T-klondike","Counted: 85 days in all"]],
+"life":[["Growing",85,"#E9B44C"]],
+"ticks":[[0,"Seed"],[85,"Ready, about day 85"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","8-12","S"],["Crimson Sweet","85 days. Round, 10-14 kg","T-crimson"],["Klondike RS 57","85 days. Long, 10-13 kg. Late","T-klondike"],["Where","Majama Agri",""]]]
+}
+}

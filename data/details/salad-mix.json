@@ -1,0 +1,17 @@
+{
+"en":"Baby salad mix",
+"ar":"خليط أوراق السلطة",
+"say":"Many young leaves, cut together.",
+"facts":[["Ready","60 days","S","The booklet, cutting lettuce."],["Sprouts","7-14 days","MDC","Maryland, for lettuce."]],
+"cal":[["Sow in a tray",2,3,"#DAF1DE","S"],["Sow outside",2,9,"#8EB69B","S"],["Sow in a tray",10,12,"#DAF1DE","S"],["Harvest",4,11,"#E9B44C","S","Counted: 60 days after sowing outside"]],
+"life":[["Sprout",7,"#DAF1DE"],["Growing",53,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","No source yet",""],["What is in it","Majama's is a lettuce mix",""],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["Sow outside","Feb - Sep","S"],["In a tray","Feb - Mar, Oct - Dec","S"]]],
+["sprout","Sprout",{},[["Lettuce, Maryland","7-14 days","MDC"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,7.0,"Oklahoma State"],[6.0,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.2,1.8,"Oklahoma State"],[0.6,1.4,"Hydro Experts"],[1.5,1.8,"University of Florida"]]]],"s":"OK,HE,UF"},[["Water","2.5-5 cm a week","ULT"],["Feed","Nitrogen 4 weeks after planting","ULT"],["Heat","Over 27 °C it turns bitter","ULT"],["Cold","Young plants are fine at 0 °C","ULT"],["Hydro Experts, 'Fancy' lettuce","EC 0.3-0.8, pH 6.0-6.5","HE"]],"Tower numbers here are for lettuce.","OK,HE"],
+["pick","Harvest",{},[["Pick","Young, at baby leaf size","CLA"],["Tip","Fast leaves can shade slow ones","CLA"]]],
+["eat","Eat and keep",{},[["Lettuce keeps","1-2 weeks cold","ULT"]]]
+]
+}

@@ -1,0 +1,15 @@
+{
+"crop":"lettuce",
+"en":"Iceberg lettuce",
+"ar":"خس آيسبرغ",
+"say":"A tight crisp head.",
+"facts":[["Sprouts","3 days","OR","At 20 °C."],["Ready","80 days","M-lakes","Majama's seed bag guide."],["Space","20-30 cm","ULT"]],
+"cal":[["Move outside",2,4,"#4F9C8C","M-lakes"],["Sow outside",3,7,"#8EB69B","M-lakes"],["Harvest",4,10,"#E9B44C","M-lakes","Moved plants Apr - Jun, sown outside Jun - Oct"]],
+"life":[["Sprout",3,"#DAF1DE"],["Growing",77,"#E9B44C"]],
+"ticks":[[0,"Seed"],[80,"Ready, about day 80"]],
+"steps":{
+"move":["move","Move or thin",{"space":[20,30]},[["Thin at","3-4 true leaves","ULT"],["Between plants, Utah","20-30 cm","ULT"],["Between rows, Utah","30-45 cm","ULT"],["Booklet","30 x 25 cm","S"],["Majama's bag guide","30 x 25 cm","M-lakes"]]],
+"bag":["bag","The bag",{},[["Seeds in 1 gram","900","S"],["Great Lakes 118, maker","80 days. Big head, slow to flower","T-lakes"],["Booklet, head lettuce","70 days","S"],["Majama's bag guide","80 days","M-lakes"],["Where","Majama Agri",""]]],
+"sow":["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","ULT"],["Majama, move outside","Feb - Apr","M-lakes"],["Majama, straight outside","Mar - Jul","M-lakes"],["Booklet months","Mar - Oct","S"]]]
+}
+}

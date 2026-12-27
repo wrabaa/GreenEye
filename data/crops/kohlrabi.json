@@ -1,0 +1,18 @@
+{
+"en":"Kohlrabi",
+"ar":"كرنب سلقي",
+"say":"A crisp round stem.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","320","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","UKR"],["In a tray or outside","Apr - Jun","S"]]],
+["sprout","Sprout",{},[["In Maryland","5-7 days","MDC"]]],
+["move","Move or thin",{"space":[15,15]},[["Tray plants, move at","40 days","S"],["Between plants, Utah","15 cm","UKR"],["Between rows, Utah","30 cm","UKR"],["Booklet","40 x 30 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,7.0,"Farmtek (supplier)"]]],["EC, for towers",0,5,[[1.5,2.5,"Farmtek (supplier)"]]]],"s":"FT"},[["Water","2.5-5 cm a week","UKR"],["Feed","Nitrogen 3 weeks after planting","UKR"],["Heat","Best below 24 °C","UKR"],["Flowers too early","If the average is under 7 °C","UKR"]],"Only a supplier gives tower numbers for kohlrabi.","FT"],
+["pick","Harvest",{},[["Pick when","The round stem is 5-7.5 cm","UKR"]]],
+["eat","Eat and keep",{},[["Keeps","2-3 weeks at 0 °C, very damp air","UKR"]]]
+]
+}

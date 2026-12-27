@@ -1,0 +1,222 @@
+{
+"en": "Mint",
+"ar": "نعنع",
+"say": "It runs everywhere. Give it its own pot.",
+"facts": [
+[
+"Sprouts",
+"10-14 days",
+"H-jo"
+],
+[
+"Ready",
+"90 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-mint"
+],
+[
+"Space",
+"30-46 cm",
+"H-jo"
+]
+],
+"cal": [
+[
+"Sow outside",
+3,
+6,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"9000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.6
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+],
+[
+"Utah State says",
+"0.6 cm deep",
+"H-mint"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"10-14 days",
+"H-jo"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+60
+]
+},
+[
+[
+"Between plants",
+"30-46 cm",
+"H-jo"
+],
+[
+"Rows",
+"At least 60 cm",
+"H-mint"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+6.5,
+7,
+"Hydro Experts"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1,
+1.4,
+"Hydro Experts"
+]
+]
+]
+],
+"s": "HE"
+},
+[
+[
+"Water, in soil",
+"2.5-5 cm a week",
+"H-mint"
+],
+[
+"Half shade",
+"Also fine",
+"H-mint"
+],
+[
+"Height",
+"Up to 90 cm",
+"H-mint"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+]
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Leaves yellow from the edge",
+"Verticillium wilt. Remove them, change the place."
+],
+[
+"Root and leaf disease",
+"Too much water. Keep it moist, not soaked."
+]
+],
+"s": "H-mint"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Start when",
+"8-10 cm tall",
+"H-mint"
+],
+[
+"Big cut, leave",
+"2.5 cm above soil",
+"H-mint"
+],
+[
+"Big cuts a season",
+"About 3",
+"H-mint"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"In water, in the fridge",
+"About 1 week",
+"H-mint"
+],
+[
+"Dried, closed jar",
+"Up to 1 year",
+"H-mint"
+]
+]
+]
+]
+}

@@ -1,0 +1,19 @@
+{
+"en":"Kale",
+"ar":"كايل",
+"say":"A cool weather leaf.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","No source yet",""],["Where to buy","No source yet",""]]],
+["sow","Sow",{"depth":1},[["How deep, Utah","0.6-1.3 cm","UKL"]]],
+["sprout","Sprout",{},[["In Maryland","5-7 days","MDC"]]],
+["move","Move or thin",{"space":[30,45]},[["Thin at","3-4 true leaves","UKL"],["Between plants, Utah","30-45 cm","UKL"],["Between rows, Utah","60 cm","UKL"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5,6.0,"Kansas State"],[6.0,7.5,"Farmtek (supplier)"]]],["EC, for towers",0,5,[[1.0,5.0,"Iowa State study"],[1.2,2.1,"Kale study 2024"],[1.0,3.0,"Kansas State"],[1.5,2.5,"Farmtek (supplier)"]]]],"s":"KS,FT,ISU,KA"},[["Water","2.5-5 cm a week","UKL"],["Feed","Nitrogen 4 weeks after planting","UKL"],["Heat","Best at 24 °C or less. Summer heat makes it bitter","UKL"],["Cold","Fine down to -4 °C","UKL"]],"The tower numbers do not agree. All are shown.","KS,FT"],
+["bad","Problems",{"bad":[["Aphids","Small soft insects in groups."],["Cabbage worms","They eat holes in the leaves."],["Flea beetles","Small round holes."]],"s":"UKL"},[]],
+["pick","Harvest",{},[["Pick","Full size leaves, older ones first","UKL"]]],
+["eat","Eat and keep",{},[["Keeps","2-3 weeks at 0 °C, very damp air","UKL"]]]
+]
+}

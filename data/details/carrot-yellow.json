@@ -1,0 +1,13 @@
+{
+"crop":"carrot",
+"en":"Yellow carrot",
+"ar":"جزر أصفر",
+"say":"Long and golden.",
+"facts":[["Sprouts","6-7 days","OR"],["Ready","110 days","T-lobb","","days from seed"],["Sun","Full","UCA"],["Space","5-8 cm","UCA"]],
+"cal":[["Sow outside",2,9,"#8EB69B","S"],["Harvest",6,12,"#E9B44C","S,T-lobb","Counted: 110 days after sowing"]],
+"life":[["Sprout",7,"#DAF1DE"],["Growing",103,"#E9B44C"]],
+"ticks":[[0,"Seed"],[110,"Ready, about day 110"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","800","S"],["Lobbericher","110 days. 21 cm, pointed","T-lobb"],["The maker says","A carrot for animal feed","T-lobb"],["Where","Majama Agri",""]]]
+}
+}

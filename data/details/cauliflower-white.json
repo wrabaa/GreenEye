@@ -1,0 +1,14 @@
+{
+"crop":"cauliflower",
+"en":"White cauliflower",
+"ar":"قرنبيط",
+"say":"A snow white head.",
+"facts":[["Sprouts","6 days","OR"],["Ready","70 days","T-neve","Palla di Neve X, after moving it outside.","days outside"],["Space","30-46 cm","UCF"]],
+"cal":[["Sow in a tray",5,6,"#DAF1DE","S"],["Move outside",7,8,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",9,11,"#E9B44C","S,T-neve","Counted: 70 days after moving"]],
+"life":[["Sprout",6,"#DAF1DE"],["Young plant in the tray",54,"#8EB69B"],["Growing outside",70,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Day 60"],[130,"Ready, day 130"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","400","S"],["Palla di Neve X, after moving","70 days. About 1 kg, medium early","T-neve"],["Booklet, all cauliflowers","70-200 days","S"],["Majama's Napoletano Febbrarese","No source yet",""],["Where","Majama Agri",""]]],
+"pick":["pick","Harvest",{},[["Keep it white","Tie the leaves over the head when it is coin size","UCF"],["Pick when","15-30 cm across, tight and white","UCF"]]]
+}
+}

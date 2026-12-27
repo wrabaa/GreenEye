@@ -1,0 +1,19 @@
+{
+"en":"Molokhia, black",
+"ar":"ملوخية سوداء",
+"say":"A summer leaf. Cut it and it grows again.",
+"facts":[["Sprouts","7-21 days","CMO,RMO"],["Ready","28-60 days","PMO,CMO","Sources disagree."],["Space","30-60 cm","CMO,SMO"]],
+"cal":[],
+"life":[["Growing",60,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 28-60"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","No source yet",""],["Prairie View","About 28 days","PMO"],["Sellers","50-60 days","RMO,CMO"],["Where to buy","No source yet",""]]],
+["sow","Sow",{"depth":0.6},[["How deep, Prairie View","0.6-1.3 cm","PMO"],["How deep, sellers","0.5-0.6 cm","CMO,RMO"],["Seeds","Soak overnight in hot, not boiling, water","RMO"],["Soil","24-30 °C","RMO,CMO"],["When","Spring after the last frost, to autumn","PMO"]]],
+["sprout","Sprout",{},[["Rare Seeds","14-21 days","RMO"],["Seed Collection","7-14 days","CMO"]]],
+["move","Thin and space",{"space":[30,60]},[["Between plants, Seed Collection","30 cm","CMO"],["Rows","50 cm","CMO"],["City Sprouts farm","45-60 cm","SMO"]]],
+["grow","Grow",{},[["Water","5-8 cm a week","PMO"],["Heat","Best 17-28 °C","PMO"],["Bushier","Clip the tip at 15 cm","SMO"],["pH for towers","No source yet",""],["EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Leaf beetles","Holes in the leaves."],["Caterpillars","They eat the leaves."],["Spider mites","Tiny, leaves lose colour."],["Root knot worms","Lumps on the roots."]],"s":"PMO"},[]],
+["pick","Harvest",{},[["Cut","The tops, leaves with soft stem, many times","PMO"]]],
+["eat","Eat and keep",{},[["Keeps","Just over 2 weeks, bagged","SMO"]]]
+]
+}

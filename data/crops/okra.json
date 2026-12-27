@@ -1,0 +1,19 @@
+{
+"en":"Okra",
+"ar":"بامية",
+"say":"Loves heat. Pick often.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["This seed's own numbers","No source yet",""],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2},[["How deep","2 cm","CLO"],["Sowing months here","No source yet",""]],"Sow when the soil is warm."],
+["sprout","Sprout",{"temp":[16,29,35,41],"s":"UC"},[["Days to sprout","No source yet",""],["Best soil","29-35 °C","UC"]]],
+["move","Space",{"space":[23,30]},[["Between plants","23-30 cm","CLO"],["Between rows","90-180 cm","CLO"],["Soil warmer than","18 °C","CLO"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.5,6.5,"Oklahoma State"]]],["EC, for towers",0,5,[[2,2.4,"Oklahoma State"]]]],"s":"OK"},[["Sun","Full","CLO"],["Lamp light, a day","15 mol or more","MS"]],"It likes 24 to 32 °C.","CLO"],
+["bad","Problems",{"bad":[["Aphids and ants","Do not overfeed with nitrogen."],["Young pods rot","Give it sun, air and space."]],"s":"CLO"},[]],
+["pick","Harvest",{},[["First pods","60-70 days after sowing","CLO"],["Pick at","5-8 cm long","CLO"],["How often","At least every 2 days","CLO"]]],
+["eat","Eat and keep",{},[["In the fridge","Up to 7 days","CLO"],["Save your own seeds","No source yet",""]]]
+]
+}

@@ -1,0 +1,212 @@
+{
+"en": "Coriander",
+"ar": "كزبرة",
+"say": "Likes sun and dry air. Go easy on the water.",
+"facts": [
+[
+"Sprouts",
+"7-21 days",
+"H-jo,H-cor"
+],
+[
+"Ready",
+"60 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-cor"
+],
+[
+"Space",
+"5 cm",
+"H-cor"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"90",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+],
+[
+"Utah State says",
+"1.3 cm deep",
+"H-cor"
+],
+[
+"Rows",
+"50 cm apart",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-10 days",
+"H-jo"
+],
+[
+"Utah State says",
+"About 3 weeks",
+"H-cor"
+]
+]
+],
+[
+"move",
+"Thin and space",
+{
+"space": [
+5,
+38
+]
+},
+[
+[
+"For leaves, thin to",
+"5 cm",
+"H-cor"
+],
+[
+"For seed, thin to",
+"20-25 cm",
+"H-cor"
+],
+[
+"Rows",
+"At least 38 cm",
+"H-cor"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"EC, for towers",
+0,
+5,
+[
+[
+0.5,
+4,
+"Iowa State study"
+]
+]
+]
+],
+"s": "HB"
+},
+[
+[
+"Water",
+"Regular at first, then little",
+"H-cor"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"A study found the same harvest from EC 0.5 to 4.0.",
+"HB"
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Seedlings rot",
+"Do not overwater. Change the place each year."
+],
+[
+"Leafhoppers",
+"Small jumping insects. They can spread a disease."
+]
+],
+"s": "H-cor"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut leaves at",
+"10-15 cm tall",
+"H-cor"
+],
+[
+"Seeds",
+"When the heads turn brown",
+"H-cor"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Keep it",
+"Freeze or dry",
+"H-cor"
+],
+[
+"How long",
+"No source yet",
+""
+]
+]
+]
+]
+}

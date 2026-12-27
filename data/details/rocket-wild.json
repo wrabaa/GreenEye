@@ -1,0 +1,16 @@
+{
+"en":"Wild rocket",
+"ar":"روكا برية",
+"say":"Thin, deeply cut, strong taste.",
+"facts":[["Ready","90 days","S,T-selva"],["Height","20 cm","T-selva"]],
+"cal":[["Sow outside",1,12,"#8EB69B","S"],["Harvest",1,12,"#E9B44C","S","Sown any month, ready about 90 days later"]],
+"life":[["Growing",90,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","4000","S"],["Life","One year or more","T-selva"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":0.5},[["How deep","0.5 cm","S,T-selva"],["Outside","All year","S"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5,6.5,"Wild rocket study"]]],["EC, for towers",0,5,[[3.5,3.5,"Wild rocket study"]]]],"s":"BO"},[],"The study grew baby leaves and tried EC 2.5 to 4.5.","BO"],
+["eat","Eat and keep",{},[["Use it","In salads, on pizza and with cheese","T-selva"]]]
+]
+}

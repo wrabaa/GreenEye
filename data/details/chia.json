@@ -1,0 +1,105 @@
+{
+"en": "Chia",
+"ar": "شيا",
+"say": "Quick to sprout, slow to give seed.",
+"facts": [
+[
+"Sprouts",
+"1-4 days",
+"CHIA"
+],
+[
+"Ready",
+"103-136 days",
+"CHIA-in"
+],
+[
+"Space",
+"30 cm",
+"CHIA"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.3
+},
+[
+[
+"Seller says",
+"3 mm deep",
+"CHIA"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"At 20-22 °C",
+"1-4 days",
+"CHIA"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+150
+]
+},
+[
+[
+"Between plants",
+"30 cm",
+"CHIA"
+],
+[
+"Between rows",
+"150 cm",
+"CHIA"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Flowering",
+"Waits for shorter days",
+"CHIA-in"
+],
+[
+"Pot size",
+"20 litres or more",
+"CHIA"
+]
+],
+"No source yet for tower EC and pH."
+]
+]
+}

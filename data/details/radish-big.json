@@ -1,0 +1,13 @@
+{
+"crop":"radish",
+"en":"Big radish",
+"ar":"فجل كبير",
+"say":"Big, round and red.",
+"facts":[["Sprouts","4 days","OR"],["Ready","32 days","T-gigsardo","","days from seed"],["Sun","Full","URA"],["Space","3-5 cm","URA"]],
+"cal":[["Sow outside",3,10,"#8EB69B","S"],["Harvest",4,11,"#E9B44C","S,T-gigsardo","Counted: 32 days after sowing"]],
+"life":[["Sprout",4,"#DAF1DE"],["Growing",28,"#E9B44C"]],
+"ticks":[[0,"Seed"],[32,"Ready, about day 32"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","120","S"],["Sardinian giant red","32 days. Takes heat well","T-gigsardo"],["Days, booklet, radishes","20-30","S"],["Where","Majama Agri",""]]]
+}
+}

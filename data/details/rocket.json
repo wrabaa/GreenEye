@@ -1,0 +1,19 @@
+{
+"en":"Rocket",
+"ar":"روكا",
+"say":"Peppery leaves, fast to grow.",
+"facts":[["Sprouts","2-4 days","UMS"],["Ready","50 days","S,T-rucola"],["Space","23 cm","CLA"]],
+"cal":[["Sow outside",1,12,"#8EB69B","S"],["Harvest",1,12,"#E9B44C","S","Sown any month, ready about 50 days later"]],
+"life":[["Sprout",4,"#DAF1DE"],["Growing",46,"#E9B44C"]],
+"ticks":[[0,"Seed"],[50,"Ready, about day 50"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","500","S"],["Maker","50 days, 25 cm high","T-rucola"],["Clemson","45-60 days","CLA"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":0.5},[["How deep, booklet","0.5 cm","S"],["How deep, Clemson","0.6-1.3 cm","CLA"],["Outside","All year","S"]]],
+["sprout","Sprout",{},[["Maryland","2-4 days","UMS"]]],
+["move","Thin and space",{"space":[23,23]},[["For big plants","23 cm apart","CLA"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.8,5.8,"Rocket study 2021"],[6.0,7.0,"Farmtek (supplier)"]]],["EC, for towers",0,5,[[1.5,1.8,"Rocket study 2021"],[1.0,2.0,"Iowa State study"],[1.2,1.8,"Farmtek (supplier)"]]]],"s":"AR,FT,ISU"},[["Water","Keep it moist","CLA"],["Heat","Warm days make it flower","CLA"],["Frost","It does not stand frost","CLA"]],"",""],
+["bad","Problems",{"bad":[["Flea beetles","Small round holes."],["Aphids","Small soft insects in groups."],["Caterpillars","They eat the leaves."]],"s":"CLA"},[]],
+["pick","Harvest",{},[["Cut and come again","Take outer leaves, leave the middle","CLA"]]],
+["eat","Eat and keep",{},[["Keeps","One week in a bag in the fridge","CLA"]]]
+]
+}

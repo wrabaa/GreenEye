@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leafly">
+<meta name="theme-color" content="#051F20">
+<link rel="apple-touch-icon" href="images/icon-apple.png">
+<link rel="icon" type="image/png" href="images/icon.png">
+<title>Leafly</title>
+<style>
+/* Leafly colours, dark to light */
+:root{--g1:#051F20;--g2:#0B2B26;--g3:#163832;--g4:#235347;--g5:#8EB69B;--g6:#DAF1DE}
+html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-behavior:none}
+#clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
+/* The soil. The capsule stands in it: the crumbs behind and in front of the glass are cut to the capsule's place in the clip,
+   so everything here is measured in screen heights, like the clip itself. */
+#soil{position:fixed;left:50%;top:69vh;top:69.01lvh;width:60vh;width:60lvh;transform:translateX(-50%);pointer-events:none}
+/* The last part goes into the page colour, solid at the very end so no edge can show there */
+#fade{position:fixed;left:0;width:100vw;height:150px;top:calc(100vh - 150px);top:calc(100lvh - 150px);pointer-events:none;background:linear-gradient(rgba(5,31,32,0),var(--g1) calc(100% - 40px))}
+/* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
+   which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
+html.app,html.app body{height:100vh;overflow:visible}
+/* The name, under the capsule so the animation stays clear */
+@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}@font-face{font-family:Thin;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+#name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--g6);text-shadow:0 1px 10px rgba(5,31,32,.35);font-weight:400}
+#name b{opacity:.82;font:400 44px/1.02 Heavy;letter-spacing:-.5px}#name small{opacity:.6;font:300 11px/1 Thin;margin-top:7px;min-height:11px}#name span{opacity:.9;font:300 12.4px/1 Thin;letter-spacing:.2px;margin-top:5px}
+:root{--note:86vh}
+body{transition:opacity .3s}
+</style>
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
+</head>
+<body>
+<!-- Plays once (5 s), rests on the grown plant 1 s, then opens the app by itself. A tap opens it sooner. -->
+<video id="clip" src="animation/intro.mp4" poster="images/intro.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
+<img id="soil" src="images/intro-soil.webp" alt=""><div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span><small id="ver"></small></h1>
+<script>
+try{['leafly-now','leafly-plants'].forEach(k=>sessionStorage.removeItem(k))}catch{} // a new opening: new clips
+const clip=document.getElementById('clip');
+fetch('settings.js').then(r=>r.text()).then(t=>{const v=t.match(/VERSION='([\d.]+)'/);if(v)document.getElementById('ver').textContent='Version '+v[1]}).catch(()=>{});
+const INTRO=6000; // from the moment the clip starts moving
+let gone=false,timer;
+let held=false,sx=0,sy=0;
+function enter(){if(gone||held)return;gone=true;clearTimeout(timer);document.body.style.opacity=0;setTimeout(()=>location.replace('home.html'),300)}
+document.addEventListener('click',enter);
+// Counts from the first moving frame. If iPhone Low Power Mode blocks the clip, the same time counts from opening.
+timer=setTimeout(enter,INTRO+1500);
+clip.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(enter,INTRO)},{once:true});
+// Get page one ready while the clip plays
+// If the saved clip will not play as a stream, load it whole and try once more.
+clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('animation/intro.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
+</script>
+<script>
+// Pull down works here too. While his finger pulls, the intro waits.
+const still=document.createElement('div');window.pullTarget=()=>still;
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(!held&&!gone&&e.touches[0].clientY-sy>6){held=true;clearTimeout(timer)}},{passive:true});
+let looking=false;
+const go_on=ms=>{held=false;looking=false;clearTimeout(timer);timer=setTimeout(enter,ms)};
+for(const n of['touchend','touchcancel'])addEventListener(n,()=>setTimeout(()=>{if(held&&!looking)go_on(1500)},0));
+addEventListener('refreshing',()=>{looking=true;held=true;clearTimeout(timer)});
+addEventListener('refreshed',()=>go_on(1700));
+</script>
+<script src="refresh.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>

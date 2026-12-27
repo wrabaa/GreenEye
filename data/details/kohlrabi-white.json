@@ -1,0 +1,13 @@
+{
+"crop":"kohlrabi",
+"en":"Light green kohlrabi",
+"ar":"كرنب سلقي أبيض",
+"say":"Pale green ball, white inside.",
+"facts":[["Sprouts","5-7 days","MDC"],["Ready","55 days","T-krw","Wiener Witte, after moving it outside.","days outside"],["Space","15 cm","UKR"]],
+"cal":[["Sow in a tray",4,6,"#DAF1DE","S"],["Sow outside",4,6,"#8EB69B","S"],["Move outside",5,7,"#4F9C8C","S","Counted: 40 days after the tray"],["Harvest",7,10,"#E9B44C","S,T-krw","Counted: 55 days after moving"]],
+"life":[["Sprout",6,"#DAF1DE"],["Young plant in the tray",34,"#8EB69B"],["Growing outside",55,"#E9B44C"]],
+"ticks":[[0,"Seed"],[40,"Day 40"],[95,"Ready, day 95"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","320","S"],["Wiener Witte, after moving","55 days. 35 cm high","T-krw"],["Booklet, direct sown","50 days","S"],["Where","Majama Agri",""]]]
+}
+}

@@ -1,0 +1,19 @@
+{
+"en":"Artichoke",
+"ar":"أرضي شوكي",
+"say":"Big flower buds on silver leaves.",
+"facts":[["Sprouts","8-12 days","JART"],["Ready","365 days","S","Booklet."],["Space","45-90 cm","S,UART"]],
+"cal":[["Sow in a tray",3,4,"#DAF1DE","S"],["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,10,"#E9B44C","UART","Utah: late July until frost"]],
+"life":[["Growing",365,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[365,"Ready, about day 365"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","25","S"],["Booklet","365 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2},[["How deep, booklet","2 cm","S"],["How deep, Johnny's","0.6 cm","JART"],["Soil","21-26 °C","JART"],["Outside","Apr - Jun","S"],["In a tray","Mar - Apr","S"]]],
+["sprout","Sprout",{},[["Johnny's","8-12 days","JART"]]],
+["move","Thin and space",{"space":[45,90]},[["Between plants, Utah","45 cm","UART"],["Rows, Utah","60-90 cm","UART"],["Booklet","90 x 90 cm","S"]]],
+["grow","Grow",{},[["Cold","Young plants need 10 days at 7-10 °C to make buds","JART"],["Water","2.5-5 cm a week","UART"],["Mulch","5-8 cm","UART"],["pH for towers","No source yet",""],["EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Aphids","Small soft insects. They also spread viruses."],["Root rot","From too much water or stress."]],"s":"UART"},[]],
+["pick","Harvest",{},[["Buds","Full size, before the leaves open","UART"],["Cut","With 5-8 cm of stem","UART"]]],
+["eat","Eat and keep",{},[["Keeps","3-5 days in the fridge","UART"]]]
+]
+}

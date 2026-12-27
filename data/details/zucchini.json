@@ -1,0 +1,13 @@
+{
+"crop":"zucchini",
+"en":"Zucchini",
+"ar":"كوسا",
+"say":"Light green and early.",
+"facts":[["Ready","55 days","T-bolognese","","days from seed"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,9,"#8EB69B","S"],["Harvest",5,11,"#E9B44C","S,T-bolognese","Counted: 55 days from seed"]],
+"life":[["Growing",55,"#E9B44C"]],
+"ticks":[[0,"Seed"],[55,"Ready, about day 55"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","8","S"],["Bolognese","55 days. 14-15 cm. Bush","T-bolognese"],["Where","Majama Agri",""]]]
+}
+}

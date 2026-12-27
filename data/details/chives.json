@@ -1,0 +1,18 @@
+{
+"en":"Chives",
+"ar":"ثوم معمر",
+"say":"Cut it, it grows again.",
+"facts":[["Ready","120 days","S,T-cipollina","","days from seed"],["Sun","Full","UCH"],["Space","10-15 cm","UCH"]],
+"cal":[["Sow",3,4,"#8EB69B","S"],["Move or thin",5,6,"#4F9C8C","T-cipollina"],["Harvest",7,8,"#E9B44C","S,T-cipollina","Counted: 120 days after sowing"]],
+"life":[["Growing",120,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[120,"Ready, about day 120"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","500","S"],["Plant height","30 cm","T-cipollina"],["Life","Comes back year after year","UCH"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6 cm","UCH"],["In a warm tray or outside","Mar - Apr","S,T-cipollina"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[10,15]},[["Between plants, Utah","10-15 cm","UCH"],["Between plants, Minnesota","15-30 cm","MNC"],["Booklet","30 x 30 cm","S"],["Maker","30 x 20 cm","T-cipollina"],["Split the clump","Every 3-4 years, in spring","MNC"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.2,2.2,"Hydro Experts"]]]],"s":"HE"},[["Sun","6-8 hours of direct light","MNC"],["Water","2.5-4 cm a week","UCHW"],["Soil","Drains well","UCH"]],"",""],
+["pick","Harvest",{},[["First cut, early","From 60 days","UVB"],["Cut","2.5-5 cm above the soil","UCH"],["Flower stalks","Cut at soil level after flowering","MNC"]]],
+["eat","Eat and keep",{},[["Best","Fresh","UCH"],["To keep","Dry them, or chop and freeze","UCH,MNC"]]]
+]
+}

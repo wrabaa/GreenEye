@@ -1,0 +1,19 @@
+{
+"en":"Cucumber",
+"ar":"خيار",
+"say":"Fast and thirsty.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","35","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2,"dis":1},[["How deep","2 to 2.5 cm","S,UCU"],["In a tray","Jan - Mar","S"],["Outside","Mar - Jun","S"]],"It does not like to be moved: use a peat pot.","S"],
+["sprout","Sprout",{"temp":[16,16,35,41]},[["At 25 °C","4 days","OR"],["At 20 °C","6 days","OR"]]],
+["move","Move it outside",{"space":[60,70],"dis":1},[["When","4-6 weeks after sowing","UCU"],["Size","2-3 leaves","UCU"],["Soil warmer than","18 °C","UCU"],["Space, Utah","60 cm","UCU"],["Space, booklet","100 x 70 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5,5.5,"Oklahoma State"],[5.5,6,"Hydro Experts"]]],["EC, for towers",0,5,[[1.7,2,"Oklahoma State"],[1.6,2.4,"Hydro Experts"]]]],"s":"OK,HE","dis":1},[["Sun","Full","UCU"],["Water, in soil","2.5-5 cm a week","UCU"],["Food, in soil","When runners form, before flowers","UCU"],["Lamp light, a day","15 mol or more","MS"]],"Do not let it go dry.","UCU"],
+["bad","Problems",{"bad":[["Aphids","Soap water or a strong water spray."],["White powder on leaves","Mildew. Choose resistant seeds next time."],["Sick, twisted plant","Virus. Remove it and control aphids."]],"s":"UCU"},[]],
+["pick","Harvest",{},[["From flower to picking","5-7 days","UCU"],["Pick when","Young and tender, often","UCU"],["For one person","2-3 plants","UCU"]]],
+["eat","Eat and keep",{},[["Fresh","10-14 days at 13 °C","UCU"],["Keep away from","Apples, they turn it yellow","UCU"],["Save your own seeds","No source yet",""]]]
+]
+}

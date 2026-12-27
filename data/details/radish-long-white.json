@@ -1,0 +1,13 @@
+{
+"crop":"radish",
+"en":"Daikon",
+"ar":"فجل أبيض طويل",
+"say":"Long, white and crunchy.",
+"facts":[["Sprouts","4 days","OR"],["Ready","25 days","T-candela","","days from seed"],["Sun","Full","URA"],["Space","3-5 cm","URA"]],
+"cal":[["Sow outside",3,10,"#8EB69B","S"],["Harvest",4,11,"#E9B44C","S,T-candela","Counted: 25 days after sowing"]],
+"life":[["Sprout",4,"#DAF1DE"],["Growing",21,"#E9B44C"]],
+"ticks":[[0,"Seed"],[25,"Ready, about day 25"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","120","S"],["Candela di Ghiaccio","25 days. Long, white","T-candela"],["Daikon seed: its own numbers","No source yet",""],["Days, booklet, radishes","20-30","S"],["Where","Majama Agri",""]]]
+}
+}

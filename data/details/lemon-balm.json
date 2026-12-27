@@ -1,0 +1,204 @@
+{
+"en": "Lemon balm",
+"ar": "مليسة",
+"say": "Smells of lemon when you touch it.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"H-jo2"
+],
+[
+"Ready",
+"365 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-ucb"
+],
+[
+"Space",
+"30 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+7,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"2000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.5
+},
+[
+[
+"Sgaravatti says",
+"0.5 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+60
+]
+},
+[
+[
+"Johnny's says",
+"30 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"50 x 30 cm",
+"S"
+],
+[
+"California says",
+"60 cm",
+"H-ucb"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Hydro Experts"
+],
+[
+5.5,
+6.5,
+"Hydroponic.co.za"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.0,
+1.4,
+"Hydro Experts"
+],
+[
+1.0,
+1.6,
+"Hydroponic.co.za"
+]
+]
+]
+],
+"s": "HE,H-hz"
+},
+[
+[
+"Half shade",
+"Also fine",
+"H-ucb"
+],
+[
+"Water",
+"Little",
+"H-ucb"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+],
+[
+"Hydro Experts calls it",
+"Balm",
+"HE"
+]
+]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Pick",
+"Young leaves, often",
+"H-ucb"
+],
+[
+"To dry",
+"Just before it flowers",
+"H-ia"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Best",
+"Fresh",
+"H-ucb"
+]
+]
+]
+]
+}

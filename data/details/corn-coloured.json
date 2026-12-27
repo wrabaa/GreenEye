@@ -1,0 +1,16 @@
+{
+"crop":"corn",
+"en":"Coloured corn",
+"ar":"ذرة ملونة",
+"say":"Ears of many colours, to display.",
+"facts":[["Ready","No source yet",""],["Sun","Full","UCO"],["Space","30 cm","T-maisorn"]],
+"cal":[["Sow outside",4,6,"#8EB69B","T-maisorn"],["Flowers",8,10,"#E9B44C","T-maisorn"]],
+"life":[],
+"ticks":[[0,"Seed"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","10","T-maisorn"],["Mais Ornamentale","Plant 150 cm high. For borders","T-maisorn"],["Where","Majama Agri",""]]],
+"sow":["sow","Sow",{"depth":3},[["Outside","Apr - Jun","T-maisorn"],["How deep","2.5 cm","UCO"]]],
+"pick":["pick","Harvest",{},[["Leave the ears","Until fully dry on the stalk","UPC"],["Then","Cut off with the stem","UPC"]]],
+"eat":["eat","Keep",{},[["Keep the husk on","Pulled back, for show","UPC"],["Ground","Can make flour","UPC"]]]
+}
+}

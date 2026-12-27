@@ -1,0 +1,152 @@
+{
+"en": "Chamomile",
+"ar": "بابونج",
+"say": "Little daisies for a calm cup.",
+"facts": [
+[
+"Sprouts",
+"10-14 days",
+"H-jo2"
+],
+[
+"Ready",
+"90 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-jo2"
+],
+[
+"Space",
+"20 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"20000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"10-14 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+10,
+30
+]
+},
+[
+[
+"Johnny's says",
+"20 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"30 x 10 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Hyjo, seller"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+0.8,
+1.4,
+"Hyjo, seller"
+]
+]
+]
+],
+"s": "H-hyjo"
+},
+[
+[
+"Height",
+"30-60 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers come from a seller only.",
+"H-hyjo"
+]
+]
+}

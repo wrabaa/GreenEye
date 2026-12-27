@@ -1,0 +1,156 @@
+{
+"en": "Zaatar",
+"ar": "زعتر",
+"say": "Our own wild herb. Sun, and not much water.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"H-za"
+],
+[
+"Ready",
+"80-125 days",
+"H-za2,H-za3"
+],
+[
+"Sun",
+"Full",
+"H-za"
+],
+[
+"Space",
+"15-20 cm",
+"H-za"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"No source yet",
+""
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"On top, do not cover",
+"H-za"
+],
+[
+"Indoors",
+"6-8 weeks before last frost",
+"H-za"
+],
+[
+"Soil",
+"18-21 °C",
+"H-za"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Sellers say",
+"7-14 days",
+"H-za"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+20
+]
+},
+[
+[
+"Between plants",
+"15-20 cm",
+"H-za"
+],
+[
+"When",
+"After the last frost",
+"H-za"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Soil",
+"Dry to medium, drains well",
+"H-za"
+],
+[
+"Height",
+"Up to 60 cm",
+"H-za"
+],
+[
+"EC and pH, for towers",
+"No source yet",
+""
+]
+]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Start when",
+"About 15 cm tall",
+"H-za"
+],
+[
+"For drying, cut",
+"When it starts to flower",
+"H-za"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Dry it",
+"Hang, away from sun",
+"H-za"
+]
+]
+]
+]
+}

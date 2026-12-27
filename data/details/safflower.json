@@ -1,0 +1,117 @@
+{
+"en": "Safflower",
+"ar": "عصفر",
+"say": "Orange thistle flowers, the poor man's saffron.",
+"facts": [
+[
+"Sprouts",
+"10-14 days",
+"SF-jo"
+],
+[
+"Ready",
+"90-120 days",
+"SF-bc"
+],
+[
+"Sun",
+"Full",
+"SF-bc"
+],
+[
+"Space",
+"15-25 cm",
+"SF-bc"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.6
+},
+[
+[
+"Cover",
+"Lightly",
+"SF-jo"
+],
+[
+"Seller says",
+"6 mm deep",
+"SF-bc"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"At 20-22 °C",
+"10-14 days",
+"SF-jo"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+25
+]
+},
+[
+[
+"Between plants",
+"15-25 cm",
+"SF-bc"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Best way",
+"Sow it where it stays",
+"SF-jo"
+]
+],
+"No source yet for tower EC and pH."
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Flowers",
+"Use fresh or dried",
+"SF-jo"
+]
+]
+]
+]
+}

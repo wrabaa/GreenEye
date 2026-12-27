@@ -1,0 +1,16 @@
+{
+"crop":"lettuce",
+"en":"Green Salad Bowl lettuce",
+"ar":"خس سالاد بول أخضر",
+"say":"Wavy oak leaves.",
+"facts":[["Sprouts","3 days","OR","At 20 °C."],["Ready","60 days","M-sbowl","Majama's seed bag guide."],["Space","20-30 cm","ULT"]],
+"cal":[["Sow in a tray",1,2,"#DAF1DE","M-sbowl"],["Move outside",2,3,"#4F9C8C","M-sbowl"],["Sow outside",4,6,"#8EB69B","M-sbowl"],["Harvest",5,10,"#E9B44C","M-sbowl","Tray plants May - Jul, sown outside Jul - Oct"]],
+"life":[["Sprout",3,"#DAF1DE"],["Growing",57,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Ready, about day 60"]],
+"steps":{
+"move":["move","Move or thin",{"space":[20,30]},[["Thin at","3-4 true leaves","ULT"],["Between plants, Utah","20-30 cm","ULT"],["Between rows, Utah","30-45 cm","ULT"],["Booklet","30 x 25 cm","S"],["Majama's bag guide","30 x 25 cm","M-sbowl"]]],
+"bag":["bag","The bag",{},[["Seeds in 1 gram","900","S"],["Salad Bowl, maker","60 days. Very slow to flower","T-sbowl"],["Majama's bag guide","60 days","M-sbowl"],["Where","Majama Agri",""]]],
+"sow":["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","ULT"],["Majama, in a tray","Jan - Feb","M-sbowl"],["Majama, move outside","Feb - Mar","M-sbowl"],["Majama, straight outside","Apr - Jun","M-sbowl"],["Booklet, cutting lettuce","Feb - Sep outside","S"]]],
+"grow":["grow","Grow",{"range":[["pH",5,7.5,[[6.0,7.0,"Oklahoma State"],[6.0,6.5,"Hydro Experts"]]],["EC, for towers",0,5,[[1.2,1.8,"Oklahoma State"],[0.6,1.4,"Hydro Experts"],[1.5,1.8,"University of Florida"]]]],"s":"OK,HE,UF"},[["Water","2.5-5 cm a week","ULT"],["Feed","Nitrogen 4 weeks after planting","ULT"],["Heat","Over 27 °C it turns bitter","ULT"],["Cold","Young plants are fine at 0 °C","ULT"],["Hydro Experts, 'Fancy' lettuce","EC 0.3-0.8, pH 6.0-6.5","HE"]],"Hydro Experts gives head and 'Fancy' lettuce apart. Both are shown.","HE"]
+}
+}

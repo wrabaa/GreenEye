@@ -1,0 +1,13 @@
+{
+"crop":"beetroot",
+"en":"Beetroot",
+"ar":"شمندر",
+"say":"Dark, sweet and earthy.",
+"facts":[["Sprouts","6 days","OR"],["Ready","50 days","S","","days from seed"],["Sun","Full","UBE"],["Space","8-10 cm","UBE"]],
+"cal":[["Sow outside",2,9,"#8EB69B","S"],["Harvest",4,11,"#E9B44C","S","Counted: 50 days after sowing"]],
+"life":[["Sprout",6,"#DAF1DE"],["Growing",44,"#E9B44C"]],
+"ticks":[[0,"Seed"],[50,"Ready, about day 50"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","60","S"],["Days, booklet","50","S"],["Days, Utah","60-80","UBE"],["Where","Majama Agri",""]]]
+}
+}

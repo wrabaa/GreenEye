@@ -1,0 +1,19 @@
+{
+"en":"Belgian endive",
+"ar":"هندباء بلجيكية",
+"say":"A white shoot grown in the dark.",
+"facts":[["Roots","110-130 days","JBE"],["Head","21-29 days","JBE","In the dark."],["Space","5-23 cm","JBE,UCBE,UCHI"]],
+"cal":[["Move outside",5,7,"#4F9C8C","UCBE","Young plants, California"],["Harvest",11,11,"#E9B44C","UCBE","Dig the roots, California"]],
+"life":[["Growing",110,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[110,"Ready, about day 110-130 (roots)"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","No source yet",""],["Roots ready","110-130 days","JBE"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":0.6},[["How deep, Johnny's","0.6-1.3 cm","JBE"],["How deep, Utah","0.6 cm","UCHI"],["Soil","About 10 °C for Johnny's, 18-21 °C for Utah","JBE,UCHI"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[5,23]},[["California","10-15 cm","UCBE"],["Utah","23 cm, rows 50 cm","UCHI"],["Johnny's","5-8 cm","JBE"]]],
+["grow","Grow",{},[["Step 1","Grow the root in soil all summer","UCBE"],["Step 2","Cut the leaves, plant the root in the dark","UCBE"],["Water","2.5-5 cm a week","UCHI"],["pH for towers","No source yet",""],["EC, for towers","No source yet",""]],"",""],
+["bad","Problems",{"bad":[["Root rot","It can come while the white head grows."],["Aphids","Small soft insects. They also spread viruses."],["Caterpillars","They eat the leaves."]],"s":"UCHI"},[]],
+["pick","Harvest",{},[["Dig the roots","Before the first frost","UCHI"],["White head","21-29 days in the dark","JBE"],["Utah","3-5 weeks in the dark","UCHI"]]],
+["eat","Eat and keep",{},[["Keeps","2-4 weeks near 0 °C, moist","UCHI"]]]
+]
+}

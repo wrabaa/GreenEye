@@ -1,0 +1,13 @@
+{
+"crop":"cauliflower",
+"en":"Romanesco",
+"ar":"قرنبيط رومانسكو",
+"say":"Green spirals, like little towers.",
+"facts":[["Sprouts","6 days","OR"],["Ready","120 days","T-roman","Romanesco Natalino, after moving it outside.","days outside"],["Space","30-46 cm","UCF"]],
+"cal":[["Sow in a tray",5,6,"#DAF1DE","S"],["Move outside",7,8,"#4F9C8C","S","Counted: 60 days after the tray"],["Harvest",10,12,"#E9B44C","S,T-roman","Counted: 120 days after moving"]],
+"life":[["Sprout",6,"#DAF1DE"],["Young plant in the tray",54,"#8EB69B"],["Growing outside",120,"#E9B44C"]],
+"ticks":[[0,"Seed"],[60,"Day 60"],[180,"Ready, day 180"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","400","S"],["Romanesco Natalino, after moving","120 days. About 1.6 kg, medium early","T-roman"],["Booklet, all cauliflowers","70-200 days","S"],["Where","Majama Agri",""]]]
+}
+}

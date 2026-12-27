@@ -1,0 +1,50 @@
+/* One card look, in all the app (27 Dec): a very fine line, both fade from the middle down, a little 3D. */
+.card,.glass:not(#back),.tw,.strip a,#nu .goal div,#nu #nuDone,.logadd,.lc .out div,.lc .lcdone,#prefs button[data-do]{position:relative;border:0;background:radial-gradient(120% 75% at 16% 0%,rgba(190,232,204,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.058) 48%,rgba(255,255,255,.008));box-shadow:0 18px 22px -20px rgba(0,6,4,.95)}
+.card::before,.glass:not(#back)::before,.tw::before,.strip a::before,#nu .goal div::before,#nu #nuDone::before,.logadd::before,.lc .out div::before,.lc .lcdone::before,#prefs button[data-do]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(226,240,228,.3),inset 0 1px 0 rgba(255,255,255,.3),inset 0 10px 14px -12px rgba(235,250,238,.45);-webkit-mask:linear-gradient(#000 45%,rgba(0,0,0,.12));mask:linear-gradient(#000 45%,rgba(0,0,0,.12))}
+/* The bottom of the page: the last 2 cm fade into the dark, so nothing shows over the menu (27 Dec). */
+body:has(#menu)::after{content:"";position:fixed;z-index:2;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + 124px);pointer-events:none;background:linear-gradient(rgba(5,31,32,0),rgba(5,31,32,.92) 40%,#051F20 62%)}
+body #menu{z-index:4}body #say{z-index:5}
+.logadd{display:block;width:100%;min-height:48px;margin:0 0 4px;border-radius:24px;font:inherit;color:inherit}
+/* The menu stays in its place: full height in the app, and out of the way while the keyboard is open (it used to ride up). */
+html.app,html.app body{height:100vh}
+body:has(input:is([type=text],[type=search],[type=number],:not([type])):focus) #menu{visibility:hidden}
+/* Lamp cards: every box the same height, numbers and the date in the middle, on one line (27 Dec). */
+.pw .grid{align-items:end}
+.pw .grid input{-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;height:48px;line-height:48px;padding:0 6px;text-align:center;font-size:16px}
+.pw .grid input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}
+.pw .grid input::-webkit-calendar-picker-indicator{display:none}
+.pw .grid.three{grid-template-columns:1.5fr 1fr 1fr}
+.pw .row b{font-variant-numeric:tabular-nums;text-align:right}
+.pw .grid select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;height:48px;margin-top:4px;padding:0 6px;border:0;border-radius:12px;background:rgba(2,14,14,.45);color:inherit;font:inherit;font-size:16px;text-align:center;text-align-last:center}
+/* Harvest diary: the grams end on one line (27 Dec). */
+.row.pk{display:grid;grid-template-columns:1fr auto 40px}.row.pk b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.row.pk .btn{min-width:40px;padding:0}
+/* Tank size on a tower: 20 L, 30 L or type it (27 Dec). */
+.row.tank{justify-content:stretch;gap:8px}.row.tank .btn{flex:1;min-height:48px;border-radius:24px}.row.tank .btn.on{background:var(--g6);color:var(--g1)}
+.row.tank input{flex:1;width:0;min-width:0;height:48px;border:0;border-radius:24px;text-align:center;font:inherit;font-size:18px;color:inherit;background:rgba(2,14,14,.6);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);-webkit-appearance:none;appearance:textfield}
+
+/* ONE SOUL (27 Dec): every button, every box to type in and every card in the app look the same.
+   Change them here only. "html body" makes these win over the pages' own styles. */
+/* one button */
+html body :is(.btn,.wide,.wide.ghost,.logadd,#nu .seg button,#nu .seg a,#nu #nuDone,.row.tank .btn,.lc .lcdone,#kind button,#bar #sort,#bar #view button,#where button,#src button){position:relative;border:0;border-radius:24px;min-height:46px;color:var(--g6,#DAF1DE);background:radial-gradient(120% 75% at 16% 0%,rgba(190,232,204,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.058) 48%,rgba(255,255,255,.008));box-shadow:0 18px 22px -20px rgba(0,6,4,.95)}
+html body :is(.btn,.wide,.logadd,#nu .seg button,#nu .seg a,#nu #nuDone,.row.tank .btn,.lc .lcdone,#kind button,#bar #sort,#bar #view button,#where button,#src button)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(226,240,228,.3),inset 0 1px 0 rgba(255,255,255,.3),inset 0 10px 14px -12px rgba(235,250,238,.45);-webkit-mask:linear-gradient(#000 45%,rgba(0,0,0,.12));mask:linear-gradient(#000 45%,rgba(0,0,0,.12));transform:none;background:none;height:auto;width:auto;opacity:1}
+html body .wide.late{color:#F0917A}
+/* chosen: pale mint, everywhere */
+html body :is(#nu .seg [aria-pressed=true],#nu .seg input.on,.row.tank .btn.on,#kind button[aria-pressed=true],#bar #view button[aria-pressed=true],#where button.yes){background:#DAF1DE;color:#051F20}
+html body #kind{gap:10px}html body #kind button{min-width:110px}html body #kind button::after{display:none}
+html body #bar #view{box-shadow:none;gap:6px}html body #bar #view button{margin:0;min-height:42px;height:42px}html body #bar #sort{height:42px;padding:0 16px!important}
+/* one box to type or choose in: sunk into its card */
+html body :is(.grid input,.grid select,.pw .grid input,.pw .grid select,.two input,.row.tank input,dialog input,#where input,#nu .seg input:not(.on)){border:0;border-radius:16px;min-height:48px;text-align:center;color:var(--g6,#DAF1DE);background:linear-gradient(rgba(0,4,4,.78),rgba(0,12,12,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.7),inset 0 -1px 1px rgba(218,241,222,.2),0 1px 0 rgba(218,241,222,.16)}
+/* one card: the same round corners */
+html body :is(.box,.card,.tw,.wheel,.step,.lc,#list .plant,#found button,#towersPick button){border-radius:24px}
+/* list rows that open something are cards too: the Plants list, and the two choosing sheets */
+html body :is(#list .plant,#found button,#towersPick button){position:relative;border:0;background:radial-gradient(120% 75% at 16% 0%,rgba(190,232,204,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.058) 48%,rgba(255,255,255,.008));box-shadow:0 18px 22px -20px rgba(0,6,4,.95)}
+html body :is(#list .plant,#found button,#towersPick button)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(226,240,228,.3),inset 0 1px 0 rgba(255,255,255,.3);-webkit-mask:linear-gradient(#000 45%,rgba(0,0,0,.12));mask:linear-gradient(#000 45%,rgba(0,0,0,.12))}
+html body #list .plant{margin:0 0 10px;padding:6px 14px 6px 4px}html body #list .plant:has(img){margin-bottom:10px;min-height:122px}
+html body #found button{margin-bottom:8px;padding:4px 10px}html body #towersPick button{margin-bottom:8px;padding:0 18px}
+/* one sheet and one pop-up */
+html body dialog:is(#prefs,#sheet,#pick,#move,#where,:not([class]):not([id])){background:#0B2A2B}
+/* one small round button to take something away */
+html body :is([data-del],[data-unpick]){position:relative;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(rgba(0,6,5,.5),rgba(0,14,12,.25));box-shadow:inset 0 0 0 1px rgba(226,240,228,.3),inset 0 -5px 10px -5px rgba(235,250,238,.4)}
+html body [data-unpick]::before{display:none}
+html body #list .plant{padding:6px 14px 6px 8px}html body #list .pic img{width:88px;height:100px}
+html body #found{padding-top:10px;height:calc(100% - 56px)}

@@ -1,0 +1,208 @@
+{
+"en": "Thyme",
+"ar": "زعتر التايم",
+"say": "Tough little bush. It likes it dry and sunny.",
+"facts": [
+[
+"Sprouts",
+"14-21 days",
+"H-jo"
+],
+[
+"Ready",
+"365 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-thy"
+],
+[
+"Space",
+"15-20 cm",
+"H-jo"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+3,
+4,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"5000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.5
+},
+[
+[
+"Sgaravatti says",
+"0.5 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"14-21 days",
+"H-jo"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+35
+]
+},
+[
+[
+"Johnny's says",
+"15-20 cm",
+"H-jo"
+],
+[
+"Sgaravatti says",
+"35 x 30 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+7,
+"Hydro Experts"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.2,
+1.6,
+"Hydro Experts"
+],
+[
+0.8,
+1.6,
+"Hydroponic.co.za"
+]
+]
+]
+],
+"s": "HE,H-hz"
+},
+[
+[
+"Height",
+"30 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+]
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Roots rot",
+"Soil too wet. Let it dry and drain."
+],
+[
+"Spider mites",
+"In hot, dry weather."
+],
+[
+"Aphids",
+"Now and then."
+]
+],
+"s": "H-thy"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut stems",
+"Just before flowering",
+"H-thy"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Dried, closed jar",
+"Many months",
+"H-thy"
+]
+]
+]
+]
+}

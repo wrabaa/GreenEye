@@ -1,0 +1,13 @@
+{
+"crop":"pepper",
+"en":"Cayenne",
+"ar":"فلفل كايين",
+"say":"Thin, red and hot. Fresh or dried.",
+"facts":[["Sprouts","8-12 days","OR"],["Ready","75 days","T-cayenna","Counted after moving it outside.","days outside"],["Sun","Full","UP"],["Space","50 cm","S,UP"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",4,6,"#4F9C8C","S","Counted: 90 days after the tray"],["Harvest",6,8,"#E9B44C","S,T-cayenna","Counted: 75 days after moving"]],
+"life":[["Sprout",12,"#DAF1DE"],["Young plant in the tray",78,"#8EB69B"],["Growing outside",75,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Day 90"],[165,"Ready, day 165"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","150","T-cayenna"],["Cayenna","75 days. 14x1.7 cm, fresh and dried","T-cayenna"],["Where","Majama Agri",""]]]
+}
+}

@@ -1,0 +1,13 @@
+{
+"crop":"pepper",
+"en":"Yellow bull's horn",
+"ar":"فليفلة قرن الثور صفرا",
+"say":"A long yellow horn, and an early one.",
+"facts":[["Sprouts","8-12 days","OR"],["Ready","70 days","T-toro-g","Counted after moving it outside.","days outside"],["Sun","Full","UP"],["Space","50 cm","S,UP"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Move outside",4,6,"#4F9C8C","S","Counted: 90 days after the tray"],["Harvest",6,8,"#E9B44C","S,T-toro-g","Counted: 70 days after moving"]],
+"life":[["Sprout",12,"#DAF1DE"],["Young plant in the tray",78,"#8EB69B"],["Growing outside",70,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Day 90"],[160,"Ready, day 160"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","150","T-toro-g"],["Corno di Toro Giallo","70 days. 20x5 cm, long cone. Early","T-toro-g"],["Where","Majama Agri",""]]]
+}
+}

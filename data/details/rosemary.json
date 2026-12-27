@@ -1,0 +1,193 @@
+{
+"en": "Rosemary",
+"ar": "إكليل الجبل",
+"say": "Slow at first, then it stays for years.",
+"facts": [
+[
+"Sprouts",
+"14-21 days",
+"H-jo2"
+],
+[
+"Ready",
+"365 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-oks"
+],
+[
+"Space",
+"20-60 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+4,
+5,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"900",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"14-21 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+85
+]
+},
+[
+[
+"Johnny's says",
+"20-60 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"75 x 85 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.0,
+"Hydroponic.co.za"
+],
+[
+5.5,
+6.0,
+"Hyjo, seller"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.0,
+1.6,
+"Hydroponic.co.za"
+],
+[
+1.0,
+1.6,
+"Hyjo, seller"
+]
+]
+]
+],
+"s": "H-hz,H-hyjo"
+},
+[
+[
+"Height",
+"150 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers come from sellers only.",
+"H-hz"
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut back",
+"Early spring, for new shoots",
+"H-oks"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Keep it longer",
+"Dry it on the stems",
+"H-mo"
+]
+]
+]
+]
+}

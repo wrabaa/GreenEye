@@ -1,0 +1,19 @@
+{
+"en":"Broccoli",
+"ar":"بروكولي",
+"say":"One big head, then side shoots.",
+"facts":[["Sprouts","5 days","MDC"],["Ready","80 days","T-bro","Ramoso Calabrese, after moving it outside.","days outside"],["Space","30-46 cm","UBR"]],
+"cal":[["Sow in a tray",5,6,"#DAF1DE","S"],["Move outside",6,8,"#4F9C8C","S","Counted: 45 days after the tray"],["Harvest",9,11,"#E9B44C","S,T-bro","Counted: 80 days after moving"]],
+"life":[["Sprout",5,"#DAF1DE"],["Young plant in the tray",40,"#8EB69B"],["Growing outside",80,"#E9B44C"]],
+"ticks":[[0,"Seed"],[45,"Day 45"],[125,"Ready, day 125"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","320","S"],["Ramoso Calabrese, after moving","80 days. 65 cm high, many side shoots, early","T-bro"],["Booklet, all broccoli","80-110 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","UBR"],["In a tray","May - Jun","S"]]],
+["sprout","Sprout",{},[["In Maryland","5 days","MDC"]]],
+["move","Move it outside",{"space":[30,46]},[["When","45 days after sowing","S"],["Between plants, Utah","30-46 cm","UBR"],["Between rows, Utah","60-90 cm","UBR"],["Booklet","60 x 50 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,6.8,"Oklahoma State"],[6.0,6.8,"Hydro Experts"]]],["EC, for towers",0,5,[[2.8,3.5,"Oklahoma State"],[1.4,2.4,"Hydro Experts"]]]],"s":"OK,HE"},[["Water","2.5-5 cm a week, deep","UBR"],["Feed","Nitrogen 4 weeks after planting, and again after the big head","UBR"],["Heat","Best at 24 °C or less","UBR"],["Cold","Light frost to -2 °C is fine","UBR"]],"Heat and dry soil give loose, bitter heads.","UBR"],
+["bad","Problems",{"bad":[["Aphids and cabbage worms","Small soft insects, and holes in leaves."],["Small early head","Cold, too little water or food, or plants moved too big."],["Hollow stem, brown spots","Not enough boron."]],"s":"UBR"},[]],
+["pick","Harvest",{},[["Pick when","Head 15-30 cm, before flowers open","UBR"],["Cut","With 15 cm of stem","UBR"],["After that","Side shoots, 8-15 cm","UBR"]]],
+["eat","Eat and keep",{},[["Keeps","1-2 weeks at 0 °C, very damp air","UBR"]]]
+]
+}

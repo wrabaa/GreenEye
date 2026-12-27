@@ -1,0 +1,13 @@
+{
+"crop":"onion",
+"en":"Golden onion",
+"ar":"بصل ذهبي",
+"say":"Golden skin.",
+"facts":[["Sprouts","5 days","OR"],["Ready","110-120 days","S","","days from seed"],["Space","8-10 cm","UON"]],
+"cal":[["Sow in tray",1,3,"#DAF1DE","S"],["Sow outside",2,3,"#8EB69B","S"],["Harvest",6,8,"#E9B44C","S","Counted: 110-120 days after sowing"]],
+"life":[["Sprout",5,"#DAF1DE"],["Growing",115,"#E9B44C"]],
+"ticks":[[0,"Seed"],[120,"Ready, about day 120"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","330","S"],["These seeds: their own numbers","No source yet",""],["Where to buy","No source yet",""]]]
+}
+}

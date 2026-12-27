@@ -1,0 +1,201 @@
+{
+"en": "Fennel",
+"ar": "شومر",
+"say": "Sweet white bulb, feathery top. Never let it go thirsty.",
+"facts": [
+[
+"Sprouts",
+"7-10 days",
+"H-fen"
+],
+[
+"Ready",
+"60-90 days",
+"H-fen"
+],
+[
+"Sun",
+"Full",
+"H-fen"
+],
+[
+"Space",
+"20-30 cm",
+"H-fen"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+7,
+8,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+7,
+8,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"250",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.6
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+],
+[
+"Utah State says",
+"0.6 cm deep",
+"H-fen"
+],
+[
+"Soil",
+"10-24 °C",
+"H-fen"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Utah State says",
+"7-10 days",
+"H-fen"
+]
+]
+],
+[
+"move",
+"Thin and space",
+{
+"space": [
+20,
+46
+]
+},
+[
+[
+"Between seeds",
+"10-15 cm",
+"H-fen"
+],
+[
+"When bulbs start, thin to",
+"20-30 cm",
+"H-fen"
+],
+[
+"Rows",
+"46 cm apart",
+"H-fen"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+6.4,
+6.8,
+"Hydro Experts"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1,
+1.4,
+"Hydro Experts"
+]
+]
+]
+],
+"s": "HE"
+},
+[
+[
+"Water, in soil",
+"2.5-5 cm a week",
+"H-fen"
+],
+[
+"Days, Sgaravatti",
+"120",
+"S"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut the bulb",
+"Firm, under 10 cm wide",
+"H-fen"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"How long it keeps",
+"No source yet",
+""
+]
+]
+]
+]
+}

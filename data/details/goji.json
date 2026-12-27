@@ -1,0 +1,156 @@
+{
+"en": "Goji",
+"ar": "غوجي",
+"say": "A bush for patient growers: fruit in year two.",
+"facts": [
+[
+"Sprouts",
+"14-28 days",
+"GJ-sc"
+],
+[
+"First fruit",
+"Year 2",
+"GJ-usu"
+],
+[
+"Sun",
+"Full",
+"GJ-usu"
+],
+[
+"Space",
+"120-150 cm",
+"GJ-usu"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.8
+},
+[
+[
+"Seller says",
+"8 mm deep",
+"GJ-sc"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"At 20-25 °C",
+"14-28 days",
+"GJ-sc"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+120,
+150
+]
+},
+[
+[
+"All around",
+"120-150 cm",
+"GJ-usu"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Soil pH",
+"7-8",
+"GJ-usu"
+],
+[
+"Water",
+"2.5 cm a week",
+"GJ-usu"
+],
+[
+"Full crop",
+"Year 3 to 5",
+"GJ-usu"
+]
+],
+"No source yet for tower EC and pH."
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Gall mite",
+"The main pest in Utah."
+],
+[
+"Powdery mildew",
+"Prune to let air in."
+],
+[
+"Black fruit ends",
+"Uneven watering."
+]
+],
+"s": "GJ-usu"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Pick",
+"At full colour, about 35 days after flower",
+"GJ-usu"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"In the fridge",
+"About 2 weeks",
+"GJ-usu"
+]
+]
+]
+]
+}

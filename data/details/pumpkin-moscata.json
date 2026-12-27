@@ -1,0 +1,13 @@
+{
+"crop":"pumpkin",
+"en":"Provence pumpkin",
+"ar":"لقطين عسلي",
+"say":"Flat, ribbed and golden brown.",
+"facts":[["Ready","100 days","T-moscata","","days after sprouting"],["Sun","Full","USQ"],["Space","60 cm","USQ"]],
+"cal":[["Sow outside",4,6,"#8EB69B","S"],["Harvest",7,9,"#E9B44C","S,T-moscata","Counted: 100 days after sprouting"]],
+"life":[["Growing",100,"#E9B44C"]],
+"ticks":[[0,"Seed"],[100,"Ready, about day 100"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","5","S"],["Moscata di Provenza","100 days. 35x15 cm, 5-7 kg","T-moscata"],["Where","Majama Agri",""]]]
+}
+}

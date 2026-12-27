@@ -1,0 +1,13 @@
+{
+"crop":"cabbage",
+"en":"White cabbage",
+"ar":"ملفوف",
+"say":"Firm, round, light green.",
+"facts":[["Sprouts","6 days","OR"],["Ready","60-65 days","T-copen","Copenhagen Market 2, after moving it outside.","days outside"],["Space","30-46 cm","UCB"]],
+"cal":[["Sow in a tray",3,6,"#DAF1DE","S"],["Move outside",4,7,"#4F9C8C","S","Counted: 30 days after the tray"],["Harvest",6,10,"#E9B44C","S,T-copen","Counted: 60-65 days after moving"]],
+"life":[["Sprout",6,"#DAF1DE"],["Young plant in the tray",24,"#8EB69B"],["Growing outside",65,"#E9B44C"]],
+"ticks":[[0,"Seed"],[30,"Day 30"],[95,"Ready, day 95"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","320","S"],["Copenhagen Market 2, after moving","60-65 days. 2-2.5 kg, round, early","T-copen"],["Booklet, all cabbages","70-100 days","S"],["Langedijker Dauer, its days","No source yet",""],["Where","Majama Agri",""]]]
+}
+}

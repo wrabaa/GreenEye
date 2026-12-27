@@ -1,0 +1,19 @@
+{
+"en":"Corn salad",
+"ar":"خس النعجة",
+"say":"Soft round leaves for cool weather.",
+"facts":[["Sprouts","10-14 days","JMA"],["Ready","80 days","S","Booklet. Utah: young leaves 2-3 weeks after it comes up."],["Space","8-10 cm","ULL"]],
+"cal":[["Sow outside",7,10,"#8EB69B","S"],["Harvest",10,12,"#E9B44C","S","Counted: sowing months plus about 80 days"],["Harvest",1,1,"#E9B44C","S","Counted: sowing months plus about 80 days"]],
+"life":[["Growing",80,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[80,"Ready, about day 80"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","600","S"],["Booklet","80 days","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6 cm","ULL"],["Soil","5-20 °C. Above 21 °C seeds sleep","ULL"]]],
+["sprout","Sprout",{},[["Johnny's","10-14 days","JMA"]]],
+["move","Thin and space",{"space":[8,10]},[["Between plants, Utah","8-10 cm","ULL"],["Between rows, Utah","30 cm","ULL"],["Rows, booklet","20 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5,6.5,"Corn salad study"]]],["EC, for towers",0,5,[[1.9,1.9,"Corn salad study"]]]],"s":"CSS"},[["Water","2.5-5 cm a week","ULL"],["Heat","Best below 24 °C. Summer makes it flower","ULL"]],"One study held these numbers. It did not test which is best.","CSS"],
+["bad","Problems",{"bad":[["Aphids","Small soft insects in groups."],["Flea beetles","Small round holes."],["Slugs","Eaten leaves at night."]],"s":"ULL"},[]],
+["pick","Harvest",{},[["Leaves","Cut at about 10 cm long","ULL"],["Whole plant","At 5-8 cm high","ULL"]]],
+["eat","Eat and keep",{},[["Keeps","5-7 days in the fridge","ULL"]]]
+]
+}

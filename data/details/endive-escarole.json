@@ -1,0 +1,18 @@
+{
+"en":"Escarole",
+"ar":"هندباء عريضة الأوراق",
+"say":"Wide leaves, a little bitter.",
+"facts":[["Ready","90 days","S","Booklet."],["Space","23-30 cm","AKE"],["Depth","0.6-1 cm","S,AKE"]],
+"cal":[["Sow in a tray",6,7,"#DAF1DE","S"],["Sow outside",4,8,"#8EB69B","S"],["Harvest",7,11,"#E9B44C","S","Counted: sowing months plus about 90 days"]],
+"life":[["Growing",90,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","600","S"],["Booklet","90 days","S"],["Full Heart, Arkansas","85 days","AKE"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Arkansas","0.6 cm","AKE"],["Outside","Apr - Aug","S"],["In a tray","Jun - Jul","S"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[23,30]},[["Thin to, Arkansas","23-30 cm","AKE"],["Between rows, Arkansas","45-60 cm","AKE"],["Booklet","30 x 20 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.5,6.0,"Hydro Experts"]]],["EC, for towers",0,5,[[0.8,1.5,"Hydro Experts"],[1.6,2.9,"Endive study"]]]],"s":"HE,ENS"},[["Water","Keep it evenly moist","AKE"],["Heat","It does not like heat","AKE"],["Less bitter","Tie the outer leaves up, dry, for 2-3 weeks","AKE"]],"The tower numbers do not agree. Both are shown.","HE,ENS"],
+["pick","Harvest",{},[["Cut","At the ground, drop the tough outer leaves","AKE"]]],
+["eat","Eat and keep",{},[["Keeps","Washed, drained, in a bag in the fridge","AKE"]]]
+]
+}

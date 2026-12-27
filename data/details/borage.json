@@ -1,0 +1,135 @@
+{
+"en": "Borage",
+"ar": "لسان الثور",
+"say": "Blue star flowers that bees love.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"H-jo2"
+],
+[
+"Ready",
+"70 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-jo2"
+],
+[
+"Space",
+"30 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+3,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"65",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+30
+]
+},
+[
+[
+"Johnny's says",
+"30 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"30 x 5 cm",
+"S"
+],
+[
+"Maker's page",
+"30 x 20 cm",
+"T"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"50 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"No source yet for tower EC and pH."
+]
+]
+}

@@ -1,0 +1,142 @@
+{
+"en": "Cape gooseberry",
+"ar": "حرنكش",
+"say": "Sweet orange berries in paper lanterns.",
+"facts": [
+[
+"Sprouts",
+"14-21 days",
+"CG-sare"
+],
+[
+"Space",
+"120-150 cm",
+"CG-sare"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.3
+},
+[
+[
+"Cover",
+"Barely",
+"CG-sare"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Rutgers says",
+"14-21 days",
+"CG-sare"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+120,
+150
+]
+},
+[
+[
+"Between plants",
+"120-150 cm",
+"CG-sare"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"150-180 cm",
+"CG-sare"
+],
+[
+"Feed study",
+"EC 1 to 3 gave the same fruit weight",
+"CG-ec"
+]
+],
+"No source yet for tower EC and pH."
+],
+[
+"bad",
+"Problems",
+{
+"bad": [
+[
+"Potato beetle, hornworm",
+"Pick them off by hand."
+],
+[
+"Mould on fruit",
+"Never pick it wet."
+]
+],
+"s": "CG-sare"
+},
+[]
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Ripe",
+"Golden fruit, husk turns papery",
+"CG-sare"
+],
+[
+"Green fruit",
+"Will not ripen later",
+"CG-sare"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Dry, in its husk",
+"Up to 3 months",
+"CG-sare"
+]
+]
+]
+]
+}

@@ -1,0 +1,15 @@
+{
+"en":"Licorice",
+"ar":"عرق السوس",
+"say":"A plant for patient people.",
+"facts":[["Sprouts","No source yet",""],["Ready","No source yet",""],["Sun","Full","WCL"],["Space","1 m","WCL"]],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep","0.5 cm","WCL"]]],
+["move","Space",{"space":[100,100]},[["Between plants","1 m, it spreads","WCL"]]],
+["grow","Grow",{},[["pH and EC, for towers","No source yet",""]],"",""]
+]
+}

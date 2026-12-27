@@ -1,0 +1,14 @@
+{
+"crop":"cucumber",
+"en":"Green mekti",
+"ar":"مقتي أخضر",
+"say":"Long and dark green.",
+"facts":[["Sprouts","4-6 days","OR"],["Ready","65 days","T-barese","Counted from sowing.","days from seed"],["Sun","Full","UCU"],["Space","60 cm","UCU"]],
+"cal":[["Sow in a tray",1,3,"#DAF1DE","S"],["Sow outside",3,6,"#8EB69B","S"],["Harvest",5,8,"#E9B44C","S,T-barese","Counted: 65 days after sowing"]],
+"life":[["Sprout",6,"#DAF1DE"],["Growing",59,"#E9B44C"]],
+"ticks":[[0,"Seed"],[65,"Ready, day 65"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","35","T-barese"],["Tortarello Barese","65 days. From seed. 40-45 cm, dark green","T-barese"],["Where","Majama Agri",""]]],
+"grow":["grow","Grow",{},[["Sun","Full","UCU"],["Water, in soil","2.5-5 cm a week","UCU"],["Food, in soil","When runners form, before flowers","UCU"],["Lamp light, a day","15 mol or more","MS"],["pH and EC, for towers","No source yet",""]],"Do not let it go dry.","UCU"]
+}
+}

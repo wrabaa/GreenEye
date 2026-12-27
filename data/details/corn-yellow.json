@@ -1,0 +1,13 @@
+{
+"crop":"corn",
+"en":"Sweet corn",
+"ar":"ذرة",
+"say":"Pick it, then cook it at once.",
+"facts":[["Ready","90 days","T-bantam","Each seed has its own number: see The bag","days"],["Sun","Full","UCO"],["Space","25 cm","T-bantam"]],
+"cal":[],
+"life":[["Growing",90,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":{
+"bag":["bag","The bag",{},[["Seeds in 1 gram","6","T-bantam"],["Golden Bantam","90 days. Ears 20 cm. Early","T-bantam"],["How deep, maker","4-5 cm","T-bantam"],["Spacing, maker","70 x 25 cm","T-bantam"],["Where","Majama Agri",""]]]
+}
+}

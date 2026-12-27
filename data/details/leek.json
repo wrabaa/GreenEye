@@ -1,0 +1,18 @@
+{
+"en":"Leek",
+"ar":"كرات",
+"say":"A thick white stem, mild taste.",
+"facts":[["Sprouts","5-7 days","MDC"],["Ready","90 days","S","","days, booklet"],["Space","8-10 cm","ULE"]],
+"cal":[["Sow in a tray",12,12,"#DAF1DE","S"],["Sow in a tray",1,1,"#DAF1DE","S"],["Sow outside",3,7,"#8EB69B","S"],["Harvest",6,10,"#E9B44C","S","Counted: 90 days after sowing outside"]],
+"life":[["Sprout",7,"#DAF1DE"],["Growing",83,"#E9B44C"]],
+"ticks":[[0,"Seed"],[90,"Ready, about day 90"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","400","S"],["De Carentan 2, after moving","75 days. Short stem, for autumn","T-carentan"],["Minnesota, most leeks","120-150 days","MNL"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","ULE"],["In a tray","Dec - Jan","S"],["Outside","Mar - Jul","S"]]],
+["sprout","Sprout",{},[["In Maryland","5-7 days","MDC"]]],
+["move","Move or thin",{"space":[8,10]},[["Tray plants, move at","60 days","S"],["Between plants, Utah","8-10 cm","ULE"],["Between rows, Utah","20-40 cm","ULE"],["Between plants, Minnesota","5-15 cm","MNL"],["Booklet","30 x 5 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.5,7.0,"Oklahoma State"],[6.5,7.0,"Hydro Experts"]]],["EC, for towers",0,5,[[1.4,1.8,"Oklahoma State"],[1.6,2.0,"Hydro Experts"]]]],"s":"OK,HE"},[["Water","Keep it moist, roots are shallow","MNL"],["White stem","Heap soil around the stem","MNL"]],"",""],
+["pick","Harvest",{},[["Utah","Wider than 2.5 cm","ULE"],["Cold","Can stay in the garden after first frosts","MNL"]]],
+["eat","Eat and keep",{},[["Keeps","At 0-4 °C, damp air","ULE"],["Usual time, Maryland","7-21 days, up to 2 months","MDL"]]]
+]
+}

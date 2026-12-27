@@ -1,0 +1,122 @@
+{
+"en": "Milk thistle",
+"ar": "شوكة مريم",
+"say": "Tall and prickly. Wear gloves.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"MT-jo"
+],
+[
+"Ready",
+"80-100 days",
+"MT-tl"
+],
+[
+"Sun",
+"Full",
+"MT-jo"
+],
+[
+"Space",
+"60-90 cm",
+"MT-jo"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.6
+},
+[
+[
+"Cover",
+"Very lightly, it needs light",
+"MT-jo"
+],
+[
+"Seller says",
+"6 mm deep",
+"MT-tl"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"MT-jo"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+60,
+90
+]
+},
+[
+[
+"Between plants",
+"60-90 cm",
+"MT-jo"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"100-135 cm",
+"MT-jo"
+]
+],
+"No source yet for tower EC and pH."
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Young leaves",
+"Cut off the spines first",
+"MT-jo"
+],
+[
+"Seeds",
+"When the flower heads dry",
+"MT-jo"
+]
+]
+]
+]
+}

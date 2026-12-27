@@ -1,0 +1,228 @@
+{
+"en": "Parsley",
+"ar": "بقدونس",
+"say": "Slow to start, then it gives for months.",
+"facts": [
+[
+"Sprouts",
+"14-35 days",
+"H-par"
+],
+[
+"Ready",
+"70 days",
+"S"
+],
+[
+"Sun",
+"6-8 h",
+"H-par"
+],
+[
+"Space",
+"25-30 cm",
+"H-par"
+]
+],
+"cal": [
+[
+"Sow outside",
+2,
+9,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"450",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+],
+[
+"Minnesota says",
+"0.3 cm deep",
+"H-par"
+],
+[
+"Soak in warm water",
+"Up to 24 hours",
+"H-par"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{
+"temp": [
+4,
+10,
+29,
+32
+]
+},
+[
+[
+"Minnesota says",
+"2-5 weeks",
+"H-par"
+],
+[
+"Johnny's says",
+"14-30 days",
+"H-jo"
+],
+[
+"In soil at 25 °C",
+"13 days",
+"OR"
+],
+[
+"Best soil",
+"10-29 °C",
+"OR"
+]
+]
+],
+[
+"move",
+"Thin and space",
+{
+"space": [
+25,
+30
+]
+},
+[
+[
+"Thin when",
+"5-8 cm high",
+"H-par"
+],
+[
+"Space",
+"25-30 cm",
+"H-par"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+6,
+6.5,
+"Oklahoma State"
+],
+[
+5.5,
+6,
+"Hydro Experts"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.8,
+2.2,
+"Oklahoma State"
+],
+[
+0.8,
+1.8,
+"Hydro Experts"
+]
+]
+]
+],
+"s": "OK,HE"
+},
+[
+[
+"Water, in soil",
+"Deep, once a week or more",
+"H-par"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"One study found the same harvest from EC 0.5 to 4.0.",
+"HB"
+],
+[
+"pick",
+"Harvest",
+{},
+[
+[
+"Cut",
+"Outside stalks, near the ground",
+"H-par"
+],
+[
+"Stop when",
+"A seed stalk comes up",
+"H-par"
+]
+]
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Dried or frozen",
+"Use within a year",
+"H-par"
+],
+[
+"Fresh in the fridge",
+"No source yet",
+""
+]
+]
+]
+]
+}

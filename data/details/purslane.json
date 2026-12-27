@@ -1,0 +1,17 @@
+{
+"en":"Purslane",
+"ar":"بقلة",
+"say":"Juicy little leaves that love heat.",
+"facts":[["Space","10-15 cm","JP"],["Sow","After frost","JP"]],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","No source yet",""],["Days to ready, common bakleh","No source yet",""],["A seller's upright type","40-50 days","KG"],["Where to buy","No source yet",""]]],
+["sow","Sow",{"depth":0.5},[["How deep","0.6 cm","JP"],["When","After the last frost","JP"]]],
+["sprout","Sprout",{},[["Days to sprout","No source yet",""]]],
+["move","Thin and space",{"space":[10,15]},[["Thin to","10-15 cm","JP"],["Moved plants","20 cm apart","JP"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[5.8,5.8,"Purslane study"]]],["EC, for towers",0,5,[[2.3,2.3,"Purslane study"]]]],"s":"PU"},[],"One study held these numbers. It did not test which is best.","PU"],
+["pick","Harvest",{},[["Cut","5 cm above the base, it grows again","JP"]]]
+]
+}

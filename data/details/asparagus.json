@@ -1,0 +1,19 @@
+{
+"en":"Asparagus",
+"ar":"هليون",
+"say":"Plant once, cut spears for years.",
+"facts":[["First cut","Year 3","UASP"],["Space","30-90 cm","S,UASP"],["Depth","2 cm","S"]],
+"cal":[["Sow in a tray",3,5,"#DAF1DE","S"],["Sow outside",3,5,"#8EB69B","S"]],
+"life":[["Growing",750,"#DAF1DE"]],
+"ticks":[[0,"Seed"],[750,"Ready, about day 750"]],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","40","S"],["Booklet","750 days","S"],["Utah","First cut in year 3","UASP"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":2},[["How deep, booklet","2 cm","S"],["Soil","Best 16-29 °C","OR"],["Outside","Mar - May","S"],["In a tray","Mar - May","S"],["Utah, in a tray","Seed in January, move in April","UASP"]]],
+["sprout","Sprout",{},[["Oregon, at 25 °C","10 days","OR"],["Oregon, at 15 °C","24 days","OR"]]],
+["move","Thin and space",{"space":[30,90]},[["Between plants, Utah","30 cm","UASP"],["Rows, Utah","120 cm","UASP"],["Booklet","50 x 90 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.0,6.8,"Oklahoma State"],[6.0,6.8,"Hydro Experts"]]],["EC, for towers",0,5,[[1.4,1.8,"Oklahoma State"],[1.4,1.8,"Hydro Experts"]]]],"s":"OK,HE"},[["Young plants","2.5-5 cm every other week, 2 years","UASP"],["After year 3","Water deeply every 3 weeks","UASP"]],"",""],
+["bad","Problems",{"bad":[["Asparagus beetles","Small beetles with spots."]],"s":"UASP"},[]],
+["pick","Harvest",{},[["Year 3","Cut for 4 weeks","UASP"],["Year 4","Cut for 6 weeks","UASP"],["Later","Up to 8 weeks","UASP"],["Cut","Spears 23 cm tall, at the ground","UASP"]]],
+["eat","Eat and keep",{},[["Keeps","3-5 days near 2 °C, moist","UASP"]]]
+]
+}

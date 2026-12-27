@@ -1,0 +1,129 @@
+{
+"en": "Catnip",
+"ar": "عشب القطط",
+"say": "Cats will find it first.",
+"facts": [
+[
+"Sprouts",
+"7-10 days",
+"H-jo2"
+],
+[
+"Sun",
+"Full",
+"H-jo2"
+],
+[
+"Space",
+"30-45 cm",
+"H-jo2"
+]
+],
+"cal": [],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-10 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+45
+]
+},
+[
+[
+"Johnny's says",
+"30-45 cm",
+"H-jo2"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+5.5,
+6.5,
+"Hyjo, seller"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.0,
+1.6,
+"Hyjo, seller"
+]
+]
+]
+],
+"s": "H-hyjo"
+},
+[
+[
+"Height",
+"60-120 cm",
+"H-jo2"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers come from a seller only.",
+"H-hyjo"
+]
+]
+}

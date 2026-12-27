@@ -1,0 +1,181 @@
+{
+"en": "Marjoram",
+"ar": "مردكوش",
+"say": "Soft, sweet cousin of oregano.",
+"facts": [
+[
+"Sprouts",
+"7-14 days",
+"H-jo2"
+],
+[
+"Ready",
+"60 days",
+"S"
+],
+[
+"Sun",
+"Full",
+"H-jo2"
+],
+[
+"Space",
+"15-20 cm",
+"H-jo2"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+3,
+"#DAF1DE",
+"S"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"S"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"5000",
+"S"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 1
+},
+[
+[
+"Sgaravatti says",
+"1 cm deep",
+"S"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"H-jo2"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+30
+]
+},
+[
+[
+"Johnny's says",
+"15-20 cm",
+"H-jo2"
+],
+[
+"Sgaravatti says",
+"30 x 30 cm",
+"S"
+]
+]
+],
+[
+"grow",
+"Grow",
+{
+"range": [
+[
+"pH",
+5,
+7.5,
+[
+[
+6.0,
+6.0,
+"Hydroponic.co.za"
+],
+[
+6.0,
+7.0,
+"Hyjo, seller"
+]
+]
+],
+[
+"EC, for towers",
+0,
+5,
+[
+[
+1.6,
+2.0,
+"Hydroponic.co.za"
+],
+[
+1.6,
+2.3,
+"Hyjo, seller"
+]
+]
+]
+],
+"s": "H-hz,H-hyjo"
+},
+[
+[
+"Height",
+"40 cm",
+"T"
+],
+[
+"Lamp light, a day",
+"12 mol or more",
+"MS"
+]
+],
+"These tower numbers come from sellers only.",
+"H-hz"
+],
+[
+"eat",
+"Eat and keep",
+{},
+[
+[
+"Keep it longer",
+"Dry it on the stems",
+"H-mo"
+]
+]
+]
+]
+}

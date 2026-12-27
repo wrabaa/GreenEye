@@ -1,0 +1,19 @@
+{
+"en":"Cauliflower",
+"ar":"قرنبيط",
+"say":"A cool weather head.",
+"facts":[],
+"cal":[],
+"life":[],
+"ticks":[],
+"steps":[
+["bag","The bag",{},[["Seeds in 1 gram","400","S"],["Where","Majama Agri",""]]],
+["sow","Sow",{"depth":1},[["How deep, booklet","1 cm","S"],["How deep, Utah","0.6-1.3 cm","UCF"],["In a tray","May - Jun","S"]]],
+["sprout","Sprout",{"temp":[4,7,29,38],"s":"OR"},[["At 20 °C","6 days","OR"],["In Maryland","6 days","MDC"]]],
+["move","Move it outside",{"space":[30,46]},[["When","60 days after sowing","S"],["Between plants, Utah","30-46 cm","UCF"],["Between rows, Utah","60-90 cm","UCF"],["Booklet","80 x 70 cm","S"]]],
+["grow","Grow",{"range":[["pH",5,7.5,[[6.5,7.0,"Hydro Experts"]]],["EC, for towers",0,5,[[1.4,2.4,"Hydro Experts"]]]],"s":"HE"},[["Water","2.5-5 cm a week, deep","UCF"],["Feed","Nitrogen 4 weeks after planting","UCF"],["Heat","Best at 24 °C or less","UCF"]],"Freezing, or over 27 °C, lowers the head quality.","UCF"],
+["bad","Problems",{"bad":[["Tiny head too early","Cold, too little water or food, or a shock when moved."],["Leaves inside the head","Too little water, or heat."]],"s":"UCF"},[]],
+["pick","Harvest",{},[["Pick when","15-30 cm across and tight","UCF"]]],
+["eat","Eat and keep",{},[["Keeps","3 weeks at 0 °C","UCF"]]]
+]
+}
