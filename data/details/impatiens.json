@@ -1,0 +1,134 @@
+{
+ "en": "Impatiens",
+ "ar": "زهرة الظل",
+ "say": "Flat bright flowers for shady spots.",
+ "facts": [
+  [
+   "Flowers",
+   "May-Sep",
+   "T-impat"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-impat"
+  ],
+  [
+   "Height",
+   "20 cm",
+   "T-impat"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-impat"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-impat"
+  ],
+  [
+   "Move outside",
+   4,
+   5,
+   "#4F9C8C",
+   "T-impat"
+  ],
+  [
+   "Flowers",
+   5,
+   9,
+   "#E9B44C",
+   "T-impat"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "1700",
+     "T-impat"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "University of Missouri",
+     "15-18 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-impat"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "20 cm",
+     "T-impat"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

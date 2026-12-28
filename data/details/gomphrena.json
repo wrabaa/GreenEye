@@ -1,0 +1,139 @@
+{
+ "en": "Gomphrena",
+ "ar": "جومفرينا",
+ "say": "Round clover-like heads that dry well.",
+ "facts": [
+  [
+   "Flowers",
+   "Aug-Oct",
+   "T-gonfrena"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-gonfrena"
+  ],
+  [
+   "Height",
+   "40 cm",
+   "T-gonfrena"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-gonfrena"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   5,
+   "#DAF1DE",
+   "T-gonfrena"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-gonfrena"
+  ],
+  [
+   "Flowers",
+   8,
+   10,
+   "#E9B44C",
+   "T-gonfrena"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "350",
+     "T-gonfrena"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "5-14 days",
+     "JF"
+    ],
+    [
+     "University of Missouri",
+     "10-14 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-gonfrena"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "40 cm",
+     "T-gonfrena"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

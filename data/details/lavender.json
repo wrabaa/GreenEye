@@ -1,0 +1,114 @@
+{
+ "en": "Lavender",
+ "ar": "خزامى",
+ "say": "Purple spikes with a strong scent.",
+ "facts": [
+  [
+   "Height",
+   "100 cm",
+   "T-lavanda"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   3,
+   "#DAF1DE",
+   "T-lavanda"
+  ],
+  [
+   "Sow outside",
+   4,
+   6,
+   "#8EB69B",
+   "T-lavanda"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-lavanda"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "950",
+     "T-lavanda"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-21 days",
+     "JH"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {},
+   [
+    [
+     "Space",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "100 cm",
+     "T-lavanda"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

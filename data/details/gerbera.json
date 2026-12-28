@@ -1,0 +1,135 @@
+{
+ "en": "Gerbera",
+ "ar": "جيربيرا",
+ "say": "Large bright daisies for cutting.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "T-gerbera"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-gerbera"
+  ],
+  [
+   "Height",
+   "60 cm",
+   "T-gerbera"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-gerbera"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   6,
+   "#DAF1DE",
+   "T-gerbera"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-gerbera"
+  ],
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "T-gerbera",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "280",
+     "T-gerbera"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-gerbera"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "60 cm",
+     "T-gerbera"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

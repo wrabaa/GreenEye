@@ -1,0 +1,129 @@
+{
+ "en": "Kochia, summer cypress",
+ "ar": "السرو الصيفي",
+ "say": "A soft green bush that looks like a small cypress.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Oct",
+   "T-kokia"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-kokia"
+  ],
+  [
+   "Height",
+   "130 cm",
+   "T-kokia"
+  ],
+  [
+   "Space",
+   "80 cm",
+   "T-kokia"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   3,
+   5,
+   "#8EB69B",
+   "T-kokia"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-kokia"
+  ],
+  [
+   "Flowers",
+   6,
+   10,
+   "#E9B44C",
+   "T-kokia"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     80,
+     80
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "80 cm",
+     "T-kokia"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "130 cm",
+     "T-kokia"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

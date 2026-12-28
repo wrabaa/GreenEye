@@ -1,0 +1,141 @@
+{
+ "en": "Lobelia, Crystal Palace",
+ "ar": "لوبيليا",
+ "say": "Tiny deep blue flowers all summer.",
+ "facts": [
+  [
+   "Flowers",
+   "May-Sep",
+   "T-lobelia"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-lobelia"
+  ],
+  [
+   "Height",
+   "20 cm",
+   "T-lobelia"
+  ],
+  [
+   "Space",
+   "10 cm",
+   "T-lobelia"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   4,
+   "#DAF1DE",
+   "T-lobelia"
+  ],
+  [
+   "Sow outside",
+   3,
+   4,
+   "#8EB69B",
+   "T-lobelia"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-lobelia"
+  ],
+  [
+   "Flowers",
+   5,
+   9,
+   "#E9B44C",
+   "T-lobelia"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "30000",
+     "T-lobelia"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "University of Missouri",
+     "15-20 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     10,
+     10
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "10 cm",
+     "T-lobelia"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "20 cm",
+     "T-lobelia"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

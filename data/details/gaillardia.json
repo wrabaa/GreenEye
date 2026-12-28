@@ -1,0 +1,133 @@
+{
+ "en": "Gaillardia",
+ "ar": "غايلارديا",
+ "say": "Red daisies with yellow tips.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Sep",
+   "T-gaillardia-p"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-gaillardia-p"
+  ],
+  [
+   "Height",
+   "50 cm",
+   "T-gaillardia-p"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-gaillardia-p"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   6,
+   8,
+   "#8EB69B",
+   "T-gaillardia-p"
+  ],
+  [
+   "Flowers",
+   6,
+   9,
+   "#E9B44C",
+   "T-gaillardia-p",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "350",
+     "T-gaillardia-p"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-gaillardia-p"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "50 cm",
+     "T-gaillardia-p"
+    ],
+    [
+     "These numbers are for",
+     "the perennial kind (F135-B)",
+     "T-gaillardia-p"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

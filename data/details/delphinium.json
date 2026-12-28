@@ -1,0 +1,110 @@
+{
+ "en": "Delphinium",
+ "ar": "سبيرونيلا",
+ "say": "Tall blue spikes. Poisonous, never eat it.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Jul",
+   "CC-delph"
+  ],
+  [
+   "Sun",
+   "Full",
+   "RHS-lark"
+  ],
+  [
+   "Height",
+   "100 cm",
+   "ML-sper"
+  ]
+ ],
+ "cal": [
+  [
+   "Flowers",
+   6,
+   7,
+   "#E9B44C",
+   "CC-delph"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "10-20 days",
+     "JF"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {},
+   [
+    [
+     "Space",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "100 cm",
+     "ML-sper"
+    ],
+    [
+     "Careful",
+     "poisonous to pets and children",
+     "CC-delph"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

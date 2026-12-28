@@ -1,0 +1,146 @@
+{
+ "en": "Cosmos",
+ "ar": "كوزموس",
+ "say": "Wide open flowers on feathery leaves.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "T-cosmea"
+  ],
+  [
+   "Sun",
+   "Full or half",
+   "T-cosmea"
+  ],
+  [
+   "Height",
+   "100 cm",
+   "T-cosmea"
+  ],
+  [
+   "Space",
+   "50 cm",
+   "T-cosmea"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-cosmea"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-cosmea"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-cosmea"
+  ],
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "T-cosmea"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "150",
+     "T-cosmea"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-10 days",
+     "JF"
+    ],
+    [
+     "University of Missouri",
+     "5 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     50,
+     50
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "50 cm",
+     "T-cosmea"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "100 cm",
+     "T-cosmea"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

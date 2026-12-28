@@ -1,0 +1,135 @@
+{
+ "en": "English daisy, double",
+ "ar": "أقحوان صغير مزدوج",
+ "say": "Little button daisies, pink and white.",
+ "facts": [
+  [
+   "Flowers",
+   "Mar-Jun",
+   "T-marghd"
+  ],
+  [
+   "Sun",
+   "Full or half",
+   "T-marghd"
+  ],
+  [
+   "Height",
+   "15 cm",
+   "T-marghd"
+  ],
+  [
+   "Space",
+   "15 cm",
+   "T-marghd"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   5,
+   9,
+   "#8EB69B",
+   "T-marghd"
+  ],
+  [
+   "Move outside",
+   8,
+   10,
+   "#4F9C8C",
+   "T-marghd"
+  ],
+  [
+   "Flowers",
+   3,
+   6,
+   "#E9B44C",
+   "T-marghd",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "6000",
+     "T-marghd"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     15,
+     15
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "15 cm",
+     "T-marghd"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "15 cm",
+     "T-marghd"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "en": "Lupin",
+ "ar": "لوبين",
+ "say": "Tall coloured spikes that come back.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Sep",
+   "T-lupino"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-lupino"
+  ],
+  [
+   "Height",
+   "80 cm",
+   "T-lupino"
+  ],
+  [
+   "Space",
+   "50 cm",
+   "T-lupino"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   9,
+   10,
+   "#DAF1DE",
+   "T-lupino"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-lupino"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-lupino"
+  ],
+  [
+   "Move outside",
+   11,
+   12,
+   "#4F9C8C",
+   "T-lupino"
+  ],
+  [
+   "Flowers",
+   6,
+   9,
+   "#E9B44C",
+   "T-lupino",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "40",
+     "T-lupino"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-21 days",
+     "JF"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     50,
+     50
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "50 cm",
+     "T-lupino"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "80 cm",
+     "T-lupino"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

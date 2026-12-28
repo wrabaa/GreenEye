@@ -1,0 +1,127 @@
+{
+ "en": "Foxglove",
+ "ar": "قفاز الثعلب",
+ "say": "A tall spike of spotted bells. Poisonous, never eat it.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Aug",
+   "BB-dig"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "BB-dig"
+  ],
+  [
+   "Height",
+   "100-180 cm",
+   "LA-dig"
+  ],
+  [
+   "Space",
+   "30-40 cm",
+   "LA-dig2"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   6,
+   "#8EB69B",
+   "BB-dig"
+  ],
+  [
+   "Flowers",
+   6,
+   8,
+   "#E9B44C",
+   "BB-dig"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-21 days",
+     "JF"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     40
+    ]
+   },
+   [
+    [
+     "Landi says",
+     "30-40 cm",
+     "LA-dig2"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "100-180 cm",
+     "LA-dig"
+    ],
+    [
+     "Careful",
+     "all parts are poisonous",
+     "JF-dig"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

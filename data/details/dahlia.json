@@ -1,0 +1,134 @@
+{
+ "en": "Dahlia, dwarf",
+ "ar": "داليا",
+ "say": "Small full dahlias for beds and pots.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Oct",
+   "T-dalia"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-dalia"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-dalia"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-dalia"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-dalia"
+  ],
+  [
+   "Move outside",
+   5,
+   5,
+   "#4F9C8C",
+   "T-dalia"
+  ],
+  [
+   "Flowers",
+   6,
+   10,
+   "#E9B44C",
+   "T-dalia"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "140",
+     "T-dalia"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "3-5 days",
+     "JF"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-dalia"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-dalia"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

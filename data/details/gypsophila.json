@@ -1,0 +1,135 @@
+{
+ "en": "Gypsophila, baby's breath",
+ "ar": "نفس الطفل",
+ "say": "A cloud of tiny white flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Apr-Jul",
+   "T-gypso"
+  ],
+  [
+   "Sun",
+   "Full or half",
+   "T-gypso"
+  ],
+  [
+   "Height",
+   "100 cm",
+   "T-gypso"
+  ],
+  [
+   "Space",
+   "50-60 cm",
+   "T-gypso"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   6,
+   "#8EB69B",
+   "T-gypso"
+  ],
+  [
+   "Move outside",
+   5,
+   7,
+   "#4F9C8C",
+   "T-gypso"
+  ],
+  [
+   "Flowers",
+   4,
+   7,
+   "#E9B44C",
+   "T-gypso",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "1200",
+     "T-gypso"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     50,
+     60
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "50-60 cm",
+     "T-gypso"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "100 cm",
+     "T-gypso"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}
