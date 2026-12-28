@@ -131,6 +131,8 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .pic img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:102px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px rgba(0,8,6,.6))}
 @keyframes float{50%{translate:0 -7px;rotate:1.2deg}}
 .pic img{animation:float 6s ease-in-out infinite}.plant:nth-of-type(3n) img{animation-delay:-2s}.plant:nth-of-type(3n+1) img{animation-delay:-4s}
+/* only the pictures on the screen float and cast a shadow: all of them at once froze the iPhone */
+.plant:not(.see) .pic img{animation:none;filter:none}
 .plant:has(img){min-height:114px;margin-bottom:20px}.pic:has(img){height:112px}
 .pic svg{width:24px;height:24px;color:#6fa88c;filter:none}
 .plant u{display:block;text-decoration:none;font:300 12px/1.5 Tight,system-ui,sans-serif;letter-spacing:.4px;color:#8EB69B}
@@ -213,6 +215,7 @@ const q=$('q'),list=$('list');
 const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g,'').replace(/[\u0622\u0623\u0625]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u06cc]/g,'\u064a').replace(/\u06a9/g,'\u0643').replace(/\u06be/g,'\u0647').replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim();
 // one wrong, missing or extra letter is forgiven
 function near(a,w){if(a.length<4)return false;for(const s of[w.slice(0,a.length-1),w.slice(0,a.length),w.slice(0,a.length+1)]){let i=0,j=0,e=0;while(i<a.length&&j<s.length){if(a[i]===s[j]){i++;j++}else{if(++e>1)break;if(a.length>s.length)i++;else if(a.length<s.length)j++;else{i++;j++}}}if(e+(a.length-i)+(s.length-j)<=1)return true}return false}
+const seen=new IntersectionObserver(all=>all.forEach(e=>e.target.classList.toggle('see',e.isIntersecting)),{rootMargin:'150px'});
 let plants=[],flowers=false;const kinds=[...$('kind').children];
 const kind=f=>{flowers=f;kinds.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===f))};
 kinds.forEach((b,i)=>b.addEventListener('click',()=>{if(flowers===!!i)return;kind(!!i);show()}));
@@ -250,9 +253,9 @@ function show(){
   const w=plain(q.value).split(' ').filter(Boolean);q.closest('label').classList.toggle('has',!!q.value);
   $('kind').hidden=!!w.length;const from=w.length?plants:plants.filter(p=>!!p.f===flowers);let hit=from.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x))));if(!hit.length)hit=plants.filter(p=>w.every(x=>p.words.some(y=>y.startsWith(x)||near(x,y))));
   const card=p=>{const ok=p.r,n=line(info[p.id]||{}),t=w.length?(p.types||[]).filter(v=>!w.every(x=>plain(p.en+' '+p.ar).split(' ').some(y=>y.startsWith(x)))&&w.some(x=>plain(v.join(' ')).split(' ').some(y=>y.startsWith(x)))).map(v=>v[0]).join(', '):'';
-    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${codes[p.id]?`<u>${codes[p.id].map(x=>x[0]).join(' · ')}</u>`:''}${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
+    return `<a class="plant" href="plant.html#${p.id}"${ok?'':' data-soon'}><span class="pic">${p.i?`<img src="images/plants/small/${p.id}.webp" alt="" loading="lazy" decoding="async">`:LEAF}</span><span><b>${p.en.split(' (')[0]}</b>${codes[p.id]?`<u>${codes[p.id].map(x=>x[0]).join(' · ')}</u>`:''}${t||p.en.includes(' (')?`<small>${t||p.en.split(' (')[1].slice(0,-1)}</small>`:''}${n?`<em>${n}</em>`:''}</span><i lang="ar">${p.ar}</i></a>`};
   let h='';if(hit.length)for(const[g,a]of order(hit))h+=`<h2>${g}</h2>`+a.map(card).join('');
-  list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>'}
+  list.innerHTML=h||'<p id="none">No plant with this name. Try another word, in English or Arabic.</p>';seen.disconnect();list.querySelectorAll('.plant').forEach(a=>seen.observe(a))}
 const keep=()=>{try{sessionStorage.setItem('leafly-plants',JSON.stringify({q:q.value,f:flowers,by,view}))}catch{}};
 q.addEventListener('input',()=>{show();toBar()});
 const toBar=()=>{const y=PL.querySelector('h1').offsetHeight+16;if(PL.scrollTop<y||q===document.activeElement)PL.scrollTop=y};
