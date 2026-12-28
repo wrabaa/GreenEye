@@ -128,11 +128,11 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 .plant:active{transform:scale(.97)}
 .pic{position:relative;align-self:end;height:56px;display:grid;place-items:center}
 /* every picture in the same box: same middle line, same height, never squeezed, roots on one line */
-.pic img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:102px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px rgba(0,8,6,.6))}
+.pic img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:102px;object-fit:contain;object-position:center bottom}
 @keyframes float{50%{translate:0 -7px;rotate:1.2deg}}
 .pic img{animation:float 6s ease-in-out infinite}.plant:nth-of-type(3n) img{animation-delay:-2s}.plant:nth-of-type(3n+1) img{animation-delay:-4s}
-/* only the pictures on the screen float and cast a shadow: all of them at once froze the iPhone */
-.plant:not(.see) .pic img{animation:none;filter:none}
+/* only the pictures on the screen float: all of them at once froze the iPhone */
+.plant:not(.see) .pic img{animation:none}
 .plant:has(img){min-height:114px;margin-bottom:20px}.pic:has(img){height:112px}
 .pic svg{width:24px;height:24px;color:#6fa88c;filter:none}
 .plant u{display:block;text-decoration:none;font:300 12px/1.5 Tight,system-ui,sans-serif;letter-spacing:.4px;color:#8EB69B}
