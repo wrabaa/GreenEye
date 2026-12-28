@@ -1,0 +1,134 @@
+{
+"en": "Cobaea, cup and saucer vine",
+"ar": "كرمة الجرس",
+"say": "A tall climber with purple cups.",
+"facts": [
+[
+"Flowers",
+"Jul-Oct",
+"T-cobea"
+],
+[
+"Sun",
+"Full",
+"T-cobea"
+],
+[
+"Height",
+"400 cm",
+"T-cobea"
+],
+[
+"Space",
+"100 cm",
+"T-cobea"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+4,
+"#DAF1DE",
+"T-cobea"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-cobea"
+],
+[
+"Flowers",
+7,
+10,
+"#E9B44C",
+"T-cobea"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"18",
+"T-cobea"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Days to sprout",
+"No source yet",
+""
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+100,
+100
+]
+},
+[
+[
+"Sgaravatti says",
+"100 cm",
+"T-cobea"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"400 cm",
+"T-cobea"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

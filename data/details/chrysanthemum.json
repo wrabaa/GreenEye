@@ -1,0 +1,141 @@
+{
+"en": "Chrysanthemum, annual",
+"ar": "أقحوان",
+"say": "Cheerful daisies for beds and vases.",
+"facts": [
+[
+"Flowers",
+"Jun-Aug",
+"T-crisantemo"
+],
+[
+"Sun",
+"Full",
+"T-crisantemo"
+],
+[
+"Height",
+"60 cm",
+"T-crisantemo"
+],
+[
+"Space",
+"30 cm",
+"T-crisantemo"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"T-crisantemo"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-crisantemo"
+],
+[
+"Move outside",
+5,
+5,
+"#4F9C8C",
+"T-crisantemo"
+],
+[
+"Flowers",
+6,
+8,
+"#E9B44C",
+"T-crisantemo"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"400",
+"T-crisantemo"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Days to sprout",
+"No source yet",
+""
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+30
+]
+},
+[
+[
+"Sgaravatti says",
+"30 cm",
+"T-crisantemo"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"60 cm",
+"T-crisantemo"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

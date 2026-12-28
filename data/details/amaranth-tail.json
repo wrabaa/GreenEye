@@ -1,0 +1,141 @@
+{
+"en": "Amaranth, love-lies-bleeding",
+"ar": "أمارانت",
+"say": "Long hanging red tassels.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"T-amaranto"
+],
+[
+"Sun",
+"Full",
+"T-amaranto"
+],
+[
+"Height",
+"120 cm",
+"T-amaranto"
+],
+[
+"Space",
+"80 cm",
+"T-amaranto"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"T-amaranto"
+],
+[
+"Sow outside",
+3,
+4,
+"#8EB69B",
+"T-amaranto"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-amaranto"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-amaranto"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"1400",
+"T-amaranto"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-10 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+80,
+80
+]
+},
+[
+[
+"Sgaravatti says",
+"80 cm",
+"T-amaranto"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"120 cm",
+"T-amaranto"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

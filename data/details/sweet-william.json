@@ -1,0 +1,141 @@
+{
+"en": "Sweet William",
+"ar": "قرنفل الشاعر",
+"say": "Round heads of small ringed flowers.",
+"facts": [
+[
+"Flowers",
+"Mar-Jun",
+"T-poeti-d"
+],
+[
+"Sun",
+"Half shade",
+"T-poeti-d"
+],
+[
+"Height",
+"25 cm",
+"T-poeti"
+],
+[
+"Space",
+"25 cm",
+"T-poeti-d"
+]
+],
+"cal": [
+[
+"Sow outside",
+5,
+7,
+"#8EB69B",
+"T-poeti"
+],
+[
+"Move outside",
+7,
+9,
+"#4F9C8C",
+"T-poeti-d",
+"Move, flowers and space: from Sgaravatti's low double Sweet William."
+],
+[
+"Flowers",
+3,
+6,
+"#E9B44C",
+"T-poeti-d",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"900",
+"T-poeti"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says, for pinks",
+"7-14 days",
+"JF"
+],
+[
+"Missouri says, for pinks",
+"5-7 days",
+"MO-fl"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+25,
+25
+]
+},
+[
+[
+"Sgaravatti says",
+"25 cm",
+"T-poeti-d"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"25 cm",
+"T-poeti"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

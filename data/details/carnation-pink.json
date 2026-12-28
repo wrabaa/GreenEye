@@ -1,0 +1,167 @@
+{
+"en": "Carnation, pink",
+"ar": "قرنفل وردي",
+"say": "Frilly pink flowers for cutting.",
+"facts": [
+[
+"Flowers",
+"Mar-May, Jul-Oct",
+"T-chabaud-r"
+],
+[
+"Sun",
+"Half shade",
+"T-chabaud-r"
+],
+[
+"Height",
+"60 cm",
+"T-chabaud-r"
+],
+[
+"Space",
+"20 cm",
+"T-chabaud-r"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+3,
+"#DAF1DE",
+"T-chabaud-r"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-chabaud-r"
+],
+[
+"Sow outside",
+8,
+9,
+"#8EB69B",
+"T-chabaud-r"
+],
+[
+"Move outside",
+5,
+6,
+"#4F9C8C",
+"T-chabaud-r"
+],
+[
+"Move outside",
+9,
+10,
+"#4F9C8C",
+"T-chabaud-r"
+],
+[
+"Flowers",
+3,
+5,
+"#E9B44C",
+"T-chabaud-r"
+],
+[
+"Flowers",
+7,
+10,
+"#E9B44C",
+"T-chabaud-r"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"500",
+"T-chabaud-r"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says, for pinks",
+"7-14 days",
+"JF"
+],
+[
+"Missouri says, for pinks",
+"5-7 days",
+"MO-fl"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+20
+]
+},
+[
+[
+"Sgaravatti says",
+"20 cm",
+"T-chabaud-r"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"60 cm",
+"T-chabaud-r"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,142 @@
+{
+"en": "Yarrow",
+"ar": "زهرة البارو",
+"say": "Flat heads of tiny flowers on feathery leaves.",
+"facts": [
+[
+"Flowers",
+"Jun-Sep",
+"T-achillea"
+],
+[
+"Sun",
+"Full",
+"T-achillea"
+],
+[
+"Height",
+"90 cm",
+"T-achillea"
+],
+[
+"Space",
+"30 cm",
+"T-achillea"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+3,
+"#DAF1DE",
+"T-achillea"
+],
+[
+"Sow outside",
+6,
+9,
+"#8EB69B",
+"T-achillea"
+],
+[
+"Move outside",
+10,
+11,
+"#4F9C8C",
+"T-achillea"
+],
+[
+"Flowers",
+6,
+9,
+"#E9B44C",
+"T-achillea",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"6200",
+"T-achillea"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"10-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+30
+]
+},
+[
+[
+"Sgaravatti says",
+"30 cm",
+"T-achillea"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"90 cm",
+"T-achillea"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

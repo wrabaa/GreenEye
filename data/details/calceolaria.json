@@ -1,0 +1,128 @@
+{
+"en": "Calceolaria, slipper flower",
+"ar": "زهرة الشبشب",
+"say": "Little spotted pouches, a pot flower.",
+"facts": [
+[
+"Flowers",
+"May-Sep",
+"T-calceolaria"
+],
+[
+"Sun",
+"Half shade",
+"T-calceolaria"
+],
+[
+"Height",
+"30-50 cm",
+"T-calceolaria"
+],
+[
+"Space",
+"15 cm",
+"T-calceolaria"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+7,
+9,
+"#DAF1DE",
+"T-calceolaria"
+],
+[
+"Flowers",
+5,
+9,
+"#E9B44C",
+"T-calceolaria",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"50000",
+"T-calceolaria"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Days to sprout",
+"No source yet",
+""
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+15
+]
+},
+[
+[
+"Sgaravatti says",
+"15 cm",
+"T-calceolaria"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"30-50 cm",
+"T-calceolaria"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

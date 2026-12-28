@@ -1,0 +1,143 @@
+{
+"en": "Aster, tall mix",
+"ar": "أستر",
+"say": "Big full flowers for cutting.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"T-astro-c"
+],
+[
+"Sun",
+"Full or half",
+"T-astro-c"
+],
+[
+"Height",
+"90 cm",
+"T-astro-c"
+],
+[
+"Space",
+"20 cm",
+"T-astro-c"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"T-astro-c"
+],
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"T-astro-c"
+],
+[
+"Move outside",
+4,
+7,
+"#4F9C8C",
+"T-astro-c"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-astro-c"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"420",
+"T-astro-c"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.3
+},
+[
+[
+"Johnny's says",
+"0.3 cm deep",
+"JF"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"10-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+20
+]
+},
+[
+[
+"Sgaravatti says",
+"20 cm",
+"T-astro-c"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"90 cm",
+"T-astro-c"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

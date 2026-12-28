@@ -1,0 +1,148 @@
+{
+"en": "Cockscomb",
+"ar": "عرف الديك",
+"say": "A thick velvet crest.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"T-cresta"
+],
+[
+"Sun",
+"Full",
+"T-cresta"
+],
+[
+"Height",
+"75 cm",
+"T-cresta"
+],
+[
+"Space",
+"25 cm",
+"T-cresta"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+5,
+"#DAF1DE",
+"T-cresta"
+],
+[
+"Sow outside",
+2,
+5,
+"#8EB69B",
+"T-cresta"
+],
+[
+"Move outside",
+4,
+5,
+"#4F9C8C",
+"T-cresta"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-cresta"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"1200",
+"T-cresta"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.3
+},
+[
+[
+"Johnny's says",
+"0.3 cm deep",
+"JF"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says, for celosia",
+"8-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+25,
+25
+]
+},
+[
+[
+"Sgaravatti says",
+"25 cm",
+"T-cresta"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"75 cm",
+"T-cresta"
+],
+[
+"The low kind (F129-A)",
+"50 cm",
+"T-cresta-n"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,119 @@
+{
+"en": "Cineraria",
+"ar": "سينيراريا",
+"say": "A dome of ringed daisies for cool weather.",
+"facts": [
+[
+"Flowers",
+"Feb-Mar",
+"HT-cin"
+],
+[
+"Height",
+"30-60 cm",
+"HT-cin"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+7,
+8,
+"#DAF1DE",
+"HT-cin",
+"The source says mid to late summer."
+],
+[
+"Flowers",
+2,
+3,
+"#E9B44C",
+"HT-cin",
+"The source says late winter and early spring."
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Harvest to Table says",
+"10-14 days",
+"HT-cin"
+]
+]
+],
+[
+"move",
+"Space",
+{},
+[
+[
+"Space",
+"No source yet",
+""
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"30-60 cm",
+"HT-cin"
+],
+[
+"Silver kind (F122-A), seeds in 1 gram",
+"1800",
+"T-cineraria-m"
+],
+[
+"Silver kind, height",
+"60 cm",
+"T-cineraria-m"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

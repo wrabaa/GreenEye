@@ -1,0 +1,142 @@
+{
+"en": "Alyssum, yellow",
+"ar": "أليسوم أصفر",
+"say": "A golden cushion, flowers in its second year.",
+"facts": [
+[
+"Flowers",
+"Jun-Jul",
+"T-alisso-y"
+],
+[
+"Sun",
+"Full",
+"T-alisso-y"
+],
+[
+"Height",
+"30 cm",
+"T-alisso-y"
+],
+[
+"Space",
+"30 cm",
+"T-alisso-y"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+9,
+10,
+"#DAF1DE",
+"T-alisso-y"
+],
+[
+"Sow outside",
+4,
+8,
+"#8EB69B",
+"T-alisso-y"
+],
+[
+"Move outside",
+3,
+6,
+"#4F9C8C",
+"T-alisso-y"
+],
+[
+"Flowers",
+6,
+7,
+"#E9B44C",
+"T-alisso-y",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"1000",
+"T-alisso-y"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Days to sprout",
+"No source yet",
+""
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+30
+]
+},
+[
+[
+"Sgaravatti says",
+"30 cm",
+"T-alisso-y"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"30 cm",
+"T-alisso-y"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

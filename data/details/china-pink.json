@@ -1,0 +1,139 @@
+{
+"en": "China pink",
+"ar": "قرنفل صيني",
+"say": "Flat fringed flowers, low and bright.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"T-eddwigi"
+],
+[
+"Sun",
+"Half shade",
+"T-eddwigi"
+],
+[
+"Height",
+"35 cm",
+"T-eddwigi"
+],
+[
+"Space",
+"15 cm",
+"T-eddwigi"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-eddwigi"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-eddwigi"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-eddwigi"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"800",
+"T-eddwigi"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says, for pinks",
+"7-14 days",
+"JF"
+],
+[
+"Missouri says, for pinks",
+"5-7 days",
+"MO-fl"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+15,
+15
+]
+},
+[
+[
+"Sgaravatti says",
+"15 cm",
+"T-eddwigi"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"35 cm",
+"T-eddwigi"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

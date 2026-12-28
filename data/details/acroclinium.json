@@ -1,0 +1,127 @@
+{
+"en": "Acroclinium, paper daisy",
+"ar": "أكروكلينيوم",
+"say": "Papery daisies that dry well.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"PV-acro"
+],
+[
+"Sun",
+"Full",
+"PV-acro"
+],
+[
+"Height",
+"40 cm",
+"FR-acro"
+],
+[
+"Space",
+"20 cm",
+"SG-acro"
+]
+],
+"cal": [
+[
+"Sow outside",
+2,
+6,
+"#8EB69B",
+"FR-acro"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"PV-acro"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"A seller says",
+"7-14 days",
+"SG-acro"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+20
+]
+},
+[
+[
+"The source says",
+"20 cm",
+"SG-acro"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"40 cm",
+"FR-acro"
+],
+[
+"Portale del Verde says it grows",
+"35 cm",
+"PV-acro"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

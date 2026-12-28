@@ -1,0 +1,141 @@
+{
+"en": "Alyssum, violet",
+"ar": "أليسوم بنفسجي",
+"say": "A low cushion of tiny flowers.",
+"facts": [
+[
+"Flowers",
+"Jun-Oct",
+"T-alisso-v"
+],
+[
+"Sun",
+"Full",
+"T-alisso-v"
+],
+[
+"Height",
+"20 cm",
+"T-alisso-v"
+],
+[
+"Space",
+"20 cm",
+"T-alisso-v"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"T-alisso-v"
+],
+[
+"Sow outside",
+4,
+7,
+"#8EB69B",
+"T-alisso-v"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-alisso-v"
+],
+[
+"Flowers",
+6,
+10,
+"#E9B44C",
+"T-alisso-v"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"2500",
+"T-alisso-v"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"8-10 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+20
+]
+},
+[
+[
+"Sgaravatti says",
+"20 cm",
+"T-alisso-v"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"20 cm",
+"T-alisso-v"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,134 @@
+{
+"en": "Clarkia",
+"ar": "كلاركيا",
+"say": "Frilly flowers up tall stems.",
+"facts": [
+[
+"Flowers",
+"Jul-Aug",
+"T-clarkia"
+],
+[
+"Sun",
+"Full",
+"T-clarkia"
+],
+[
+"Height",
+"50 cm",
+"T-clarkia"
+],
+[
+"Space",
+"30 cm",
+"T-clarkia"
+]
+],
+"cal": [
+[
+"Sow outside",
+3,
+6,
+"#8EB69B",
+"T-clarkia"
+],
+[
+"Move outside",
+6,
+8,
+"#4F9C8C",
+"T-clarkia"
+],
+[
+"Flowers",
+7,
+8,
+"#E9B44C",
+"T-clarkia"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"3000",
+"T-clarkia"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"5-10 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+30
+]
+},
+[
+[
+"Sgaravatti says",
+"30 cm",
+"T-clarkia"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"50 cm",
+"T-clarkia"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,142 @@
+{
+"en": "Campanula, bellflower",
+"ar": "زهرة الجرس",
+"say": "Big violet bells, the second year.",
+"facts": [
+[
+"Flowers",
+"May-Jul",
+"T-campanula"
+],
+[
+"Sun",
+"Full",
+"T-campanula"
+],
+[
+"Height",
+"30-60 cm",
+"T-campanula"
+],
+[
+"Space",
+"60 cm",
+"T-campanula"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+4,
+6,
+"#DAF1DE",
+"T-campanula"
+],
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"T-campanula"
+],
+[
+"Move outside",
+9,
+10,
+"#4F9C8C",
+"T-campanula"
+],
+[
+"Flowers",
+5,
+7,
+"#E9B44C",
+"T-campanula",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"4200",
+"T-campanula"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+60,
+60
+]
+},
+[
+[
+"Sgaravatti says",
+"60 cm",
+"T-campanula"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"30-60 cm",
+"T-campanula"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

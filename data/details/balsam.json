@@ -1,0 +1,134 @@
+{
+"en": "Garden balsam",
+"ar": "بلسمينة",
+"say": "Double flowers all along the stem.",
+"facts": [
+[
+"Flowers",
+"Jul-Sep",
+"T-balsam"
+],
+[
+"Sun",
+"Full or half",
+"T-balsam"
+],
+[
+"Height",
+"50 cm",
+"T-balsam"
+],
+[
+"Space",
+"40 cm",
+"T-balsam"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-balsam"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-balsam"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-balsam"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"110",
+"T-balsam"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Days to sprout",
+"No source yet",
+""
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+40,
+40
+]
+},
+[
+[
+"Sgaravatti says",
+"40 cm",
+"T-balsam"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"50 cm",
+"T-balsam"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,146 @@
+{
+"en": "Ageratum",
+"ar": "أجيراتوم",
+"say": "Soft fluffy flower heads.",
+"facts": [
+[
+"Flowers",
+"Jul-Oct",
+"T-agerato"
+],
+[
+"Sun",
+"Full",
+"T-agerato"
+],
+[
+"Height",
+"30 cm",
+"T-agerato"
+],
+[
+"Space",
+"25 cm",
+"T-agerato"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+3,
+4,
+"#DAF1DE",
+"T-agerato"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-agerato"
+],
+[
+"Move outside",
+6,
+6,
+"#4F9C8C",
+"T-agerato"
+],
+[
+"Flowers",
+7,
+10,
+"#E9B44C",
+"T-agerato"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"6500",
+"T-agerato"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-10 days",
+"JF"
+],
+[
+"University of Missouri",
+"5-8 days",
+"MO-fl"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+25,
+25
+]
+},
+[
+[
+"Sgaravatti says",
+"25 cm",
+"T-agerato"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"30 cm",
+"T-agerato"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

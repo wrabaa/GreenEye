@@ -1,0 +1,148 @@
+{
+"en": "Celosia, plume",
+"ar": "عرف الديك الريشي",
+"say": "Soft flames of red and gold.",
+"facts": [
+[
+"Flowers",
+"Jun-Sep",
+"T-celosia"
+],
+[
+"Sun",
+"Full",
+"T-celosia"
+],
+[
+"Height",
+"60 cm",
+"T-celosia"
+],
+[
+"Space",
+"20 cm",
+"T-celosia"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+2,
+3,
+"#DAF1DE",
+"T-celosia"
+],
+[
+"Sow outside",
+3,
+4,
+"#8EB69B",
+"T-celosia"
+],
+[
+"Move outside",
+3,
+5,
+"#4F9C8C",
+"T-celosia"
+],
+[
+"Flowers",
+6,
+9,
+"#E9B44C",
+"T-celosia"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"1300",
+"T-celosia"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.3
+},
+[
+[
+"Johnny's says",
+"0.3 cm deep",
+"JF"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"8-14 days",
+"JF"
+],
+[
+"University of Missouri",
+"6-10 days",
+"MO-fl"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+20,
+20
+]
+},
+[
+[
+"Sgaravatti says",
+"20 cm",
+"T-celosia"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"60 cm",
+"T-celosia"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

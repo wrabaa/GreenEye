@@ -1,0 +1,157 @@
+{
+"en": "Calendula",
+"ar": "أذريون طبي",
+"say": "Orange daisies for much of the year.",
+"facts": [
+[
+"Flowers",
+"Mar-May, Jul-Sep",
+"T-meteora"
+],
+[
+"Sun",
+"Full",
+"T-meteora"
+],
+[
+"Height",
+"50 cm",
+"T-meteora"
+],
+[
+"Space",
+"25 cm",
+"T-meteora"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"T-meteora"
+],
+[
+"Sow outside",
+10,
+12,
+"#8EB69B",
+"T-meteora"
+],
+[
+"Move outside",
+5,
+6,
+"#4F9C8C",
+"T-meteora"
+],
+[
+"Move outside",
+11,
+12,
+"#4F9C8C",
+"T-meteora"
+],
+[
+"Flowers",
+3,
+5,
+"#E9B44C",
+"T-meteora"
+],
+[
+"Flowers",
+7,
+9,
+"#E9B44C",
+"T-meteora"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"130",
+"T-meteora"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{
+"depth": 0.6
+},
+[
+[
+"Johnny's says",
+"0.6 cm deep",
+"JF"
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+25,
+25
+]
+},
+[
+[
+"Sgaravatti says",
+"25 cm",
+"T-meteora"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"50 cm",
+"T-meteora"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

@@ -1,0 +1,135 @@
+{
+"en": "Columbine",
+"ar": "حلق الست",
+"say": "Nodding flowers with long spurs.",
+"facts": [
+[
+"Flowers",
+"Apr-Sep",
+"T-aquilegia"
+],
+[
+"Sun",
+"Full or half",
+"T-aquilegia"
+],
+[
+"Height",
+"70 cm",
+"T-aquilegia"
+],
+[
+"Space",
+"25 cm",
+"T-aquilegia"
+]
+],
+"cal": [
+[
+"Sow outside",
+4,
+6,
+"#8EB69B",
+"T-aquilegia"
+],
+[
+"Move outside",
+10,
+10,
+"#4F9C8C",
+"T-aquilegia"
+],
+[
+"Flowers",
+4,
+9,
+"#E9B44C",
+"T-aquilegia",
+"After a year"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"700",
+"T-aquilegia"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"21-28 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+25,
+25
+]
+},
+[
+[
+"Sgaravatti says",
+"25 cm",
+"T-aquilegia"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"70 cm",
+"T-aquilegia"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}

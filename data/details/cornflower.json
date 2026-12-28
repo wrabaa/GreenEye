@@ -1,0 +1,148 @@
+{
+"en": "Centaurea, cornflower",
+"ar": "قنطريون",
+"say": "Bright fringed flowers, good for cutting.",
+"facts": [
+[
+"Flowers",
+"May-Aug",
+"T-centaurea"
+],
+[
+"Sun",
+"Full or half",
+"T-centaurea"
+],
+[
+"Height",
+"90 cm",
+"T-centaurea"
+],
+[
+"Space",
+"30 cm",
+"T-centaurea"
+]
+],
+"cal": [
+[
+"Sow in a tray",
+8,
+8,
+"#DAF1DE",
+"T-centaurea"
+],
+[
+"Sow outside",
+4,
+5,
+"#8EB69B",
+"T-centaurea"
+],
+[
+"Move outside",
+1,
+1,
+"#4F9C8C",
+"T-centaurea"
+],
+[
+"Move outside",
+5,
+6,
+"#4F9C8C",
+"T-centaurea"
+],
+[
+"Flowers",
+5,
+8,
+"#E9B44C",
+"T-centaurea"
+]
+],
+"life": [],
+"ticks": [],
+"steps": [
+[
+"bag",
+"The bag",
+{},
+[
+[
+"Seeds in 1 gram",
+"220",
+"T-centaurea"
+],
+[
+"Where",
+"Majama Agri",
+""
+]
+]
+],
+[
+"sow",
+"Sow",
+{},
+[
+[
+"How deep",
+"No source yet",
+""
+]
+]
+],
+[
+"sprout",
+"Sprout",
+{},
+[
+[
+"Johnny's says",
+"7-14 days",
+"JF"
+]
+]
+],
+[
+"move",
+"Space",
+{
+"space": [
+30,
+30
+]
+},
+[
+[
+"Sgaravatti says",
+"30 cm",
+"T-centaurea"
+]
+]
+],
+[
+"grow",
+"Grow",
+{},
+[
+[
+"Height",
+"90 cm",
+"T-centaurea"
+],
+[
+"pH and EC, for towers",
+"No source yet",
+""
+],
+[
+"Lamp light, a day",
+"No source yet",
+""
+]
+]
+]
+]
+}
