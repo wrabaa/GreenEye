@@ -1,0 +1,134 @@
+{
+ "en": "Chinese lantern",
+ "ar": "الفانوس الصيني",
+ "say": "Orange paper lanterns. For looks, do not eat.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Sep",
+   "T-physalis"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-physalis"
+  ],
+  [
+   "Height",
+   "80 cm",
+   "T-physalis"
+  ],
+  [
+   "Space",
+   "50 cm",
+   "T-physalis"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   4,
+   "#DAF1DE",
+   "T-physalis"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-physalis"
+  ],
+  [
+   "Flowers",
+   7,
+   9,
+   "#E9B44C",
+   "T-physalis"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "600",
+     "T-physalis"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     50,
+     50
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "50 cm",
+     "T-physalis"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "80 cm",
+     "T-physalis"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

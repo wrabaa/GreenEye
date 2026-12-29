@@ -1,0 +1,146 @@
+{
+ "en": "Petunia, mixed",
+ "ar": "بيتونيا",
+ "say": "Trumpet flowers all summer.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Sep",
+   "T-pet"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-pet"
+  ],
+  [
+   "Height",
+   "40 cm",
+   "T-pet"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-pet"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   3,
+   "#DAF1DE",
+   "T-pet"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-pet"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-pet"
+  ],
+  [
+   "Flowers",
+   6,
+   9,
+   "#E9B44C",
+   "T-pet"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "10000",
+     "T-pet"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "6-10 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "6-12 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-pet"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "40 cm",
+     "T-pet"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "en": "Forget-me-not",
+ "ar": "لا تنساني",
+ "say": "Tiny sky blue flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Mar-May",
+   "T-miosot"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-miosot"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-miosot"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-miosot"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   6,
+   9,
+   "#DAF1DE",
+   "T-miosot"
+  ],
+  [
+   "Sow outside",
+   8,
+   9,
+   "#8EB69B",
+   "T-miosot"
+  ],
+  [
+   "Move outside",
+   9,
+   11,
+   "#4F9C8C",
+   "T-miosot"
+  ],
+  [
+   "Flowers",
+   3,
+   5,
+   "#E9B44C",
+   "T-miosot",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "1700",
+     "T-miosot"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "8-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-miosot"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-miosot"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

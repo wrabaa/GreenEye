@@ -1,0 +1,140 @@
+{
+ "en": "Pansy",
+ "ar": "بنفسج الفكر",
+ "say": "Flowers with little faces.",
+ "facts": [
+  [
+   "Flowers",
+   "Mar-Jul",
+   "T-viola"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-viola"
+  ],
+  [
+   "Height",
+   "20 cm",
+   "T-viola"
+  ],
+  [
+   "Space",
+   "25 cm",
+   "T-viola"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   7,
+   9,
+   "#DAF1DE",
+   "T-viola"
+  ],
+  [
+   "Move outside",
+   9,
+   11,
+   "#4F9C8C",
+   "T-viola"
+  ],
+  [
+   "Flowers",
+   3,
+   7,
+   "#E9B44C",
+   "T-viola",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "750",
+     "T-viola"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "4-7 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "6-10 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     25,
+     25
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "25 cm",
+     "T-viola"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "20 cm",
+     "T-viola"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

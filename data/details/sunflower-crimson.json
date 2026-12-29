@@ -1,0 +1,129 @@
+{
+ "en": "Sunflower, Crimson Queen",
+ "ar": "دوار الشمس الأحمر",
+ "say": "Deep red sunflowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Aug",
+   "T-gir-crim"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-gir-crim"
+  ],
+  [
+   "Height",
+   "200 cm",
+   "T-gir-crim"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-gir-crim"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-gir-crim"
+  ],
+  [
+   "Flowers",
+   7,
+   8,
+   "#E9B44C",
+   "T-gir-crim"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "30-50",
+     "T-gir-crim"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {},
+   [
+    [
+     "Sgaravatti says",
+     "200 cm",
+     "T-gir-crim"
+    ],
+    [
+     "Careful",
+     "looks like a misprint, the other sunflowers say 30 cm",
+     "T-gir-crim"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "200 cm",
+     "T-gir-crim"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

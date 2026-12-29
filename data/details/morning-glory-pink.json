@@ -1,0 +1,134 @@
+{
+ "en": "Morning glory, Mikado pink",
+ "ar": "مجد الصباح الوردي",
+ "say": "A climber with pink trumpets. Do not eat the seeds.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "T-ipo-mik"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-ipo-mik"
+  ],
+  [
+   "Height",
+   "300 cm",
+   "T-ipo-mik"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-ipo-mik"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-ipo-mik"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-ipo-mik"
+  ],
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "T-ipo-mik"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "35",
+     "T-ipo-mik"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "5-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-ipo-mik"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "300 cm",
+     "T-ipo-mik"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "en": "Ornamental cabbage",
+ "ar": "ملفوف ملون",
+ "say": "Winter colour, a rosette like a rose.",
+ "facts": [
+  [
+   "Colour",
+   "Oct-Mar",
+   "T-cavorn"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-cavorn"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-cavorn"
+  ],
+  [
+   "Space",
+   "50 cm",
+   "T-cavorn"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   6,
+   6,
+   "#DAF1DE",
+   "T-cavorn"
+  ],
+  [
+   "Move outside",
+   8,
+   8,
+   "#4F9C8C",
+   "T-cavorn"
+  ],
+  [
+   "Colour",
+   10,
+   12,
+   "#E9B44C",
+   "T-cavorn"
+  ],
+  [
+   "Colour",
+   1,
+   3,
+   "#E9B44C",
+   "T-cavorn"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "330",
+     "T-cavorn"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "10-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     50,
+     50
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "50 cm",
+     "T-cavorn"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-cavorn"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "en": "Snapdragon, dwarf",
+ "ar": "فم السمكة القزمية",
+ "say": "Short bushy snapdragons.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Sep",
+   "T-bocca-n"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-bocca-n"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-bocca-n"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-bocca-n"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-bocca-n"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-bocca-n"
+  ],
+  [
+   "Flowers",
+   7,
+   9,
+   "#E9B44C",
+   "T-bocca-n"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "7000",
+     "T-bocca-n"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "7-12 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-bocca-n"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-bocca-n"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "en": "Sunflower, ornamental",
+ "ar": "دوار الشمس الزينة",
+ "say": "Branching sunflowers for cutting.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Aug",
+   "T-gir-ara"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-gir-ara"
+  ],
+  [
+   "Height",
+   "160 cm",
+   "T-gir-ara"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-gir-ara"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-gir-ara"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-gir-ara"
+  ],
+  [
+   "Flowers",
+   7,
+   8,
+   "#E9B44C",
+   "T-gir-ara"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "40-50",
+     "T-gir-ara"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-gir-ara"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "160 cm",
+     "T-gir-ara"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

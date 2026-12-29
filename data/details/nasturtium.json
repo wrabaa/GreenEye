@@ -1,0 +1,141 @@
+{
+ "en": "Nasturtium",
+ "ar": "أبو خنجر",
+ "say": "Round leaves and hot colour flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Oct",
+   "T-nast"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-nast"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-nast"
+  ],
+  [
+   "Space",
+   "40 cm",
+   "T-nast"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   2,
+   3,
+   "#DAF1DE",
+   "T-nast"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-nast"
+  ],
+  [
+   "Move outside",
+   5,
+   5,
+   "#4F9C8C",
+   "T-nast"
+  ],
+  [
+   "Flowers",
+   6,
+   10,
+   "#E9B44C",
+   "T-nast"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "8",
+     "T-nast"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     40,
+     40
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "40 cm",
+     "T-nast"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-nast"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "en": "Marigold, French dwarf",
+ "ar": "قطيفة فرنسية قزمة",
+ "say": "Small bushy marigolds, orange and red.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Nov",
+   "T-tag-nana"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-tag-nana"
+  ],
+  [
+   "Height",
+   "20 cm",
+   "T-tag-nana"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-tag-nana"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-tag-nana"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-tag-nana"
+  ],
+  [
+   "Flowers",
+   7,
+   11,
+   "#E9B44C",
+   "T-tag-nana"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "300",
+     "T-tag-nana"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "4-7 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "5-7 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-tag-nana"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "20 cm",
+     "T-tag-nana"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "en": "Stock",
+ "ar": "منثور",
+ "say": "Thick scented flower spikes.",
+ "facts": [
+  [
+   "Flowers",
+   "Apr-Aug",
+   "T-quarant"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-quarant"
+  ],
+  [
+   "Height",
+   "60 cm",
+   "T-quarant"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-quarant"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   9,
+   "#8EB69B",
+   "T-quarant"
+  ],
+  [
+   "Flowers",
+   4,
+   8,
+   "#E9B44C",
+   "T-quarant",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "630",
+     "T-quarant"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "10-14 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-quarant"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "60 cm",
+     "T-quarant"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

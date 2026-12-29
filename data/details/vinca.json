@@ -1,0 +1,134 @@
+{
+ "en": "Vinca, rose",
+ "ar": "ونكا وردية",
+ "say": "Glossy leaves and flat pink flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "T-vinca"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-vinca"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-vinca"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-vinca"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   5,
+   "#DAF1DE",
+   "T-vinca"
+  ],
+  [
+   "Move outside",
+   6,
+   7,
+   "#4F9C8C",
+   "T-vinca"
+  ],
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "T-vinca"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "750",
+     "T-vinca"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "University of Missouri",
+     "10-15 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-vinca"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-vinca"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

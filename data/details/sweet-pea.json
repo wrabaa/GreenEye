@@ -1,0 +1,155 @@
+{
+ "en": "Sweet pea",
+ "ar": "البازلاء العطرية",
+ "say": "Scented climbing flowers. Not a food pea, never eat it.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Aug",
+   "T-pisello"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-pisello"
+  ],
+  [
+   "Height",
+   "200 cm",
+   "T-pisello"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-pisello"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   2,
+   3,
+   "#DAF1DE",
+   "T-pisello"
+  ],
+  [
+   "Sow outside",
+   9,
+   9,
+   "#8EB69B",
+   "T-pisello"
+  ],
+  [
+   "Sow outside",
+   5,
+   6,
+   "#8EB69B",
+   "T-pisello"
+  ],
+  [
+   "Move outside",
+   3,
+   6,
+   "#4F9C8C",
+   "T-pisello"
+  ],
+  [
+   "Move outside",
+   10,
+   10,
+   "#4F9C8C",
+   "T-pisello"
+  ],
+  [
+   "Flowers",
+   6,
+   8,
+   "#E9B44C",
+   "T-pisello"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "12",
+     "T-pisello"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-21 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-pisello"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "200 cm",
+     "T-pisello"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "en": "Cactus",
+ "ar": "صبار",
+ "say": "Spiny little plants, handle with care.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Dec",
+   "T-cacti"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-cacti"
+  ],
+  [
+   "Height",
+   "20-50 cm",
+   "T-cacti"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-cacti"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-cacti"
+  ],
+  [
+   "Flowers",
+   7,
+   12,
+   "#E9B44C",
+   "T-cacti"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "400",
+     "T-cacti"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-cacti"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "20-50 cm",
+     "T-cacti"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

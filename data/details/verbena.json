@@ -1,0 +1,146 @@
+{
+ "en": "Verbena",
+ "ar": "فربينا",
+ "say": "Flat heads of tiny flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Sep",
+   "T-verbena"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-verbena"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-verbena"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-verbena"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   4,
+   "#DAF1DE",
+   "T-verbena"
+  ],
+  [
+   "Sow outside",
+   5,
+   6,
+   "#8EB69B",
+   "T-verbena"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-verbena"
+  ],
+  [
+   "Flowers",
+   7,
+   9,
+   "#E9B44C",
+   "T-verbena"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "370",
+     "T-verbena"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-28 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "12-20 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-verbena"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-verbena"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

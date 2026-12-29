@@ -1,0 +1,139 @@
+{
+ "en": "Statice",
+ "ar": "ستاتيس",
+ "say": "Papery flowers that dry well.",
+ "facts": [
+  [
+   "Flowers",
+   "May-Sep",
+   "T-statice"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-statice"
+  ],
+  [
+   "Height",
+   "50 cm",
+   "T-statice"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-statice"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   2,
+   3,
+   "#DAF1DE",
+   "T-statice"
+  ],
+  [
+   "Sow outside",
+   3,
+   4,
+   "#8EB69B",
+   "T-statice"
+  ],
+  [
+   "Flowers",
+   5,
+   9,
+   "#E9B44C",
+   "T-statice"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "380",
+     "T-statice"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "5-14 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "15-20 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-statice"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "50 cm",
+     "T-statice"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

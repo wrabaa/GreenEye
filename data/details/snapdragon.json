@@ -1,0 +1,146 @@
+{
+ "en": "Snapdragon, tall",
+ "ar": "فم السمكة الطويلة",
+ "say": "Tall spikes for cutting.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Aug",
+   "T-bocca-a"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-bocca-a"
+  ],
+  [
+   "Height",
+   "70 cm",
+   "T-bocca-a"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-bocca-a"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   2,
+   3,
+   "#DAF1DE",
+   "T-bocca-a"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-bocca-a"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-bocca-a"
+  ],
+  [
+   "Flowers",
+   6,
+   8,
+   "#E9B44C",
+   "T-bocca-a"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "7000",
+     "T-bocca-a"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-14 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "7-12 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-bocca-a"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "70 cm",
+     "T-bocca-a"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

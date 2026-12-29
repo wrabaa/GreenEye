@@ -1,0 +1,146 @@
+{
+ "en": "Petunia, star",
+ "ar": "بيتونيا نجمية",
+ "say": "Purple flowers with a white star.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Sep",
+   "T-pet-st"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-pet-st"
+  ],
+  [
+   "Height",
+   "40 cm",
+   "T-pet-st"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-pet-st"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   3,
+   "#DAF1DE",
+   "T-pet-st"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-pet-st"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-pet-st"
+  ],
+  [
+   "Flowers",
+   6,
+   9,
+   "#E9B44C",
+   "T-pet-st"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "10000",
+     "T-pet-st"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "6-10 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "6-12 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-pet-st"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "40 cm",
+     "T-pet-st"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

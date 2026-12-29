@@ -1,0 +1,97 @@
+{
+ "en": "Marigold, tall double",
+ "ar": "قطيفة طويلة مزدوجة",
+ "say": "Big round pompons on tall plants.",
+ "facts": [
+  [
+   "Sun",
+   "Full",
+   "DL-tag"
+  ],
+  [
+   "Height",
+   "50-120 cm",
+   "RHS-tag"
+  ]
+ ],
+ "cal": [],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "4-7 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "5-7 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {},
+   [
+    [
+     "Space",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "50-120 cm",
+     "RHS-tag"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

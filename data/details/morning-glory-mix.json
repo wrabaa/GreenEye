@@ -1,0 +1,134 @@
+{
+ "en": "Morning glory, mixed",
+ "ar": "مجد الصباح الملون",
+ "say": "A climber with mixed colour trumpets. Do not eat the seeds.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "T-ipo-mix"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-ipo-mix"
+  ],
+  [
+   "Height",
+   "300 cm",
+   "T-ipo-mix"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-ipo-mix"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-ipo-mix"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-ipo-mix"
+  ],
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "T-ipo-mix"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "35",
+     "T-ipo-mix"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "5-14 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-ipo-mix"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "300 cm",
+     "T-ipo-mix"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

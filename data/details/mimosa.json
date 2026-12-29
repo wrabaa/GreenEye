@@ -1,0 +1,127 @@
+{
+ "en": "Sensitive plant",
+ "ar": "مستحية",
+ "say": "Leaves that fold when you touch them.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Sep",
+   "T-sensit"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-sensit"
+  ],
+  [
+   "Height",
+   "70 cm",
+   "T-sensit"
+  ],
+  [
+   "Space",
+   "40 cm",
+   "T-sensit"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   5,
+   5,
+   "#8EB69B",
+   "T-sensit"
+  ],
+  [
+   "Flowers",
+   7,
+   9,
+   "#E9B44C",
+   "T-sensit"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "170",
+     "T-sensit"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     40,
+     40
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "40 cm",
+     "T-sensit"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "70 cm",
+     "T-sensit"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

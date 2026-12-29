@@ -1,0 +1,146 @@
+{
+ "en": "Zinnia, Mexican",
+ "ar": "زينيا مكسيكية",
+ "say": "Small red flowers with yellow tips.",
+ "facts": [
+  [
+   "Flowers",
+   "Aug-Oct",
+   "T-zin-mex"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-zin-mex"
+  ],
+  [
+   "Height",
+   "60 cm",
+   "T-zin-mex"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-zin-mex"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-zin-mex"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-zin-mex"
+  ],
+  [
+   "Move outside",
+   4,
+   6,
+   "#4F9C8C",
+   "T-zin-mex"
+  ],
+  [
+   "Flowers",
+   8,
+   10,
+   "#E9B44C",
+   "T-zin-mex"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "250",
+     "T-zin-mex"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "3-5 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "5-7 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-zin-mex"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "60 cm",
+     "T-zin-mex"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

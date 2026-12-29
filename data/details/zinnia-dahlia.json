@@ -1,0 +1,146 @@
+{
+ "en": "Zinnia, dahlia flowered",
+ "ar": "زينيا داليا",
+ "say": "Big double flowers like dahlias.",
+ "facts": [
+  [
+   "Flowers",
+   "Aug-Oct",
+   "T-zin-dal"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-zin-dal"
+  ],
+  [
+   "Height",
+   "60 cm",
+   "T-zin-dal"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-zin-dal"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-zin-dal"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-zin-dal"
+  ],
+  [
+   "Move outside",
+   4,
+   6,
+   "#4F9C8C",
+   "T-zin-dal"
+  ],
+  [
+   "Flowers",
+   8,
+   10,
+   "#E9B44C",
+   "T-zin-dal"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "150",
+     "T-zin-dal"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "3-5 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "5-7 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-zin-dal"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "60 cm",
+     "T-zin-dal"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

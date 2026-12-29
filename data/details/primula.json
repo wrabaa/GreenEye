@@ -1,0 +1,135 @@
+{
+ "en": "Primula",
+ "ar": "بريميولا",
+ "say": "Bright early flowers for shade.",
+ "facts": [
+  [
+   "Flowers",
+   "Jan-Jun",
+   "T-primula"
+  ],
+  [
+   "Sun",
+   "Half shade",
+   "T-primula"
+  ],
+  [
+   "Height",
+   "25 cm",
+   "T-primula"
+  ],
+  [
+   "Space",
+   "25 cm",
+   "T-primula"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   5,
+   7,
+   "#DAF1DE",
+   "T-primula"
+  ],
+  [
+   "Move outside",
+   10,
+   12,
+   "#4F9C8C",
+   "T-primula"
+  ],
+  [
+   "Flowers",
+   1,
+   6,
+   "#E9B44C",
+   "T-primula",
+   "After a year"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "1000",
+     "T-primula"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     25,
+     25
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "25 cm",
+     "T-primula"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "25 cm",
+     "T-primula"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

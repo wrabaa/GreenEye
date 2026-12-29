@@ -1,0 +1,139 @@
+{
+ "en": "Portulaca",
+ "ar": "محكمة",
+ "say": "A low carpet that loves sun.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Oct",
+   "T-port"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-port"
+  ],
+  [
+   "Height",
+   "10 cm",
+   "T-port"
+  ],
+  [
+   "Space",
+   "15 cm",
+   "T-port"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-port"
+  ],
+  [
+   "Move outside",
+   5,
+   6,
+   "#4F9C8C",
+   "T-port"
+  ],
+  [
+   "Flowers",
+   6,
+   10,
+   "#E9B44C",
+   "T-port"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "10000",
+     "T-port"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "3-5 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "6-10 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     15,
+     15
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "15 cm",
+     "T-port"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "10 cm",
+     "T-port"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

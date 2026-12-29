@@ -1,0 +1,134 @@
+{
+ "en": "Scabiosa",
+ "ar": "زهرة الأرملة",
+ "say": "Pincushion flowers for cutting.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Sep",
+   "T-scab"
+  ],
+  [
+   "Sun",
+   "Full or half",
+   "T-scab"
+  ],
+  [
+   "Height",
+   "70 cm",
+   "T-scab"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-scab"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   4,
+   5,
+   "#DAF1DE",
+   "T-scab"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-scab"
+  ],
+  [
+   "Flowers",
+   6,
+   9,
+   "#E9B44C",
+   "T-scab"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "100",
+     "T-scab"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "10-12 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-scab"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "70 cm",
+     "T-scab"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

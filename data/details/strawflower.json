@@ -1,0 +1,115 @@
+{
+ "en": "Strawflower",
+ "ar": "زهرة القش",
+ "say": "Papery flowers that dry well.",
+ "facts": [
+  [
+   "Flowers",
+   "Jul-Oct",
+   "JM-straw"
+  ],
+  [
+   "Sun",
+   "Full",
+   "JM-straw"
+  ],
+  [
+   "Height",
+   "80 cm",
+   "JM-straw"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "JM-straw"
+  ]
+ ],
+ "cal": [
+  [
+   "Flowers",
+   7,
+   10,
+   "#E9B44C",
+   "JM-straw"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "7-10 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Jardiner Malin says",
+     "30 cm",
+     "JM-straw"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "80 cm",
+     "JM-straw"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

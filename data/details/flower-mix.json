@@ -1,0 +1,134 @@
+{
+ "en": "Garden flower mix",
+ "ar": "خليط أزهار",
+ "say": "Mixed annual flowers for a bed.",
+ "facts": [
+  [
+   "Flowers",
+   "Jun-Oct",
+   "T-misc"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-misc"
+  ],
+  [
+   "Height",
+   "60-80 cm",
+   "T-misc"
+  ],
+  [
+   "Space",
+   "20 cm",
+   "T-misc"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   3,
+   5,
+   "#8EB69B",
+   "T-misc"
+  ],
+  [
+   "Move outside",
+   4,
+   6,
+   "#4F9C8C",
+   "T-misc"
+  ],
+  [
+   "Flowers",
+   6,
+   10,
+   "#E9B44C",
+   "T-misc"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "350",
+     "T-misc"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Sprouting days",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     20,
+     20
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "20 cm",
+     "T-misc"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "60-80 cm",
+     "T-misc"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

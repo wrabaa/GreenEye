@@ -1,0 +1,134 @@
+{
+ "en": "Poppy",
+ "ar": "شقائق النعمان",
+ "say": "Silky red flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Apr-Sep",
+   "T-papav"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-papav"
+  ],
+  [
+   "Height",
+   "70 cm",
+   "T-papav"
+  ],
+  [
+   "Space",
+   "40 cm",
+   "T-papav"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow outside",
+   4,
+   4,
+   "#8EB69B",
+   "T-papav"
+  ],
+  [
+   "Move outside",
+   6,
+   6,
+   "#4F9C8C",
+   "T-papav"
+  ],
+  [
+   "Flowers",
+   4,
+   9,
+   "#E9B44C",
+   "T-papav"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "9000",
+     "T-papav"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "14-21 days",
+     "JF2"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     40,
+     40
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "40 cm",
+     "T-papav"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "70 cm",
+     "T-papav"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}

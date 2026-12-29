@@ -1,0 +1,146 @@
+{
+ "en": "Zinnia, Lilliput",
+ "ar": "زينيا قزمة",
+ "say": "Many small round flowers.",
+ "facts": [
+  [
+   "Flowers",
+   "Aug-Oct",
+   "T-zin-lil"
+  ],
+  [
+   "Sun",
+   "Full",
+   "T-zin-lil"
+  ],
+  [
+   "Height",
+   "30 cm",
+   "T-zin-lil"
+  ],
+  [
+   "Space",
+   "30 cm",
+   "T-zin-lil"
+  ]
+ ],
+ "cal": [
+  [
+   "Sow in a tray",
+   3,
+   4,
+   "#DAF1DE",
+   "T-zin-lil"
+  ],
+  [
+   "Sow outside",
+   4,
+   5,
+   "#8EB69B",
+   "T-zin-lil"
+  ],
+  [
+   "Move outside",
+   4,
+   6,
+   "#4F9C8C",
+   "T-zin-lil"
+  ],
+  [
+   "Flowers",
+   8,
+   10,
+   "#E9B44C",
+   "T-zin-lil"
+  ]
+ ],
+ "life": [],
+ "ticks": [],
+ "steps": [
+  [
+   "bag",
+   "The bag",
+   {},
+   [
+    [
+     "Seeds in 1 gram",
+     "150",
+     "T-zin-lil"
+    ],
+    [
+     "Where",
+     "Majama Agri",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sow",
+   "Sow",
+   {},
+   [
+    [
+     "How deep",
+     "No source yet",
+     ""
+    ]
+   ]
+  ],
+  [
+   "sprout",
+   "Sprout",
+   {},
+   [
+    [
+     "Johnny's says",
+     "3-5 days",
+     "JF2"
+    ],
+    [
+     "University of Missouri",
+     "5-7 days",
+     "MO-fl"
+    ]
+   ]
+  ],
+  [
+   "move",
+   "Space",
+   {
+    "space": [
+     30,
+     30
+    ]
+   },
+   [
+    [
+     "Sgaravatti says",
+     "30 cm",
+     "T-zin-lil"
+    ]
+   ]
+  ],
+  [
+   "grow",
+   "Grow",
+   {},
+   [
+    [
+     "Height",
+     "30 cm",
+     "T-zin-lil"
+    ],
+    [
+     "pH and EC, for towers",
+     "No source yet",
+     ""
+    ],
+    [
+     "Lamp light, a day",
+     "No source yet",
+     ""
+    ]
+   ]
+  ]
+ ]
+}
