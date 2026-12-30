@@ -126,10 +126,25 @@ function rows(){
   const q=words.trim().toLowerCase();
   const found=PLANTS.filter(p=>TEST[filter](p)&&(!q||[p.en,p.ar,...(p.types||[]).flat()].join(' ').toLowerCase().includes(q)));
   $('list').innerHTML=found.length?found.map((p,i)=>`<button class="row" data-id="${esc(p.id)}" aria-current="${p.id===picked}"><i></i><span>${i+1}. ${esc(p.en)}</span><small>${esc(right(p))}</small></button>`).join(''):'<p id="none">Nothing found</p>';
-  $('list').scrollTop=0;
-  if(found.length&&!found.some(p=>p.id===picked))show(found[0].id);
+  $('list').scrollTop=0;room();
+  if(found.length)show(found[0].id);
 }
-$('list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)show(r.dataset.id)});
+/* scrolling picks: the name at the top of the list is the one shown above it */
+const list=$('list');
+function room(){ /* empty space after the last name, so it can reach the top too */
+  list.style.paddingBottom=Math.max(34,list.clientHeight-38-34)+'px';
+}
+addEventListener('resize',room);
+let wait_=0;
+list.addEventListener('scroll',()=>{
+  clearTimeout(wait_);
+  wait_=setTimeout(()=>{
+    const all=list.querySelectorAll('.row');if(!all.length)return;
+    const r=all[Math.max(0,Math.min(all.length-1,Math.round(list.scrollTop/38)))];
+    if(r.dataset.id!==picked)show(r.dataset.id);
+  },60);
+},{passive:true});
+list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)open_(r.dataset.id)});
 
 /* ---------- all details of one plant ---------- */
 function source(code){
@@ -152,18 +167,24 @@ function full(d){
   }
   return h;
 }
-$('top').addEventListener('click',async()=>{
-  if(!picked)return;
-  try{if(!PLANTS.find(p=>p.id===picked).i)throw 0;$('all').innerHTML=full(await plant(picked))}catch{$('all').innerHTML='<h2>No page yet</h2>'}
-  $('details').hidden=false;$('all').scrollTop=0;
-});
+async function open_(id){
+  const p=PLANTS.find(x=>x.id===id);if(!p)return;
+  let h;
+  try{if(!p.i)throw 0;h=`<img class="big" src="../images/plants/${esc(id)}.webp" alt="">`+full(await plant(id))}
+  catch{h=`<h2>${esc(p.en)}</h2><p class="note">No page yet</p>`}
+  $('all').innerHTML=h;$('details').hidden=false;$('all').scrollTop=0;
+  if(history.state!=='plant')history.pushState('plant','');
+}
+function shut(){if(history.state==='plant')history.back();else $('details').hidden=true}
+addEventListener('popstate',()=>{$('details').hidden=true});
+$('top').addEventListener('click',()=>picked&&open_(picked));
 
 /* ---------- menu and sheets ---------- */
 function menu(open){$('tray').hidden=$('dim').hidden=!open;$('menu').setAttribute('aria-expanded',open)}
 $('menu').addEventListener('click',()=>menu($('tray').hidden));
 $('dim').addEventListener('click',()=>menu(false));
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menu(false);if(b.dataset.go==='sort')$('sort').hidden=false});
-for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.close'))s.hidden=true});
+for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.close')){if(s.id==='details')shut();else s.hidden=true}});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const c of $('chips').children)c.classList.toggle('on',c===b);$('sort').hidden=true;rows()});
 $('q').addEventListener('input',e=>{words=e.target.value;rows()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').blur();$('sort').hidden=true}});

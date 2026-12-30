@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .box span{display:block;font-size:10.5px;line-height:1.2}
 
 /* the names scroll; they fade out under the middle box and under Menu */
-#list{position:absolute;left:46px;width:310px;top:580px;bottom:42px;z-index:2;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:32px 0 34px;
+#list{position:absolute;left:46px;width:310px;top:580px;bottom:42px;z-index:2;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:38px 0 34px;
   -webkit-mask:linear-gradient(transparent 12px,rgba(0,0,0,.45) 26px,#000 36px,#000 calc(100% - 50px),rgba(0,0,0,.4) calc(100% - 30px),transparent calc(100% - 12px));
   mask:linear-gradient(transparent 12px,rgba(0,0,0,.45) 26px,#000 36px,#000 calc(100% - 50px),rgba(0,0,0,.4) calc(100% - 30px),transparent calc(100% - 12px))}
 #list::-webkit-scrollbar{display:none}
@@ -96,3 +96,13 @@ a{color:inherit;text-decoration:none}
 #intro h1{position:absolute;left:0;right:0;top:91%;transform:translateY(-50%);text-align:center;font-weight:400;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 #intro b{display:block;font-size:34px;font-weight:500;letter-spacing:6px;color:#e3c897}
 #intro span{display:block;font-size:11px;letter-spacing:3px;color:#b9b6ae;margin-top:4px}
+
+/* one plant: a full page */
+#details{padding:0;background:#111214}
+#details .inner{max-width:none;height:100%;border-radius:0;box-shadow:none;background:linear-gradient(#1b1c20,#101113)}
+#details .inner::before{display:none}
+#details .close{left:16px;right:auto;top:calc(env(safe-area-inset-top) + 12px);font-size:30px;line-height:30px;padding-bottom:4px}
+#all{border-radius:0;height:100%;padding:calc(env(safe-area-inset-top) + 56px) 22px calc(env(safe-area-inset-bottom) + 30px)}
+#all>*{max-width:520px;margin-left:auto;margin-right:auto}
+#all .big{display:block;width:240px;height:240px;object-fit:contain;margin-bottom:4px}
+#all h2{padding:8px 0 10px}
