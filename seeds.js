@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const get=f=>fetch('../'+f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const NOW=new Date().getMonth()+1, NEXT=NOW%12+1;
@@ -19,7 +19,7 @@ function fit(){
 if(navigator.standalone)document.documentElement.classList.add('app');
 addEventListener('resize',fit);fit();
 const bg=$('bg');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){bg.removeAttribute('autoplay');bg.pause()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('leafly-still')==='1'){bg.removeAttribute('autoplay');bg.pause()}
 else addEventListener('touchstart',()=>bg.paused&&bg.play().catch(()=>{}),{passive:true});
 
 /* ---------- one plant's data: the family first, the plant's own lines on top ---------- */
@@ -104,7 +104,7 @@ function boxes(p,d){
 async function show(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
   picked=id;
-  if(p.i)$('img').src=`small/${id}.webp`; /* picture first, never waits for the data */
+  if(p.i)$('img').src=`images/seeds/${id}.webp`; /* picture first, never waits for the data */
   $('img').hidden=!p.i;
   let d;try{if(!p.i)throw 0;d=await plant(id)}catch{d={en:p.en,say:'No page yet',facts:[],steps:[],cal:[]}}
   if(picked!==id)return;
@@ -163,7 +163,7 @@ function ahead(n){
   for(let k=Math.max(0,n-8);k<Math.min(all.length,n+20);k++){
     const id=all[k].dataset.id,p=PLANTS.find(x=>x.id===id);
     if(!p?.i||ready.has(id))continue;
-    const im=new Image();im.src=`small/${id}.webp`;ready.set(id,im);
+    const im=new Image();im.src=`images/seeds/${id}.webp`;ready.set(id,im);
     plant(id).catch(()=>ready.delete(id));
   }
 }
@@ -208,7 +208,7 @@ async function open_(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
   seen=id;
   let h;
-  try{if(!p.i)throw 0;h=`<img class="big" src="../images/plants/${esc(id)}.webp" alt="">`+full(await plant(id))}
+  try{if(!p.i)throw 0;h=`<img class="big" src="images/plants/${esc(id)}.webp" alt="">`+full(await plant(id))+`<a class="more" href="plant.html#${esc(id)}">Full plant page: sources and seed codes</a>`}
   catch{h=`<h2>${esc(p.en)}</h2><p class="note">No page yet</p>`}
   if(id!==seen)return;
   $('all').innerHTML=h;$('details').hidden=false;$('all').scrollTop=0;
@@ -230,7 +230,7 @@ $('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('q').addEventListener('input',e=>{words=e.target.value;rows()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').blur();$('sort').hidden=true}});
 document.querySelectorAll('#tray i').forEach((i,n)=>{
-  const d=[ICON.sprout,'<path d="M3 13h18l-2 7H5ZM8 13V9M16 13V9M8 9C5 9 4 7 4 5c3 0 4 1 4 4ZM16 9c3 0 4-2 4-4-3 0-4 1-4 4Z"/>','<path d="M9 8h6v11H9ZM5 22h14M12 2v6M9 12c-3 0-5-2-5-4 3 0 5 1 5 4ZM15 16c3 0 5-2 5-4-3 0-5 1-5 4Z"/>',ICON.water,'<path d="M4 7h16M7 12h10M10 17h4"/>'][n];
+  const d=[ICON.sprout,'<path d="M3 13h18l-2 7H5ZM8 13V9M16 13V9M8 9C5 9 4 7 4 5c3 0 4 1 4 4ZM16 9c3 0 4-2 4-4-3 0-4 1-4 4Z"/>','<path d="M9 8h6v11H9ZM5 22h14M12 2v6M9 12c-3 0-5-2-5-4 3 0 5 1 5 4ZM15 16c3 0 5-2 5-4-3 0-5 1-5 4Z"/>',ICON.water,'<path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 5v6M9 13v6"/>','<path d="M4 7h16M7 12h10M10 17h4"/>'][n];
   i.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e6d2a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`)}")`;
 });
 

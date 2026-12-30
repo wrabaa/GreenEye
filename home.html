@@ -37,8 +37,8 @@
 #sky>img{position:absolute;z-index:-1;left:38px;top:0;width:42%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 10px 16px rgba(8,7,6,.55));animation:float 7s ease-in-out infinite}
 #sky~#today{padding-top:2px}
 #sky:empty{display:none}#sky .off{display:block;margin:0 auto;padding:14px;background:none;border:0;color:inherit;opacity:.65;font:300 14px Tight,system-ui,sans-serif}
-#where{width:min(320px,86vw);padding:24px 22px 16px;border:0;border-radius:26px;background:#0d2a2b;color:var(--g6);text-align:center;font:300 15px Tight,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-#where::backdrop{background:rgba(3,14,15,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#where{width:min(320px,86vw);padding:24px 22px 16px;border:0;border-radius:26px;background:#1c1b1d;color:var(--g6);text-align:center;font:300 15px Tight,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#where::backdrop{background:rgba(11,10,12,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #where h3{margin:0;font-weight:300;font-size:21px}#where p{margin:8px 0 18px;opacity:.75}
 #where button{outline:0;display:block;width:100%;border:0;border-radius:24px;padding:13px;font:300 17px Tight,system-ui,sans-serif}#where .yes{background:var(--g6);color:#121113}#where{margin-top:8vh;max-height:80vh}#where form{display:grid;gap:8px}#where input{width:100%;box-sizing:border-box;border:0;border-radius:24px;padding:13px;text-align:center;background:rgba(255,255,255,.1);color:inherit;font:300 17px Tight,system-ui,sans-serif;outline:0}
 #where .hit{margin-top:8px;background:rgba(255,255,255,.08);color:inherit;font-size:15px}#where #hits{margin-top:6px}#where .again{background:none;color:inherit;margin-top:6px;font-size:15px}
@@ -103,7 +103,7 @@ section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,san
 /* Settings rows: cards you can press */
 #prefs button[data-do]{justify-content:flex-start;gap:12px;min-height:66px;margin:0 0 8px;padding:9px 16px 9px 10px;border:0;border-radius:24px;color:var(--g6);-webkit-tap-highlight-color:transparent;transition:transform .15s}
 #prefs button[data-do]:active{transform:scale(.97)}
-#prefs button i{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(rgba(0,6,5,.55),rgba(0,14,12,.3));box-shadow:inset 0 0 0 1px rgba(246,221,170,.3),inset 0 -5px 10px -5px rgba(250,232,196,.45),0 6px 12px -6px rgba(8,7,6,.9)}
+#prefs button i{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(rgba(0,6,5,.55),rgba(9,8,10,.3));box-shadow:inset 0 0 0 1px rgba(246,221,170,.3),inset 0 -5px 10px -5px rgba(250,232,196,.45),0 6px 12px -6px rgba(8,7,6,.9)}
 #prefs button i svg{width:23px;height:23px;fill:none;stroke:#E9B44C;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #prefs button span{flex:1;min-width:0}#prefs button[data-do] small{display:block;margin-top:2px;text-align:left}
 #prefs u{flex:none;text-decoration:none}
@@ -178,7 +178,7 @@ const CLIPS=(()=>{try{const now=JSON.parse(sessionStorage.getItem('leafly-now'))
   try{localStorage.setItem('leafly-clips',JSON.stringify(c));sessionStorage.setItem('leafly-now',JSON.stringify(c))}catch{}return c})();
 let page=0;
 PAGES.forEach((p,i)=>{
-  $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${p[0].replace(' ','\n')}</span></button>`);
+  $('menu').insertAdjacentHTML('beforeend',`<button class="pill" aria-label="${p[0]}"><b><svg viewBox="-12 -12 24 24"><path d="${p[1]}"/></svg></b><span>${(i===1?'Seeds':p[0]).replace(' ','\n')}</span></button>`);
   const f=CLIPS[i];
   $('track').insertAdjacentHTML('beforeend',`<section aria-label="${p[0]}">${f?`<div class="top"><video src="animation/${f}.mp4" poster="images/${f}.jpg" muted playsinline preload="auto" aria-hidden="true"></video></div>`:''}<h1>${p[0]}</h1><p>${p[0]==='Nutrition'?'Not built yet':f.replace('-',' ')}</p></section>`);
 });
@@ -193,7 +193,7 @@ function play(){films.forEach((v,k)=>{if(!v)return;if(still()){v.pause();if(v.cu
   else if(k===page&&!document.hidden){if(v.paused)v.play().catch(()=>{})}else v.pause()})}
 document.addEventListener('visibilitychange',play);
 addEventListener('touchend',play,{passive:true}); // Low Power Mode stops clips until the first touch
-function go(i){const old=page;page=Math.max(0,Math.min(PAGES.length-1,i));
+function go(i){if(i===1){location.replace('seeds.html');return} /* page 1 is Seeds now */const old=page;page=Math.max(0,Math.min(PAGES.length-1,i));
   if(old!==page){$('set').classList.remove('away');setTimeout(()=>{if(page!==old)views[old].scrollTop=0},450)} /* the page he left goes back to its top */ tabs.forEach((b,k)=>k===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));views.forEach((v,k)=>v.inert=k!==page);place(0);play()}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 // Swipe: the page follows the finger.

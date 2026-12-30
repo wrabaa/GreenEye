@@ -33,7 +33,7 @@ html body :is(#nu .seg [aria-pressed=true],#nu .seg input.on,.row.tank .btn.on,#
 html body #kind{gap:10px}html body #kind button{min-width:110px}html body #kind button::after{display:none}
 html body #bar #view{box-shadow:none;gap:6px}html body #bar #view button{margin:0;min-height:42px;height:42px}html body #bar #sort{height:42px;padding:0 16px!important}
 /* one box to type or choose in: sunk into its card */
-html body :is(.grid input,.grid select,.pw .grid input,.pw .grid select,.two input,.row.tank input,dialog input,#where input,#nu .seg input:not(.on)){border:0;border-radius:16px;min-height:48px;text-align:center;color:var(--g6,#eee8dc);background:linear-gradient(rgba(0,4,4,.78),rgba(0,12,12,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.7),inset 0 -1px 1px rgba(238,224,196,.2),0 1px 0 rgba(238,224,196,.16)}
+html body :is(.grid input,.grid select,.pw .grid input,.pw .grid select,.two input,.row.tank input,dialog input,#where input,#nu .seg input:not(.on)){border:0;border-radius:16px;min-height:48px;text-align:center;color:var(--g6,#eee8dc);background:linear-gradient(rgba(0,4,4,.78),rgba(8,7,9,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.7),inset 0 -1px 1px rgba(238,224,196,.2),0 1px 0 rgba(238,224,196,.16)}
 /* one card: the same round corners */
 html body :is(.box,.card,.tw,.wheel,.step,.lc,#list .plant,#found button,#towersPick button){border-radius:24px}
 /* list rows that open something are cards too: the Plants list, and the two choosing sheets */
@@ -42,9 +42,9 @@ html body :is(#list .plant,#found button,#towersPick button)::before{content:"";
 html body #list .plant{margin:0 0 10px;padding:6px 14px 6px 4px}html body #list .plant:has(img){margin-bottom:10px;min-height:122px}
 html body #found button{margin-bottom:8px;padding:4px 10px}html body #towersPick button{margin-bottom:8px;padding:0 18px}
 /* one sheet and one pop-up */
-html body dialog:is(#prefs,#sheet,#pick,#move,#where,:not([class]):not([id])){background:#0B2A2B}
+html body dialog:is(#prefs,#sheet,#pick,#move,#where,:not([class]):not([id])){background:#1c1b1d}
 /* one small round button to take something away */
-html body :is([data-del],[data-unpick]){position:relative;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(rgba(0,6,5,.5),rgba(0,14,12,.25));box-shadow:inset 0 0 0 1px rgba(246,221,170,.3),inset 0 -5px 10px -5px rgba(250,232,196,.4)}
+html body :is([data-del],[data-unpick]){position:relative;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(rgba(0,6,5,.5),rgba(9,8,10,.25));box-shadow:inset 0 0 0 1px rgba(246,221,170,.3),inset 0 -5px 10px -5px rgba(250,232,196,.4)}
 html body [data-unpick]::before{display:none}
 html body #list .plant{padding:6px 14px 6px 8px}html body #list .pic img{width:88px;height:100px}
 html body #found{padding-top:10px;height:calc(100% - 56px)}

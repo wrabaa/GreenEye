@@ -1,6 +1,6 @@
 // Settings: the button on top of the first page. Everything here stays on the phone.
 (()=>{
-const VERSION='1.91';
+const VERSION='1.94';
 document.body.insertAdjacentHTML('beforeend','<dialog id="prefs" aria-label="Settings"></dialog>');
 const box=document.getElementById('prefs'),get=k=>{try{return localStorage.getItem(k)}catch{return null}},json=(k,d)=>{try{return JSON.parse(get(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const PARTS=[['sky','Weather'],['todo','To do today'],['trays','Seed trays'],['towers','My towers'],['sow','Sow this month'],['ready','Ready soon'],['next','Get ready for next month']];
@@ -47,3 +47,5 @@ box.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b){if
   const y=box.scrollTop;draw();box.scrollTop=y});
 document.getElementById('set').addEventListener('click',()=>{said='';draw();box.showModal();box.scrollTop=0;document.activeElement?.blur()});
 })();
+// the Menu on page 1 opens Settings through this address
+if(/[?&]settings/.test(location.search))document.getElementById('set').click();

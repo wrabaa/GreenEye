@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leafly">
+<meta name="theme-color" content="#101113">
+<link rel="apple-touch-icon" href="images/icon-apple.png?v=2">
+<link rel="icon" type="image/png" href="images/icon.png?v=2">
+<title>Leafly</title>
+<!-- Page 1, "Seeds": one list, the picture and the year clock on top. -->
+<link rel="stylesheet" href="seeds.css">
+</head><body>
+<video id="bg" src="look/bg.mp4" poster="look/bg.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<div id="veil" aria-hidden="true"></div>
+
+<main id="stage">
+  <div class="panel" id="back"></div>
+  <div class="panel" id="card"></div>
+  <button id="top" aria-label="All details">
+    <span id="pic"><img id="img" alt=""></span>
+    <span id="name"></span>
+    <span id="say"></span>
+  </button>
+
+  <div id="list" aria-label="Seeds"></div>
+
+  <section class="panel" id="mid">
+    <div class="box" id="b0"></div><div class="box" id="b1"></div>
+    <svg id="ring" viewBox="0 0 200 200" role="img"></svg>
+    <div class="box" id="b2"></div><div class="box" id="b3"></div>
+  </section>
+
+  <div id="dim" hidden></div>
+  <nav id="tray" class="panel" hidden>
+    <button data-go="seeds" class="on"><i></i><span>Seeds</span></button>
+    <a href="home.html#trays"><i></i><span>Trays</span></a>
+    <a href="home.html#towers"><i></i><span>Tower</span></a>
+    <a href="home.html#nutrition"><i></i><span>Nutrition</span></a>
+    <a href="home.html?settings#trays"><i></i><span>Settings</span></a>
+    <button data-go="sort"><i></i><span>Sort</span></button>
+  </nav>
+  <button id="menu" class="panel" aria-expanded="false">Menu</button>
+</main>
+
+<div id="sort" class="sheet" hidden role="dialog" aria-label="Sort">
+  <div class="panel inner">
+    <button class="close" aria-label="Close">&#10005;</button>
+    <h2>Sort</h2>
+    <input id="q" type="search" placeholder="Search" autocomplete="off">
+    <h3>Show</h3>
+    <div id="chips">
+      <button data-f="all" class="on">All</button>
+      <button data-f="food">Food</button>
+      <button data-f="flowers">Flowers</button>
+      <button data-f="this">Sow this month</button>
+      <button data-f="next">Sow next month</button>
+      <button data-f="tower">Tower</button>
+      <button data-f="soil">Soil</button>
+    </div>
+    <h3>Order</h3>
+    <div id="order">
+      <button data-o="ours" class="on">Our order</button>
+      <button data-o="az">A to Z</button>
+      <button data-o="fast">Fastest first</button>
+      <button data-o="small">Smallest first</button>
+    </div>
+    <p>Months are from the Italian booklet and the seed makers. Lettuce uses Lebanon coast months.</p>
+  </div>
+</div>
+
+<div id="details" class="sheet" hidden role="dialog" aria-label="Details">
+  <div class="panel inner">
+    <button class="close" aria-label="Back">&#8249;</button>
+    <span id="count"></span>
+    <div id="all"></div>
+  </div>
+</div>
+<script src="seeds.js"></script>
+<script src="offline.js"></script>
+</body></html>

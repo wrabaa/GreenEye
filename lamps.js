@@ -5,7 +5,7 @@ const css=document.createElement('style');css.textContent=`
 .lc *{box-sizing:border-box}
 .lc .in{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .lc label{grid-column:span 2;min-width:0;font-size:12px;color:#c4bfb4;text-align:center}.lc label.half{grid-column:span 3}
-.lc input{display:block;width:100%;height:44px;margin:3px 0 0;padding:0;border:0;border-radius:16px;background:linear-gradient(rgba(0,4,4,.78),rgba(0,12,12,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.85),inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(238,224,196,.22),0 1px 0 rgba(238,224,196,.2);color:#eee8dc;font:inherit;font-size:19px;text-align:center;-webkit-appearance:none;appearance:textfield}
+.lc input{display:block;width:100%;height:44px;margin:3px 0 0;padding:0;border:0;border-radius:16px;background:linear-gradient(rgba(0,4,4,.78),rgba(8,7,9,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.85),inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(238,224,196,.22),0 1px 0 rgba(238,224,196,.2);color:#eee8dc;font:inherit;font-size:19px;text-align:center;-webkit-appearance:none;appearance:textfield}
 .lc input::-webkit-outer-spin-button,.lc input::-webkit-inner-spin-button{-webkit-appearance:none}
 .lc .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .lc .out div{border-radius:20px;text-align:center;padding:9px 4px}

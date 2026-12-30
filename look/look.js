@@ -3,7 +3,7 @@
 const film=document.createElement('video');film.id='gbg';film.muted=true;film.loop=true;film.playsInline=true;film.autoplay=true;
 film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');film.poster='look/bg.jpg';film.src='look/bg.mp4';
 const shade=document.createElement('div');shade.id='gshade';document.body.prepend(film,shade);
-film.play().catch(()=>{});addEventListener('touchend',()=>film.play().catch(()=>{}),{passive:true});
+const run=()=>{if(localStorage.getItem('leafly-still')!=='1')film.play().catch(()=>{});else{film.autoplay=false;film.pause()}};run();addEventListener('touchend',run,{passive:true});
 if(!document.getElementById('menu'))return;
 const b=document.createElement('button');b.id='gmenu';b.textContent='Menu';document.body.append(b);
 const html=document.documentElement;

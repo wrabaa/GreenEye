@@ -12,59 +12,41 @@
 <link rel="icon" type="image/png" href="images/icon.png?v=2">
 <title>Leafly</title>
 <style>
-/* Leafly colours, dark to light */
-:root{--g1:#121113;--g2:#1a191c;--g3:#26242a;--g4:#4a4032;--g5:#c9ad7c;--g6:#eee8dc}
-html,body{margin:0;height:100%;background:var(--g1);overflow:hidden;overscroll-behavior:none}
-#clip{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;object-position:center}
-/* The soil. The capsule stands in it: the crumbs behind and in front of the glass are cut to the capsule's place in the clip,
-   so everything here is measured in screen heights, like the clip itself. */
-#soil{position:fixed;left:50%;top:69vh;top:69.01lvh;width:60vh;width:60lvh;transform:translateX(-50%);pointer-events:none}
-/* The last part goes into the page colour, solid at the very end so no edge can show there */
-#fade{position:fixed;left:0;width:100vw;height:150px;top:calc(100vh - 150px);top:calc(100lvh - 150px);pointer-events:none;background:linear-gradient(rgba(18,17,19,0),var(--g1) calc(100% - 40px))}
-/* Opened from the Home Screen icon: iOS 26 makes the page too short by the clock bar (WebKit bug 301108),
-   which leaves an empty strip at the bottom. A page as tall as the whole screen removes it. */
-html.app,html.app body{height:100vh;overflow:visible}
-/* The name, under the capsule so the animation stays clear */
-@font-face{font-family:Heavy;src:url(look/montserrat.woff2)}@font-face{font-family:Thin;font-weight:300;src:url(look/montserrat.woff2)}
-#name{position:fixed;left:0;width:100vw;top:91vh;top:91lvh;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--g6);text-shadow:0 1px 10px rgba(18,17,19,.35);font-weight:400}
-#name b{opacity:.82;font:400 44px/1.02 Heavy;letter-spacing:-.5px}#name small{opacity:.6;font:300 11px/1 Thin;margin-top:7px;min-height:11px}#name span{opacity:.9;font:300 12.4px/1 Thin;letter-spacing:.2px;margin-top:5px}
+@font-face{font-family:M;src:url(look/montserrat.woff2);font-weight:100 900}
+html,body{margin:0;height:100%;background:#0b0b0d;overflow:hidden;font-family:M,system-ui,sans-serif}
+html.app,html.app body{height:100vh}
+#intro{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;transition:opacity .3s}
+#intro img,#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro video,#grown{opacity:0;transition:opacity .25s}
+#intro .on{opacity:1}
+h1{position:absolute;left:0;right:0;top:91%;margin:0;transform:translateY(-50%);text-align:center;font-weight:400;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+h1 b{display:block;font-size:34px;font-weight:500;letter-spacing:6px;color:#e3c897}
+h1 span{display:block;font-size:11px;letter-spacing:3px;color:#b9b6ae;margin-top:4px}
 :root{--note:86vh}
-body{transition:opacity .3s}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 </head>
 <body>
-<!-- Plays once (5 s), rests on the grown plant 1 s, then opens the app by itself. A tap opens it sooner. -->
-<video id="clip" src="animation/intro.mp4" poster="images/intro.jpg" autoplay muted playsinline preload="auto" aria-label="Leafly: a seed grows into a small plant"></video>
-<img id="soil" src="images/intro-soil.webp" alt=""><div id="fade"></div><h1 id="name"><b>LEAFLY</b><span>GROW YOUR OWN</span><small id="ver"></small></h1>
+<!-- The opening: the seed grows (5 s), rests on the grown plant 1 s, then page 1. A tap opens it sooner. -->
+<div id="intro" role="button" aria-label="Leafly. Tap to skip the opening">
+  <img src="images/intro-start.jpg" alt="">
+  <video src="animation/intro.mp4" muted playsinline preload="auto"></video>
+  <img id="grown" src="images/intro.jpg" alt="">
+  <h1><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
+</div>
 <script>
 try{['leafly-now','leafly-plants'].forEach(k=>sessionStorage.removeItem(k))}catch{} // a new opening: new clips
-const clip=document.getElementById('clip');
-fetch('settings.js').then(r=>r.text()).then(t=>{const v=t.match(/VERSION='([\d.]+)'/);if(v)document.getElementById('ver').textContent='Version '+v[1]}).catch(()=>{});
-const INTRO=6000; // from the moment the clip starts moving
-let gone=false,timer;
-let held=false,sx=0,sy=0;
-function enter(){if(gone||held)return;gone=true;clearTimeout(timer);document.body.style.opacity=0;setTimeout(()=>location.replace('home.html'),300)}
-document.addEventListener('click',enter);
-// Counts from the first moving frame. If iPhone Low Power Mode blocks the clip, the same time counts from opening.
-timer=setTimeout(enter,INTRO+1500);
-clip.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(enter,INTRO)},{once:true});
-// Get page one ready while the clip plays
-// If the saved clip will not play as a stream, load it whole and try once more.
-clip.addEventListener('error',()=>{if(clip.src.startsWith('blob:'))return;fetch('animation/intro.mp4').then(r=>r.blob()).then(b=>{clip.src=URL.createObjectURL(b);clip.play().catch(()=>{})}).catch(()=>{})});
+(()=>{const box=document.getElementById('intro'),v=box.querySelector('video'),end=()=>document.getElementById('grown').classList.add('on');
+  let gone=false;
+  const enter=()=>{if(gone)return;gone=true;box.style.opacity=0;setTimeout(()=>location.replace('seeds.html'),300)};
+  box.addEventListener('click',enter);
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+  v.addEventListener('ended',()=>{end();setTimeout(enter,1000)});
+  /* if the phone blocks the clip (Low Power Mode), show the grown plant instead */
+  v.play().catch(()=>{end();setTimeout(enter,2000)});
+  setTimeout(enter,8000);
+})();
 </script>
-<script>
-// Pull down works here too. While his finger pulls, the intro waits.
-const still=document.createElement('div');window.pullTarget=()=>still;
-addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(!held&&!gone&&e.touches[0].clientY-sy>6){held=true;clearTimeout(timer)}},{passive:true});
-let looking=false;
-const go_on=ms=>{held=false;looking=false;clearTimeout(timer);timer=setTimeout(enter,ms)};
-for(const n of['touchend','touchcancel'])addEventListener(n,()=>setTimeout(()=>{if(held&&!looking)go_on(1500)},0));
-addEventListener('refreshing',()=>{looking=true;held=true;clearTimeout(timer)});
-addEventListener('refreshed',()=>go_on(1700));
-</script>
-<script src="refresh.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>
