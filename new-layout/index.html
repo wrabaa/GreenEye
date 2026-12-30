@@ -5,13 +5,36 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leafly new">
 <meta name="theme-color" content="#101113">
-<link rel="apple-touch-icon" href="../images/icon-apple.png">
+<link rel="apple-touch-icon" href="icon-apple.png">
+<link rel="icon" type="image/png" href="icon.png">
 <title>Leafly, new layout</title>
 <!-- New layout of page 1 "Seeds", a trial next to the live app. It reads the app's own data and pictures. -->
 <link rel="stylesheet" href="style.css">
 </head><body>
 <video id="bg" src="bg.mp4?v=3" poster="bg.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
 <div id="veil" aria-hidden="true"></div>
+
+<!-- Opening: the seed grows (5 s), rests on the grown plant 1 s, then the page. A tap skips it. Once per opening. -->
+<div id="intro" role="button" aria-label="Leafly. Tap to skip the opening">
+  <img src="intro-start.jpg" alt="">
+  <video src="intro.mp4" muted playsinline preload="auto"></video>
+  <img id="grown" src="intro-end.jpg" alt="">
+  <h1><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
+</div>
+<script>
+(()=>{const box=document.getElementById('intro');
+  try{if(sessionStorage.getItem('leafly-new-seen')){box.remove();return}sessionStorage.setItem('leafly-new-seen','1')}catch{}
+  const v=box.querySelector('video'),end=()=>document.getElementById('grown').classList.add('on');
+  let gone=false;
+  const enter=()=>{if(gone)return;gone=true;box.classList.add('gone');setTimeout(()=>box.remove(),700)};
+  box.addEventListener('click',enter);
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+  v.addEventListener('ended',()=>{end();setTimeout(enter,1000)});
+  /* if the phone blocks the clip (Low Power Mode), show the grown plant instead */
+  v.play().catch(()=>{end();setTimeout(enter,2000)});
+  setTimeout(enter,8000);
+})();
+</script>
 
 <main id="stage">
   <div class="panel" id="back"></div>

@@ -85,3 +85,14 @@ a{color:inherit;text-decoration:none}
 .line b{font-weight:400;text-align:right}
 .line a{display:inline-block;margin-left:6px;font-size:10px;color:var(--gold);text-decoration:underline}
 .note{font-size:12px;color:var(--soft);padding-top:8px}
+
+/* the opening */
+#intro{position:fixed;inset:0;z-index:20;background:#0b0b0d;transition:opacity .6s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro img,#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro video,#grown{opacity:0;transition:opacity .25s}
+#grown{transition:opacity .8s}
+#intro .on{opacity:1}
+#intro h1{position:absolute;left:0;right:0;top:91%;transform:translateY(-50%);text-align:center;font-weight:400;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+#intro b{display:block;font-size:34px;font-weight:500;letter-spacing:6px;color:#e3c897}
+#intro span{display:block;font-size:11px;letter-spacing:3px;color:#b9b6ae;margin-top:4px}
