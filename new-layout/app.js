@@ -104,9 +104,11 @@ function boxes(p,d){
 async function show(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
   picked=id;
+  if(p.i)$('img').src=`small/${id}.webp`; /* picture first, never waits for the data */
+  $('img').hidden=!p.i;
   let d;try{if(!p.i)throw 0;d=await plant(id)}catch{d={en:p.en,say:'No page yet',facts:[],steps:[],cal:[]}}
   if(picked!==id)return;
-  if(p.i)$('img').src=`../images/plants/${id}.webp`;$('img').alt=d.en||p.en;$('img').hidden=!p.i;
+  $('img').alt=d.en||p.en;
   $('name').textContent=d.en||p.en;$('say').textContent=(d.say||'').replace(/\.$/,'');
   const n=$('name');n.style.fontSize='20px';while(n.scrollWidth>n.clientWidth&&parseFloat(n.style.fontSize)>13)n.style.fontSize=parseFloat(n.style.fontSize)-1+'px';
   const y=$('say');y.style.fontSize='11px';while(y.scrollWidth>y.clientWidth&&parseFloat(y.style.fontSize)>9)y.style.fontSize=parseFloat(y.style.fontSize)-.5+'px';
@@ -135,7 +137,7 @@ function rows(){
   if(ORDER[order])found.sort(ORDER[order]);
   $('list').innerHTML=found.length?found.map((p,i)=>`<button class="row" data-id="${esc(p.id)}" aria-current="${p.id===picked}"><i></i><span>${i+1}. ${esc(p.en)}</span><small>${esc(right(p))}</small></button>`).join(''):'<p id="none">Nothing found</p>';
   $('list').scrollTop=0;room();
-  if(found.length)show(found[0].id);
+  if(found.length){show(found[0].id);ahead(0)}
 }
 /* scrolling picks: the name at the top of the list is the one shown above it */
 const list=$('list');
@@ -144,15 +146,27 @@ function room(){ /* empty space after the last name, so it can reach the top too
   list.style.paddingBottom=Math.max(34,list.clientHeight-ROW-22)+'px';
 }
 addEventListener('resize',room);
-let wait_=0;
+/* change while the finger is still moving: once per screen frame */
+let frame=0;
 list.addEventListener('scroll',()=>{
-  clearTimeout(wait_);
-  wait_=setTimeout(()=>{
+  frame||=requestAnimationFrame(()=>{
+    frame=0;
     const all=list.querySelectorAll('.row');if(!all.length)return;
-    const r=all[Math.max(0,Math.min(all.length-1,Math.round(list.scrollTop/ROW)))];
-    if(r.dataset.id!==picked)show(r.dataset.id);
-  },60);
+    const n=Math.max(0,Math.min(all.length-1,Math.round(list.scrollTop/ROW)));
+    if(all[n].dataset.id!==picked){show(all[n].dataset.id);ahead(n)}
+  });
 },{passive:true});
+/* fetch the pictures and data around this name before they are needed */
+const ready=new Map();
+function ahead(n){
+  const all=list.querySelectorAll('.row');
+  for(let k=Math.max(0,n-8);k<Math.min(all.length,n+20);k++){
+    const id=all[k].dataset.id,p=PLANTS.find(x=>x.id===id);
+    if(!p?.i||ready.has(id))continue;
+    const im=new Image();im.src=`small/${id}.webp`;ready.set(id,im);
+    plant(id).catch(()=>ready.delete(id));
+  }
+}
 list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)open_(r.dataset.id)});
 
 /* ---------- all details of one plant ---------- */
