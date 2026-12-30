@@ -70,9 +70,10 @@ a{color:inherit;text-decoration:none}
 .sheet h2{font-size:18px;font-weight:500;color:var(--gold);text-transform:uppercase;padding:22px 60px 12px 22px}
 .close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(230,210,166,.45);z-index:2}
 #q{margin:0 18px 12px;padding:10px 16px;border:1px solid rgba(230,210,166,.4);border-radius:20px;font-size:16px}
-#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
-#chips button{padding:8px 14px;border:1px solid rgba(230,210,166,.35);border-radius:18px;font-size:12.5px}
-#chips .on{background:rgba(201,154,92,.32)}
+#chips,#order{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px}
+.sheet h3{font-size:10.5px;font-weight:500;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;padding:8px 20px 6px}
+#chips button,#order button{padding:5px 10px;border:1px solid rgba(230,210,166,.35);border-radius:14px;font-size:11px}
+#chips .on,#order .on{background:rgba(201,154,92,.32)}
 #sort p{font-size:11px;color:var(--soft);padding:14px 20px 20px}
 
 #all{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 24px;border-radius:33px}

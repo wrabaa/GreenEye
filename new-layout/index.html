@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>Leafly, new layout</title>
 <!-- New layout of page 1 "Seeds", a trial next to the live app. It reads the app's own data and pictures. -->
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head><body>
 <video id="bg" src="bg.mp4?v=3" poster="bg.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
 <div id="veil" aria-hidden="true"></div>
@@ -69,6 +69,7 @@
     <button class="close" aria-label="Close">&#10005;</button>
     <h2>Sort</h2>
     <input id="q" type="search" placeholder="Search" autocomplete="off">
+    <h3>Show</h3>
     <div id="chips">
       <button data-f="all" class="on">All</button>
       <button data-f="food">Food</button>
@@ -77,6 +78,13 @@
       <button data-f="next">Sow next month</button>
       <button data-f="tower">Tower</button>
       <button data-f="soil">Soil</button>
+    </div>
+    <h3>Order</h3>
+    <div id="order">
+      <button data-o="ours" class="on">Our order</button>
+      <button data-o="az">A to Z</button>
+      <button data-o="fast">Fastest first</button>
+      <button data-o="small">Smallest first</button>
     </div>
     <p>Months are from the Italian booklet and the seed makers. Lettuce uses Lebanon coast months.</p>
   </div>
@@ -89,5 +97,5 @@
     <div id="all"></div>
   </div>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body></html>

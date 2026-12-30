@@ -121,10 +121,18 @@ function sowsIn(p,m){
 }
 const TEST={all:()=>true,food:p=>!isFlower(p),flowers:isFlower,this:p=>sowsIn(p,NOW),next:p=>sowsIn(p,NEXT),
   tower:p=>!isFlower(p)&&!!SORT[p.id]?.ec,soil:p=>isFlower(p)||!SORT[p.id]?.ec};
-const right=p=>{const days=SORT[p.id]?.days?.[0];return days?days+' days':isFlower(p)?'flower':''};
+let order='ours';
+const right=p=>{
+  if(order==='small'){const g=SORT[p.id]?.gap?.[0];return g?g.replace('x','×')+' cm':'no number'}
+  const days=SORT[p.id]?.days?.[0];return days?days+' days':order==='fast'?'no number':isFlower(p)?'flower':''};
+/* no number, no guess: those go to the bottom */
+const fast=p=>parseInt(SORT[p.id]?.days?.[0])||Infinity;
+const room_=p=>{const g=SORT[p.id]?.gap?.[0];if(!g)return Infinity;const[a,b]=g.split('x').map(n=>parseInt(n));return a*(b||a)};
+const ORDER={az:(a,b)=>a.en.localeCompare(b.en),fast:(a,b)=>(fast(a)-fast(b))||0,small:(a,b)=>(room_(a)-room_(b))||0};
 function rows(){
   const q=words.trim().toLowerCase();
   const found=PLANTS.filter(p=>TEST[filter](p)&&(!q||[p.en,p.ar,...(p.types||[]).flat()].join(' ').toLowerCase().includes(q)));
+  if(ORDER[order])found.sort(ORDER[order]);
   $('list').innerHTML=found.length?found.map((p,i)=>`<button class="row" data-id="${esc(p.id)}" aria-current="${p.id===picked}"><i></i><span>${i+1}. ${esc(p.en)}</span><small>${esc(right(p))}</small></button>`).join(''):'<p id="none">Nothing found</p>';
   $('list').scrollTop=0;room();
   if(found.length)show(found[0].id);
@@ -204,6 +212,7 @@ $('dim').addEventListener('click',()=>menu(false));
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menu(false);if(b.dataset.go==='sort')$('sort').hidden=false});
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.close')){if(s.id==='details')shut();else s.hidden=true}});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const c of $('chips').children)c.classList.toggle('on',c===b);$('sort').hidden=true;rows()});
+$('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;order=b.dataset.o;for(const c of $('order').children)c.classList.toggle('on',c===b);$('sort').hidden=true;rows()});
 $('q').addEventListener('input',e=>{words=e.target.value;rows()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').blur();$('sort').hidden=true}});
 document.querySelectorAll('#tray i').forEach((i,n)=>{
