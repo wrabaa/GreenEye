@@ -1,0 +1,31 @@
+/* The gold and smoked glass look (30 Dec). Design only: nothing in the pages' content changes. */
+html{background:#121113}
+body{background:transparent!important}
+#gbg,#gshade{position:fixed;left:0;top:0;width:100%;height:100lvh;pointer-events:none;object-fit:cover}
+#gbg{z-index:-2}#gshade{z-index:-1;background:rgba(14,13,14,.55)}
+/* sepia over the clips and their still pictures */
+.clip video,.clip img,.top video,.top img{filter:sepia(.75) saturate(.9) brightness(.9) contrast(1.02)}
+h1,h1 input{font-family:Heavy,system-ui,sans-serif!important;font-weight:500!important;color:#f6ddaa!important;letter-spacing:.5px}
+h1 input{font-size:34px!important}
+h2{font-size:13px!important;font-weight:600!important;color:#d5bd8c!important;text-transform:uppercase;letter-spacing:.08em}
+#track h1{font-size:32px!important;line-height:1.15!important}
+/* the menu stays hidden until Menu is pressed */
+body:has(#menu) #menu{display:none}
+html.menu-open body:has(#menu) #menu{display:flex;bottom:calc(env(safe-area-inset-bottom) + 62px);padding:0;border-radius:27px;background:rgba(24,23,26,.9)}
+#gmenu{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(310px,calc(100% - 60px));height:40px;border-radius:20px;border:1px solid rgba(230,200,140,.5);background:rgba(28,27,31,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 26px -10px rgba(0,0,0,.9);color:#f6ddaa;font:600 13px Tight,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+body:has(input:is([type=text],[type=search],[type=number]):focus) #gmenu{visibility:hidden}
+/* one sown or planted card: picture and name on top, then two even columns under them */
+.box .row.pl{display:grid;grid-template-columns:54px minmax(0,1fr) 40px;column-gap:10px;row-gap:2px;align-items:center;padding:12px 0}
+.row.pl>span{display:contents}
+.row.pl>img{grid-column:1;grid-row:1/span 2}
+.row.pl>span>a{grid-column:2;grid-row:1;align-self:end}
+.row.pl>span>small{grid-column:2;grid-row:2;align-self:start}
+.row.pl>button{grid-column:3;grid-row:1/span 2;justify-self:end;align-self:center}
+.row.pl>span>span.two,.row.pl>span>span.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row.pl>span>span.acts{margin-top:8px}
+.row.pl .two label{min-width:0;font-size:12px;color:#c4bfb4;text-align:center}
+.row.pl .two input{display:block;width:100%!important;height:44px;margin-top:4px;text-align:center;padding:0 6px}
+.row.pl input::-webkit-date-and-time-value{text-align:center;margin:0}
+.row.pl input::-webkit-calendar-picker-indicator{display:none}
+.row.pl .acts .btn{width:100%;min-height:44px;padding:0 8px;font-size:14px}
+.row.pl .acts .btn:only-child{grid-column:1/-1}

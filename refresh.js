@@ -2,7 +2,7 @@
 // The page tells it two things: pullTarget() = what moves with the finger, beforeRefresh() = remember the place. It never touches his records.
 (()=>{
   const css=document.createElement('style');css.textContent=`
-#pull{position:fixed;z-index:50;left:50%;top:calc(env(safe-area-inset-top) + 12px);height:52px;min-width:52px;display:flex;align-items:center;border-radius:26px;color:#DAF1DE;font:300 16px/1 Tight,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-90px);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(3,12,10,.3) 55%,rgba(255,255,255,.05)),rgba(11,43,38,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(226,236,226,.4),inset 0 0 9px rgba(226,240,226,.2),0 10px 26px -10px rgba(0,8,6,.8)}
+#pull{position:fixed;z-index:50;left:50%;top:calc(env(safe-area-inset-top) + 12px);height:52px;min-width:52px;display:flex;align-items:center;border-radius:26px;color:#eee8dc;font:300 16px/1 Tight,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-90px);background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(10,9,8,.3) 55%,rgba(255,255,255,.05)),rgba(28,27,31,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(240,216,170,.4),inset 0 0 9px rgba(246,221,170,.2),0 10px 26px -10px rgba(8,7,6,.8)}
 #pull.go{transition:transform .35s cubic-bezier(.3,1.2,.5,1),opacity .3s}
 #pull svg{flex:none;width:36px;height:36px;margin:8px;overflow:visible;fill:none;stroke:none;filter:none}
 #pull span{max-width:0;overflow:hidden;transition:max-width .4s,padding .4s}#pull.say span{max-width:270px;padding-right:20px}
@@ -11,7 +11,7 @@
 .back{transition:transform .4s cubic-bezier(.25,.8,.3,1)!important}
 .pulling #dots{visibility:hidden}`;document.head.append(css);
   const box=document.createElement('div');box.id='pull';box.setAttribute('role','status');
-  box.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 30C11 27 25 27 31 30" stroke="#8a5a34" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="18" cy="29" rx="4.200" ry="3" fill="#E9C98A"/><path class="stem" d="M18 28C17 22 19 18 18 11" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/><path class="leaf" style="transform-origin:100% 100%" d="M18 13C11 13 7 10 6 4 13 4 18 7 18 13Z" fill="#8EB69B"/><path class="leaf" style="transform-origin:0 100%" d="M18 16C18 9 23 6 30 6 29 12 25 16 18 16Z" fill="#DAF1DE"/></svg><span></span>';
+  box.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 30C11 27 25 27 31 30" stroke="#8a5a34" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="18" cy="29" rx="4.200" ry="3" fill="#E9C98A"/><path class="stem" d="M18 28C17 22 19 18 18 11" stroke="#c9ad7c" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/><path class="leaf" style="transform-origin:100% 100%" d="M18 13C11 13 7 10 6 4 13 4 18 7 18 13Z" fill="#c9ad7c"/><path class="leaf" style="transform-origin:0 100%" d="M18 16C18 9 23 6 30 6 29 12 25 16 18 16Z" fill="#eee8dc"/></svg><span></span>';
   document.body.append(box);
   const stem=box.querySelector('.stem'),leaf=box.querySelectorAll('.leaf'),text=box.querySelector('span'),NEED=78;
   const grow=p=>{stem.style.strokeDashoffset=1-Math.min(1,p/.65);stem.style.opacity=p>.04?1:0;leaf.forEach((l,i)=>l.style.transform=`scale(${Math.max(0,Math.min(1,(p-.5-i*.12)/.36))})`)};

@@ -7,23 +7,23 @@ const css=document.createElement('style');css.textContent=`
 #nu .card{padding:4px 14px}
 #nu button,#nu input{font:inherit;color:inherit;border:0}
 .seg{display:flex;gap:8px;margin-top:8px}
-.seg button,.seg input{flex:1;min-width:0;min-height:48px;border-radius:24px;background:rgba(218,241,222,.09);text-align:center;padding:0 4px}
-#nu .seg [aria-pressed=true],#nu .seg input.on{background:var(--g6);color:#051F20}
+.seg button,.seg input{flex:1;min-width:0;min-height:48px;border-radius:24px;background:rgba(238,224,196,.09);text-align:center;padding:0 4px}
+#nu .seg [aria-pressed=true],#nu .seg input.on{background:var(--g6);color:#121113}
 #nu input{-webkit-user-select:text;user-select:text;outline:0;font-size:16px}
-#nu .seg input::placeholder{color:#8EB69B}
+#nu .seg input::placeholder{color:#c9ad7c}
 #nu .w{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;width:100%;min-height:64px;padding:8px 0;background:none;text-align:left}
-#nu .w+.w,.nr+.nr{border-top:1px solid rgba(218,241,222,.12)}
+#nu .w+.w,.nr+.nr{border-top:1px solid rgba(238,224,196,.12)}
 #nu .w>span{justify-self:stretch;text-align:left;margin:0;padding:0}
-.w i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8EB69B}
-.w[aria-pressed=true] i{background:#8EB69B}.w[aria-pressed=true]>span,.w[aria-pressed=true] b{opacity:.45}
-.w small,.nr small{display:block;font-size:13px;color:#A9C9B2}
-.w b{font-weight:300;font-size:25px;white-space:nowrap}.w b em{font-style:normal;font-size:14px;color:#8EB69B;margin-left:3px}
+.w i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9ad7c}
+.w[aria-pressed=true] i{background:#c9ad7c}.w[aria-pressed=true]>span,.w[aria-pressed=true] b{opacity:.45}
+.w small,.nr small{display:block;font-size:13px;color:#c4bfb4}
+.w b{font-weight:300;font-size:25px;white-space:nowrap}.w b em{font-style:normal;font-size:14px;color:#c9ad7c;margin-left:3px}
 .nr{padding:10px 0}.nr u{text-decoration:none;color:#E9B44C}
-.goal{display:flex;gap:8px;margin-top:10px}.goal div{flex:1;text-align:center;padding:10px;border-radius:24px;background:rgba(218,241,222,.09)}
-.goal small{display:block;font-size:12px;color:#A9C9B2}.goal b{font-weight:300;font-size:22px}
-#nu table{width:100%;border-collapse:collapse;font-size:14px}#nu td,#nu th{font-weight:300;text-align:right;padding:5px 0;border-top:1px solid rgba(218,241,222,.1)}#nu td:first-child,#nu th:first-child{text-align:left}
-#nu .nr small[dir=rtl]{text-align:left;font-size:15px}#nu .seg a{flex:1;min-height:48px;display:grid;place-items:center;border-radius:24px;background:var(--g6);color:#051F20;text-decoration:none}
-#nu .src{margin:18px 4px 0;font-size:13px;color:#A9C9B2;line-height:1.7}#nu .src a{color:var(--g6)}`;
+.goal{display:flex;gap:8px;margin-top:10px}.goal div{flex:1;text-align:center;padding:10px;border-radius:24px;background:rgba(238,224,196,.09)}
+.goal small{display:block;font-size:12px;color:#c4bfb4}.goal b{font-weight:300;font-size:22px}
+#nu table{width:100%;border-collapse:collapse;font-size:14px}#nu td,#nu th{font-weight:300;text-align:right;padding:5px 0;border-top:1px solid rgba(238,224,196,.1)}#nu td:first-child,#nu th:first-child{text-align:left}
+#nu .nr small[dir=rtl]{text-align:left;font-size:15px}#nu .seg a{flex:1;min-height:48px;display:grid;place-items:center;border-radius:24px;background:var(--g6);color:#121113;text-decoration:none}
+#nu .src{margin:18px 4px 0;font-size:13px;color:#c4bfb4;line-height:1.7}#nu .src a{color:var(--g6)}`;
 document.head.append(css);
 const MICRO=[['Boric acid','Boron (B)',23],['Manganese sulfate, 1 water','Manganese (Mn)',16],['Zinc sulfate, 7 water','Zinc (Zn)',4.5],['Copper sulfate, 5 water','Copper (Cu)',2],['Sodium molybdate, 2 water','Molybdenum (Mo)',1.3]];
 let s={l:20,st:1,done:[]};try{s={...s,...JSON.parse(localStorage.getItem('leafly-mix'))}}catch{}

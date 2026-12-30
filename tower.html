@@ -1,52 +1,52 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#051F20"><title>Leafly</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121113"><title>Leafly</title>
 <!-- One hydro tower. It opens from the cards in home.html: tower.html#<tower id> -->
 <style>
-:root{--g1:#051F20;--g5:#8EB69B;--g6:#DAF1DE;--sun:#E9B44C;--bad:#F0917A;--note:24px}
-@font-face{font-family:Heavy;src:url(fonts/anton.woff2)}
-@font-face{font-family:Tight;font-weight:300;src:url(fonts/inter-tight-300.woff2)}
+:root{--g1:#121113;--g5:#c9ad7c;--g6:#eee8dc;--sun:#E9B44C;--bad:#F0917A;--note:24px}
+@font-face{font-family:Heavy;src:url(look/montserrat.woff2)}
+@font-face{font-family:Tight;font-weight:300;src:url(look/montserrat.woff2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--g1);color:var(--g6);font:300 16px/1.45 Tight,system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 @view-transition{navigation:auto}
 #page{height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 76px) 16px calc(env(safe-area-inset-bottom) + 130px);max-width:430px;margin:0 auto}
-.glass{background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
-#back{box-shadow:inset 0 0 0 1px rgba(226,236,226,.24);position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.glass{background:radial-gradient(120% 80% at 16% 0%,rgba(246,221,170,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+#back{box-shadow:inset 0 0 0 1px rgba(240,216,170,.24);position:fixed;z-index:3;left:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .clip{position:relative;height:35vh;height:35lvh;margin:calc(-76px - env(safe-area-inset-top)) -16px -12vh;pointer-events:none;-webkit-mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);mask:linear-gradient(transparent 1%,rgba(0,0,0,.14) 6%,rgba(0,0,0,.5) 14%,rgba(0,0,0,.82) 23%,#000 32%,#000 42%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.26) 76%,rgba(0,0,0,.05) 91%,transparent 98%);overflow:hidden}
 .clip video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.clip video[src*=earthworm]{transform:translateY(-13%)}
-h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(5,31,32,.8)}
-h1 input{width:100%;border:0;background:none;padding:0;outline:0;color:rgba(218,241,222,.86);font:400 46px/1.1 Heavy,system-ui,sans-serif;text-transform:uppercase}
+h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(18,17,19,.8)}
+h1 input{width:100%;border:0;background:none;padding:0;outline:0;color:rgba(238,224,196,.86);font:400 46px/1.1 Heavy,system-ui,sans-serif;text-transform:uppercase}
 h2{margin:16px 4px 8px;font-weight:300;font-size:21px}
 .box{border-radius:22px;padding:2px 14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(218,241,222,.12);padding:6px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(238,224,196,.12);padding:6px 0}
 .row:first-child{border:0}
-.row small{display:block;color:#A9C9B2;font-size:13px;line-height:1.35}
+.row small{display:block;color:#c4bfb4;font-size:13px;line-height:1.35}
 .late{color:var(--bad)}.now{color:var(--sun)}
-.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:rgba(218,241,222,.1)}
+.btn{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:rgba(238,224,196,.1)}
 .wide{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:25px;background:var(--g6);color:var(--g1)}
-.ghost{color:var(--g6);background:radial-gradient(120% 80% at 16% 0%,rgba(190,232,204,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
+.ghost{color:var(--g6);background:radial-gradient(120% 80% at 16% 0%,rgba(246,221,170,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045) 45%,rgba(255,255,255,0) 94%)}
 .pl{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
 .pl img{width:54px;height:66px;object-fit:contain}
 .pl .two{display:flex;gap:8px;margin-top:6px;align-items:center}
-input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(2,14,14,.45);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
+input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;border:0;border-radius:12px;padding:0 10px;background:rgba(10,9,8,.45);outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}
-.grid label{font-size:13px;color:#A9C9B2}.grid input{display:block;width:100%;margin-top:4px}
-p.say{margin:6px 4px 0;font-size:14px;color:#C6DECC}
+.grid label{font-size:13px;color:#c4bfb4}.grid input{display:block;width:100%;margin-top:4px}
+p.say{margin:6px 4px 0;font-size:14px;color:#d6d0c4}
 p.say.late{color:var(--bad)}
-.src{font-size:13px;color:#A9C9B2;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
-dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#10332d;color:var(--g6)}
-dialog::backdrop{background:rgba(2,14,14,.6)}
+.src{font-size:13px;color:#c4bfb4;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#1c1b1f;color:var(--g6)}
+dialog::backdrop{background:rgba(10,9,8,.6)}
 dialog input{width:100%}
 #found{height:calc(100% - 52px);overflow-y:auto;overscroll-behavior:contain}
-#found button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(218,241,222,.12)}
+#found button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(238,224,196,.12)}
 #found img{width:54px;height:56px;object-fit:contain}
 .road{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left}
-.road i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8EB69B;display:grid;place-items:center;font-style:normal;font-size:13px;color:#051F20}
-.road small{display:block;font-size:13px;color:#A9C9B2}.road.ok{opacity:.6}.road.ok i{background:#8EB69B;box-shadow:none}.road.now i{background:var(--g6);box-shadow:0 0 0 5px rgba(218,241,222,.18)}
-.fd{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(218,241,222,.12)}.fd:first-child{border:0}.fd b{font-weight:300;font-size:20px;white-space:nowrap}
-</style><link rel="stylesheet" href="cards.css"></head>
+.road i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9ad7c;display:grid;place-items:center;font-style:normal;font-size:13px;color:#121113}
+.road small{display:block;font-size:13px;color:#c4bfb4}.road.ok{opacity:.6}.road.ok i{background:#c9ad7c;box-shadow:none}.road.now i{background:var(--g6);box-shadow:0 0 0 5px rgba(238,224,196,.18)}
+.fd{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(238,224,196,.12)}.fd:first-child{border:0}.fd b{font-weight:300;font-size:20px;white-space:nowrap}
+</style><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="look/gold.css"></head>
 <body>
 <a id="back" class="glass" href="home.html#towers" aria-label="Back" style="color:inherit" onclick="if(/home\.html|\/$/.test(document.referrer)&&history.length>1){event.preventDefault();history.back()}"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
 <main id="page"></main>
@@ -130,7 +130,7 @@ function draw(){const y=$('page').scrollTop;
   const jobs=T.JOBS.map(j=>T.job(t,j));
   $('page').innerHTML=`<div class="clip"></div><h1><input id="name" value="${esc(t.name)}" aria-label="Tower name" maxlength="24"></h1>
   ${road()}${feed()}
-  <h2>Planted</h2><div class="box glass">${t.plants.map((p,i)=>`<div class="row pl">${img(p.id)}<span><a href="plant.html#${p.id}" style="color:inherit;text-decoration:none">${esc(name(p.id))}</a><small id="h${i}">${harvest(p)}</small><span class="two"><input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="n" value="${esc(p.n)}" style="width:64px" aria-label="How many plants" placeholder="qty"><input type="date" data-i="${i}" data-k="date" value="${esc(p.date)}" style="width:150px" aria-label="${dateName(p.id)}"></span><small>How many · ${dateName(p.id)}</small></span><button data-del="${i}" aria-label="Remove ${esc(name(p.id))}"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></div>`).join('')||'<div class="row">Nothing planted yet</div>'}</div>
+  <h2>Planted</h2><div class="box glass">${t.plants.map((p,i)=>`<div class="row pl">${img(p.id)}<span><a href="plant.html#${p.id}" style="color:inherit;text-decoration:none">${esc(name(p.id))}</a><small id="h${i}">${harvest(p)}</small><span class="two"><label>How many<input type="number" inputmode="numeric" min="1" data-i="${i}" data-k="n" value="${esc(p.n)}" style="width:64px" aria-label="How many plants" placeholder="0"></label><label>${dateName(p.id)}<input type="date" data-i="${i}" data-k="date" value="${esc(p.date)}" style="width:150px" aria-label="${dateName(p.id)}"></label></span></span><button data-del="${i}" aria-label="Remove ${esc(name(p.id))}"><svg viewBox="-12 -12 24 24"><path d="M-5-5L5 5M5-5L-5 5"/></svg></button></div>`).join('')||'<div class="row">Nothing planted yet</div>'}</div>
   <button class="wide ghost" data-act="add">+ Add a plant</button>
   ${water()}
   <h2>To do</h2><div class="box glass">${jobs.map(j=>`<div class="row"><span>${j.name}<small><span class="${j.left<0?'late':j.left===0?'now':''}">${j.say}</span> · every ${j.every===1?'day':j.every===182?'6 months':j.every===365?'year':j.every+' days'}</small></span><button class="btn" data-done="${j.k}">Done</button></div>`).join('')}</div>
@@ -172,4 +172,4 @@ if(t)Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(async([d,s])=
 <script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>
 <script src="offline.js"></script>
-</body></html>
+<script src="look/look.js"></script></body></html>

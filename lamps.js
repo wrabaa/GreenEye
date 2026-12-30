@@ -1,15 +1,15 @@
 // The light calculator (27 Dec), for lamps.html. The price of 1 kWh is shared with the towers and trays.
 window.Lamps=(()=>{
 const css=document.createElement('style');css.textContent=`
-.lc{width:100%;max-width:402px;border-radius:28px;padding:12px;box-sizing:border-box;color:#DAF1DE;font:300 16px/1.35 Tight,system-ui,sans-serif}
+.lc{width:100%;max-width:402px;border-radius:28px;padding:12px;box-sizing:border-box;color:#eee8dc;font:300 16px/1.35 Tight,system-ui,sans-serif}
 .lc *{box-sizing:border-box}
 .lc .in{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.lc label{grid-column:span 2;min-width:0;font-size:12px;color:#A9C9B2;text-align:center}.lc label.half{grid-column:span 3}
-.lc input{display:block;width:100%;height:44px;margin:3px 0 0;padding:0;border:0;border-radius:16px;background:linear-gradient(rgba(0,4,4,.78),rgba(0,12,12,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.85),inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(218,241,222,.22),0 1px 0 rgba(218,241,222,.2);color:#DAF1DE;font:inherit;font-size:19px;text-align:center;-webkit-appearance:none;appearance:textfield}
+.lc label{grid-column:span 2;min-width:0;font-size:12px;color:#c4bfb4;text-align:center}.lc label.half{grid-column:span 3}
+.lc input{display:block;width:100%;height:44px;margin:3px 0 0;padding:0;border:0;border-radius:16px;background:linear-gradient(rgba(0,4,4,.78),rgba(0,12,12,.5));box-shadow:inset 0 5px 10px rgba(0,0,0,.85),inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(238,224,196,.22),0 1px 0 rgba(238,224,196,.2);color:#eee8dc;font:inherit;font-size:19px;text-align:center;-webkit-appearance:none;appearance:textfield}
 .lc input::-webkit-outer-spin-button,.lc input::-webkit-inner-spin-button{-webkit-appearance:none}
 .lc .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .lc .out div{border-radius:20px;text-align:center;padding:9px 4px}
-.lc .out small{display:block;font-size:12px;color:#A9C9B2}.lc .out b{font-weight:300;font-size:25px;font-variant-numeric:tabular-nums}
+.lc .out small{display:block;font-size:12px;color:#c4bfb4}.lc .out b{font-weight:300;font-size:25px;font-variant-numeric:tabular-nums}
 .lc .lcdone{display:block;width:100%;height:48px;margin-top:10px;border-radius:24px;font:inherit;color:inherit}`;
 document.head.append(css);
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
