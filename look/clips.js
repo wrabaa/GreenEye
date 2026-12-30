@@ -1,5 +1,5 @@
 // Which clip goes on which page (30 Dec). Each page shuffles among the clips that fit it. A new one each time the app opens.
-const CLIP_POOL={home:['home','earthworm','harvest'],trays:['seed-tray','search','earthworm','home'],
+const CLIP_POOL={trays:['seed-tray','search','earthworm','home'],
   towers:['my-towers','plants','harvest','methods'],nutrition:['nutrient','ph','methods']};
 function pickClip(page){
   let now={},last={};

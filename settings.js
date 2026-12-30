@@ -1,6 +1,6 @@
 // Settings: the button on top of the first page. Everything here stays on the phone.
 (()=>{
-const VERSION='1.97';
+const VERSION='1.100';
 document.body.insertAdjacentHTML('beforeend','<dialog id="prefs" aria-label="Settings"></dialog>');
 const box=document.getElementById('prefs'),get=k=>{try{return localStorage.getItem(k)}catch{return null}},json=(k,d)=>{try{return JSON.parse(get(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const PARTS=[['sky','Weather'],['todo','To do today'],['trays','Seed trays'],['towers','My towers'],['sow','Sow this month'],['ready','Ready soon'],['next','Get ready for next month']];
@@ -18,8 +18,6 @@ function draw(){const s=json('leafly-sky',{}),off=json('leafly-hide',[]),clips=g
   box.innerHTML='<h3>Settings</h3>'
     +'<h4>Backup</h4>'+line('save','Save a copy','towers, trays and choices')+line('open','Bring a copy back','')+'<input type="file" accept=".txt,.json" hidden>'+(said?`<p>${esc(said)}</p>`:'')
     +'<h4>Light</h4>'+line('light','Light calculator','amps and cost')
-    +'<h4>Weather</h4>'+line('town','My town',esc(s.name||(s.lat!=null?'Your location':'Not set')))
-    +'<h4>Home page</h4>'+PARTS.map(([k,n])=>line('part:'+k,n,off.includes(k)?'Hidden':'Shown',!off.includes(k))).join('')+line('order','Put the order back','')
     +'<h4>Clips</h4>'+line('clips','Moving clips',clips?'On':'Off: still pictures',clips)
     +'<h4>App</h4>'+line('new','Check for new','Version '+VERSION)+'<button data-do="close" class="end">Done</button>'}
 async function save(){const data={};KEEP.forEach(k=>{const v=get(k);if(v!==null)data[k]=v});
