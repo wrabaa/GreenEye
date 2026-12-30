@@ -131,8 +131,9 @@ function rows(){
 }
 /* scrolling picks: the name at the top of the list is the one shown above it */
 const list=$('list');
+const ROW=37;
 function room(){ /* empty space after the last name, so it can reach the top too */
-  list.style.paddingBottom=Math.max(34,list.clientHeight-38-34)+'px';
+  list.style.paddingBottom=Math.max(34,list.clientHeight-ROW-22)+'px';
 }
 addEventListener('resize',room);
 let wait_=0;
@@ -140,7 +141,7 @@ list.addEventListener('scroll',()=>{
   clearTimeout(wait_);
   wait_=setTimeout(()=>{
     const all=list.querySelectorAll('.row');if(!all.length)return;
-    const r=all[Math.max(0,Math.min(all.length-1,Math.round(list.scrollTop/38)))];
+    const r=all[Math.max(0,Math.min(all.length-1,Math.round(list.scrollTop/ROW)))];
     if(r.dataset.id!==picked)show(r.dataset.id);
   },60);
 },{passive:true});
@@ -167,12 +168,29 @@ function full(d){
   }
   return h;
 }
+let seen=null;
+const place=()=>{const ids=[...list.querySelectorAll('.row')].map(r=>r.dataset.id);return{ids,at:ids.indexOf(seen)}};
+/* swipe on a plant's page: the next or previous name in the list, and the list follows */
+function turn(step){
+  const{ids,at}=place(),n=at+step;if(at<0||n<0||n>=ids.length)return;
+  list.scrollTop=n*ROW;show(ids[n]);
+  open_(ids[n]).then(()=>{const a=$('all');a.classList.remove('in-left','in-right');void a.offsetWidth;a.classList.add(step>0?'in-right':'in-left')});
+}
+let x0=null,y0=0;
+$('details').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+$('details').addEventListener('touchend',e=>{
+  if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy))turn(dx<0?1:-1);
+},{passive:true});
 async function open_(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
+  seen=id;
   let h;
   try{if(!p.i)throw 0;h=`<img class="big" src="../images/plants/${esc(id)}.webp" alt="">`+full(await plant(id))}
   catch{h=`<h2>${esc(p.en)}</h2><p class="note">No page yet</p>`}
+  if(id!==seen)return;
   $('all').innerHTML=h;$('details').hidden=false;$('all').scrollTop=0;
+  const{ids,at}=place();$('count').textContent=(at+1)+' / '+ids.length;
   if(history.state!=='plant')history.pushState('plant','');
 }
 function shut(){if(history.state==='plant')history.back();else $('details').hidden=true}
