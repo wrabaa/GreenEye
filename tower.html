@@ -53,6 +53,7 @@ dialog input{width:100%}
 <dialog id="pick" aria-label="Add a plant"><input id="q" type="search" placeholder="Search a plant" aria-label="Search a plant" autocomplete="off"><div id="found"></div></dialog>
 <script src="menu.js"></script>
 <script src="towers.js"></script>
+<script src="look/clips.js"></script>
 <script src="feed.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -121,7 +122,7 @@ function picked(){const a=t.picks||[],m=T.today().slice(0,7),sum=x=>{const g=x.r
   return`<h2>Harvest diary</h2>${ids.length?`<div class="box glass pw"><div class="grid"><label style="grid-column:1/-1">Plant<select id="logPp">${ids.map(i=>`<option value="${i}">${esc(name(i))}</option>`).join('')}</select></label><label>Day<input type="date" id="logPd" value="${T.today()}"></label><label>Grams<input type="number" inputmode="numeric" id="logPg" min="1"></label></div><button class="logadd" data-act="pickadd">Add to the diary</button></div>`:''}
   ${a.length?`<div class="box glass"><div class="row pk"><span>This month</span><b>${sum(a.filter(p=>p.d.startsWith(m)))}</b></div><div class="row pk"><span>All together</span><b>${sum(a)}</b></div>${a.map((p,i)=>[p,i]).sort((x,y)=>y[0].d.localeCompare(x[0].d)).slice(0,8).map(([p,i])=>`<div class="row pk"><span>${esc(name(p.id))}<small>${T.nice(p.d)}</small></span><b>${p.g} g</b><button class="btn" data-unpick="${i}" aria-label="Remove">×</button></div>`).join('')}</div>`:''}`}
 // The tower clip on top of every tower (it plays only here and on the Hydro Tower page).
-const film=document.createElement('video'),clip='my-towers',still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
+const film=document.createElement('video'),clip=pickClip('towers'),still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
 Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',poster:`images/${clip}.jpg`,src:`animation/${clip}.mp4`});film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttribute('aria-hidden','true');
 film.addEventListener('error',()=>{if(film.src.startsWith('blob:'))return;fetch(film.src).then(r=>r.blob()).then(b=>{film.src=URL.createObjectURL(b);play()}).catch(()=>{})});
 const play=()=>{if(!still&&!document.hidden)film.play().catch(()=>{});else film.pause()};

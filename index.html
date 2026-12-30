@@ -35,7 +35,7 @@ h1 span{display:block;font-size:11px;letter-spacing:3px;color:#b9b6ae;margin-top
   <h1><b>LEAFLY</b><span>GROW YOUR OWN</span></h1>
 </div>
 <script>
-try{['leafly-now','leafly-plants'].forEach(k=>sessionStorage.removeItem(k))}catch{} // a new opening: new clips
+try{['leafly-pick','leafly-plants'].forEach(k=>sessionStorage.removeItem(k))}catch{} // a new opening: new clips
 (()=>{const box=document.getElementById('intro'),v=box.querySelector('video'),end=()=>document.getElementById('grown').classList.add('on');
   let gone=false;
   const enter=()=>{if(gone)return;gone=true;box.style.opacity=0;setTimeout(()=>location.replace('seeds.html'),300)};
