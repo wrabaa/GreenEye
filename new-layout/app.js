@@ -110,8 +110,8 @@ async function show(id){
   if(picked!==id)return;
   $('img').alt=d.en||p.en;
   $('name').textContent=d.en||p.en;$('say').textContent=(d.say||'').replace(/\.$/,'');
-  const n=$('name');n.style.fontSize='20px';while(n.scrollWidth>n.clientWidth&&parseFloat(n.style.fontSize)>13)n.style.fontSize=parseFloat(n.style.fontSize)-1+'px';
-  const y=$('say');y.style.fontSize='11px';while(y.scrollWidth>y.clientWidth&&parseFloat(y.style.fontSize)>9)y.style.fontSize=parseFloat(y.style.fontSize)-.5+'px';
+  const n=$('name');n.style.fontSize='21px';while(n.scrollWidth>n.clientWidth&&parseFloat(n.style.fontSize)>13)n.style.fontSize=parseFloat(n.style.fontSize)-1+'px';
+  const y=$('say');y.style.fontSize='12px';while(y.scrollWidth>y.clientWidth&&parseFloat(y.style.fontSize)>9)y.style.fontSize=parseFloat(y.style.fontSize)-.5+'px';
   ring(p,d);boxes(p,d);
   for(const r of $('list').children)r.setAttribute?.('aria-current',r.dataset.id===id);
 }
