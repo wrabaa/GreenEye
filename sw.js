@@ -1037,10 +1037,10 @@ const FILES=/* FILES */{
 "seeds.css": "372086a0e018fccfae958b25f6ba9991ab0ce28d7b4888d80cbf82da7e2c87ff",
 "seeds.html": "6fd686607af77edd211c951d9133e16ba50e113cf233c3164ffb834150a4a741",
 "seeds.js": "8b14fab0e77a0cdf18a97fd367808944159f00ba5b6e287862d3b2d3625b5c2a",
-"settings.js": "d0a7933cb1582f1a5bc08f10b665638e706fe6aba0d9278237d64acdcb38d7b6",
-"tower.html": "4dae2934d583ab6e463972eadee28d70858a0fafa731526719682445caa466e3",
+"settings.js": "0c90390f3ec3ed04fb53282093759ecbecc59b76f35427b4b00ab330cf7d59ee",
+"tower.html": "9a4a8608924bdde1a7bcef9ed65b06c26bce6d9ddc36b96df001d4867f27af53",
 "towers.js": "87cf33d098ef41fe01b152d530a2d2b30e0763f127ab49cb8863906f6446ae75",
-"tray.html": "5e2c058041a771ae37b2b7499432f1ef36b91960fa6207b2f363d96870432660",
+"tray.html": "f1951cd5a606d7fa733ae57543f619d972e40a868c8859d3568881cd59f2b958",
 "trays.js": "087b0a871e119c5f98df7f4158bb454ead08a6c3675bff8ec228eb8fb080aa8d"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;
