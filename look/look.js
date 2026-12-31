@@ -5,6 +5,7 @@ film.setAttribute('playsinline','');film.setAttribute('muted','');film.setAttrib
 const shade=document.createElement('div');shade.id='gshade';document.body.prepend(film,shade);
 const run=()=>{if(localStorage.getItem('leafly-still')!=='1')film.play().catch(()=>{});else{film.autoplay=false;film.pause()}};run();addEventListener('touchend',run,{passive:true});
 if(!document.getElementById('menu'))return;
+const dim=document.createElement('div');dim.id='gdim';document.body.append(dim);
 const b=document.createElement('button');b.id='gmenu';b.textContent='Menu';document.body.append(b);
 const html=document.documentElement;
 b.addEventListener('click',e=>{e.stopPropagation();html.classList.toggle('menu-open')});
