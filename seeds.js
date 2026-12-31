@@ -121,8 +121,12 @@ function sowsIn(p,m){
   if(p.id.startsWith('lettuce-'))return LEBANON.some(c=>c[0]==='Sow'&&inRange(m,c[1],c[2]));
   return(SORT[p.id]?.sow?.[0]||[]).some(r=>r&&inRange(m,r[0],r[1]));
 }
-const TEST={all:()=>true,food:p=>!isFlower(p),flowers:isFlower,this:p=>sowsIn(p,NOW),next:p=>sowsIn(p,NEXT),
-  tower:p=>!isFlower(p)&&!!SORT[p.id]?.ec,soil:p=>isFlower(p)||!SORT[p.id]?.ec};
+const TEST={all:()=>true,food:p=>!isFlower(p),flowers:isFlower,herbs:p=>p.g==='Herbs',
+  this:p=>sowsIn(p,NOW),next:p=>sowsIn(p,NEXT),
+  spring:p=>[3,4,5].some(m=>sowsIn(p,m)),summer:p=>[6,7,8].some(m=>sowsIn(p,m)),
+  autumn:p=>[9,10,11].some(m=>sowsIn(p,m)),winter:p=>[12,1,2].some(m=>sowsIn(p,m)),
+  tower:p=>!isFlower(p)&&!!SORT[p.id]?.ec,soil:p=>isFlower(p)||!SORT[p.id]?.ec,
+  quick:p=>!!(SORT[p.id]?.days?.[0]&&SORT[p.id].days[0]<=60)};
 let order='ours';
 const right=p=>{
   if(order==='small'){const g=SORT[p.id]?.gap?.[0];return g?g.replace('x','×')+' cm':'no number'}
@@ -130,7 +134,7 @@ const right=p=>{
 /* no number, no guess: those go to the bottom */
 const fast=p=>parseInt(SORT[p.id]?.days?.[0])||Infinity;
 const room_=p=>{const g=SORT[p.id]?.gap?.[0];if(!g)return Infinity;const[a,b]=g.split('x').map(n=>parseInt(n));return a*(b||a)};
-const ORDER={az:(a,b)=>a.en.localeCompare(b.en),fast:(a,b)=>(fast(a)-fast(b))||0,small:(a,b)=>(room_(a)-room_(b))||0};
+const ORDER={az:(a,b)=>a.en.localeCompare(b.en),ar:(a,b)=>(a.ar||'').localeCompare(b.ar||'','ar'),fast:(a,b)=>(fast(a)-fast(b))||0,small:(a,b)=>(room_(a)-room_(b))||0};
 function rows(){
   const q=words.trim().toLowerCase();
   const found=PLANTS.filter(p=>TEST[filter](p)&&(!q||[p.en,p.ar,...(p.types||[]).flat()].join(' ').toLowerCase().includes(q)));
@@ -225,8 +229,10 @@ $('menu').addEventListener('click',()=>menu($('tray').hidden));
 $('dim').addEventListener('click',()=>menu(false));
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menu(false);if(b.dataset.go==='sort')$('sort').hidden=false});
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.close')){if(s.id==='details')shut();else s.hidden=true}});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const c of $('chips').children)c.classList.toggle('on',c===b);$('sort').hidden=true;rows()});
-$('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;order=b.dataset.o;for(const c of $('order').children)c.classList.toggle('on',c===b);$('sort').hidden=true;rows()});
+function sortDot(){$('sortbtn').classList.toggle('active',filter!=='all'||order!=='ours')}
+$('sortbtn').addEventListener('click',()=>{$('sort').hidden=false});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const c of $('chips').children)c.classList.toggle('on',c===b);$('sort').hidden=true;sortDot();rows()});
+$('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;order=b.dataset.o;for(const c of $('order').children)c.classList.toggle('on',c===b);$('sort').hidden=true;sortDot();rows()});
 $('q').addEventListener('input',e=>{words=e.target.value;rows()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').blur();$('sort').hidden=true}});
 document.querySelectorAll('#tray i').forEach((i,n)=>{

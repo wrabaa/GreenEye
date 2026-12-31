@@ -103,6 +103,12 @@ a{color:inherit;text-decoration:none}
 #all.in-right{animation:inR .22s ease-out}#all.in-left{animation:inL .22s ease-out}
 @keyframes inR{from{opacity:0;transform:translateX(50px)}}@keyframes inL{from{opacity:0;transform:translateX(-50px)}}
 
+/* Sort button: small circle, top-right of the stage */
+#sortbtn{position:absolute;right:12px;top:70px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;z-index:4;padding:0}
+#sortbtn svg{width:18px;height:18px;stroke:#e6d2a6}
+/* orange dot when a non-default filter or order is active */
+#sortbtn.active::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#E9B44C;border:1.5px solid #101113}
+
 #tray>*{width:54px}
 #tray{width:min(372px,calc(100% - 16px))}
 #all .more{display:block;margin:18px 0 8px;padding:12px;text-align:center;border:1px solid rgba(230,210,166,.4);border-radius:22px;color:#f6ddaa;text-decoration:none;font-size:13px}

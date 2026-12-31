@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0c0b0c"><title>Leafly</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0c0b0c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-apple.png?v=2"><link rel="icon" type="image/png" href="images/icon.png?v=2"><title>Leafly</title>
 <style>
 @font-face{font-family:Heavy;src:url(look/montserrat.woff2)}@font-face{font-family:Tight;font-weight:300;src:url(look/montserrat.woff2)}
 :root{--g6:#eee8dc}*{box-sizing:border-box}
@@ -22,14 +22,8 @@ img#clip{top:env(safe-area-inset-top)}
 <script>
 Lamps.mount(document.getElementById('calc'));
 document.querySelector('.lcdone').onclick=()=>{if(/home\.html|\/$/.test(document.referrer)&&history.length>1)history.back();else location.href='home.html'};
-// His tower picture (images/lamps.webp) is the background. A clip can take its place when it comes: 'animation/lamps.mp4' (first picture: 'images/lamps.jpg'). Settings > Clips off keeps it still.
-const CLIP='',FIRST='';
-if(!CLIP){const i=new Image();Object.assign(i,{id:'clip',alt:'',src:'images/lamps.webp'});document.body.prepend(i)}
-if(CLIP){const v=document.createElement('video'),still=matchMedia('(prefers-reduced-motion:reduce)').matches||localStorage.getItem('leafly-still')==='1';
-  Object.assign(v,{id:'clip',muted:true,loop:true,playsInline:true,preload:'auto',poster:FIRST,src:CLIP});v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');document.body.prepend(v);
-  const play=()=>{if(!still&&!document.hidden)v.play().catch(()=>{});else v.pause()};
-  v.addEventListener('error',()=>{if(!v.src.startsWith('blob:'))fetch(v.src).then(x=>x.blob()).then(x=>{v.src=URL.createObjectURL(x);play()}).catch(()=>{})});
-  document.addEventListener('visibilitychange',play);addEventListener('touchend',play,{passive:true});play()}
+// Background: the tower image. A clip variable below can replace it in future.
+const i=new Image();Object.assign(i,{id:'clip',alt:'',src:'images/lamps.webp'});document.body.prepend(i);
 </script>
 <script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>

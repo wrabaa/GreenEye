@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Leafly"><meta name="theme-color" content="#121113"><link rel="apple-touch-icon" href="images/icon-apple.png?v=2"><title>Leafly plants</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Leafly"><meta name="theme-color" content="#121113"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-apple.png?v=2"><link rel="icon" type="image/png" href="images/icon.png?v=2"><title>Leafly plants</title>
 <!-- The approved design of the plant page (25 Dec 2026). It opens from the list in home.html, for example plant.html#tomato-round. Tomato and basil are the first two. -->
 <style>
 :root{--g1:#121113;--g2:#1a191c;--g3:#26242a;--g4:#4a4032;--g5:#c9ad7c;--g6:#eee8dc;--sun:#E9B44C}
@@ -76,7 +76,7 @@ dialog button{margin-top:14px;width:100%;height:50px;border-radius:25px;backgrou
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="look/gold.css"></head><body>
-<main id="plants"></main><a id="back" class="glass" href="seeds.html" aria-label="Back to the list"><svg class="ic" viewBox="-12 -12 24 24"><path d="M3-6L-3 0 3 6"/></svg></a><div id="dots" aria-hidden="true"></div>
+<main id="plants"></main><a id="back" class="glass" href="seeds.html" aria-label="Back to the list" onclick="if(history.length>1){event.preventDefault();history.back()}"><svg class="ic" viewBox="-12 -12 24 24"><path d="M3-6L-3 0 3 6"/></svg></a><div id="dots" aria-hidden="true"></div>
 <dialog id="src"><h4></h4><div></div><button>Close</button></dialog>
 <script src="menu.js"></script>
 <script>
