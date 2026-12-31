@@ -36,7 +36,8 @@ input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;b
 p.say{margin:6px 4px 0;font-size:14px;color:#d6d0c4}
 p.say.late{color:var(--bad)}
 .src{font-size:13px;color:#c4bfb4;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
-#cam{box-shadow:inset 0 0 0 1px rgba(240,216,170,.24);position:fixed!important;z-index:4;right:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid!important;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background-size:cover;background-position:center;overflow:hidden}
+#cam{box-shadow:inset 0 0 0 1px rgba(240,216,170,.24);position:fixed!important;z-index:4;right:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid!important;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden}
+#cam.has-photo::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#E9B44C;border:1.5px solid #121113;pointer-events:none}
 dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#1c1b1f;color:var(--g6)}
 dialog::backdrop{background:rgba(10,9,8,.6)}
 dialog input{width:100%}
@@ -174,9 +175,14 @@ window.pullTarget=()=>$('page');
 if(t)Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(async([d,s])=>{plants=d;info=s;d.forEach(p=>byId[p.id]=p);await Promise.all(t.plants.map(p=>need(p.id)));draw()});
 /* ---- Camera / photo for this tower ---- */
 const photoKey='leafly-photo-tower-'+t?.id;
-function applyPhoto(url){$('cam').style.backgroundImage=`url(${url})`;$('cam').querySelector('svg').style.opacity='0'}
+function applyPhoto(url){$('cam').classList.add('has-photo')}
+function removePhoto(){localStorage.removeItem(photoKey);$('cam').classList.remove('has-photo')}
 const ep=t&&localStorage.getItem(photoKey);if(ep)applyPhoto(ep);
-$('cam').addEventListener('click',()=>$('camInput').click());
+let pressTimer,wasLong=false;
+$('cam').addEventListener('touchstart',()=>{wasLong=false;pressTimer=setTimeout(()=>{wasLong=true;if(localStorage.getItem(photoKey)){removePhoto();navigator.vibrate?.(40)}},600)},{passive:true});
+$('cam').addEventListener('touchend',()=>clearTimeout(pressTimer),{passive:true});
+$('cam').addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});
+$('cam').addEventListener('click',()=>{if(wasLong){wasLong=false;return}$('camInput').click()});
 $('camInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,ratio=Math.min(s/img.width,s/img.height);c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.72);try{localStorage.setItem(photoKey,url)}catch{}applyPhoto(url)};img.src=ev.target.result};r.readAsDataURL(f);e.target.value=''});
 </script>
 <script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
