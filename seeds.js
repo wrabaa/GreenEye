@@ -266,7 +266,7 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('leafly-seeds',JSON.
     const rank=p=>{const i=FIRST.indexOf(p.id);return i>=0?i:isFlower(p)?1000:100};
     PLANTS=plants.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);
     /* restore previous session filter */
-    const sv=()=>{try{return JSON.parse(sessionStorage.getItem('leafly-seeds')||'null')}catch{return null}}();
+    const sv=(()=>{try{return JSON.parse(sessionStorage.getItem('leafly-seeds')||'null')}catch{return null}})();
     if(sv){filter=sv.filter||'all';order=sv.order||'ours';lang=sv.lang||lang;words=sv.words||'';
       if(words)$('q').value=words;
       for(const c of $('chips').children)c.classList.toggle('on',c.dataset.f===filter);
