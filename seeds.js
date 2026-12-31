@@ -9,7 +9,7 @@ const FIRST=['lettuce-romaine','lettuce-iceberg','lettuce-butterhead','lettuce-l
 /* Lebanon coast months exist only for lettuce (source L-let): winter crop, then spring crop */
 const LEBANON=[['Sow',8,9],['Move',9,11],['Sow',12,1],['Move',2,3],['Harvest',4,5]];
 
-let PLANTS=[],SORT={},SRC={},crops={},cache={},picked=null,filter='all',words='';
+let PLANTS=[],SORT={},SRC={},crops={},cache={},picked=null,filter='all',words='',lang=localStorage.getItem('leafly-lang')||'en';
 
 /* ---------- fit the phone ---------- */
 function fit(){
@@ -34,6 +34,7 @@ const fact=(d,k)=>(d.facts||[]).find(f=>f[0]===k);
 const inRange=(m,a,b)=>a<=b?m>=a&&m<=b:m>=a||m<=b;
 const span=(a,b)=>a===b?MON[a-1]:MON[a-1]+' – '+MON[b-1];
 const isFlower=p=>FLOWERS.includes(p.g);
+const name_=(p,d)=>lang==='ar'?(d?.ar||p.ar||d?.en||p.en):(d?.en||p.en);
 
 /* ---------- the year clock ---------- */
 function months(p,d){
@@ -108,8 +109,8 @@ async function show(id){
   $('img').hidden=!p.i;
   let d;try{if(!p.i)throw 0;d=await plant(id)}catch{d={en:p.en,say:'No page yet',facts:[],steps:[],cal:[]}}
   if(picked!==id)return;
-  $('img').alt=d.en||p.en;
-  $('name').textContent=d.en||p.en;$('say').textContent=(d.say||'').replace(/\.$/,'');
+  $('img').alt=name_(p,d);
+  $('name').textContent=name_(p,d);$('say').textContent=(d.say||'').replace(/\.$/,'');
   const n=$('name');n.style.fontSize='21px';while(n.scrollWidth>n.clientWidth&&parseFloat(n.style.fontSize)>13)n.style.fontSize=parseFloat(n.style.fontSize)-1+'px';
   const y=$('say');y.style.fontSize='12px';while(y.scrollWidth>y.clientWidth&&parseFloat(y.style.fontSize)>9)y.style.fontSize=parseFloat(y.style.fontSize)-.5+'px';
   ring(p,d);boxes(p,d);
@@ -139,7 +140,7 @@ function rows(){
   const q=words.trim().toLowerCase();
   const found=PLANTS.filter(p=>TEST[filter](p)&&(!q||[p.en,p.ar,...(p.types||[]).flat()].join(' ').toLowerCase().includes(q)));
   if(ORDER[order])found.sort(ORDER[order]);
-  $('list').innerHTML=found.length?found.map((p,i)=>`<button class="row" data-id="${esc(p.id)}" aria-current="${p.id===picked}"><i></i><span>${i+1}. ${esc(p.en)}</span><small>${esc(right(p))}</small></button>`).join(''):'<p id="none">Nothing found</p>';
+  $('list').innerHTML=found.length?found.map((p,i)=>`<button class="row" data-id="${esc(p.id)}" aria-current="${p.id===picked}"><i></i><span>${lang==='ar'?esc(p.ar||p.en):`${i+1}. ${esc(p.en)}`}</span><small>${esc(right(p))}</small></button>`).join(''):'<p id="none">Nothing found</p>';
   $('list').scrollTop=0;room();
   if(found.length){show(found[0].id);ahead(0)}
 }
@@ -179,7 +180,9 @@ function source(code){
 }
 const line=(a,b,c)=>`<div class="line"><span>${esc(a)}</span><b>${esc(b)}${source(c)}</b></div>`;
 function full(d){
-  let h=`<h2>${esc(d.en)}</h2><p class="ar" dir="rtl" lang="ar">${esc(d.ar)}</p><p class="say">${esc(d.say)}</p>`;
+  let h=lang==='ar'
+    ?`<h2 dir="rtl" lang="ar">${esc(d.ar||d.en)}</h2><p class="ar">${esc(d.en)}</p><p class="say">${esc(d.say)}</p>`
+    :`<h2>${esc(d.en)}</h2><p class="ar" dir="rtl" lang="ar">${esc(d.ar)}</p><p class="say">${esc(d.say)}</p>`;
   if(d.facts?.length)h+='<h3>In short</h3>'+d.facts.map(f=>line(f[0],f[1],f[2])).join('');
   h+='<h3>Its year</h3>';
   if(d.crop==='lettuce'){const L=['Autumn crop: sow','Move out','Spring crop: sow','Move out','Pick'];h+=LEBANON.map((c,i)=>line(L[i],span(c[1],c[2]),'L-let')).join('')+'<p class="note">Lebanon coast. Below: Italy.</p>'}
@@ -229,12 +232,16 @@ $('menu').addEventListener('click',()=>menu($('tray').hidden));
 $('dim').addEventListener('click',()=>menu(false));
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menu(false);if(b.dataset.go==='sort')$('sort').hidden=false});
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.close')){if(s.id==='details')shut();else s.hidden=true}});
-function sortDot(){$('sortbtn').classList.toggle('active',filter!=='all'||order!=='ours')}
+function sortDot(){$('sortbtn').classList.toggle('active',filter!=='all'||order!=='ours'||lang!=='en')}
 $('sortbtn').addEventListener('click',()=>{$('sort').hidden=false});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const c of $('chips').children)c.classList.toggle('on',c===b);$('sort').hidden=true;sortDot();rows()});
 $('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;order=b.dataset.o;for(const c of $('order').children)c.classList.toggle('on',c===b);$('sort').hidden=true;sortDot();rows()});
+$('langrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;localStorage.setItem('leafly-lang',lang);for(const c of $('langrow').children)c.classList.toggle('on',c===b);$('sort').hidden=true;sortDot();rows()});
+for(const c of $('langrow').children)c.classList.toggle('on',c.dataset.l===lang);
 $('q').addEventListener('input',e=>{words=e.target.value;rows()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').blur();$('sort').hidden=true}});
+if(!localStorage.getItem('leafly-welcome'))setTimeout(()=>{$('welcome').hidden=false},700);
+$('welcome').addEventListener('click',e=>{if(e.target===$('welcome')||e.target.closest('.close')||e.target.id==='welcome-go'){$('welcome').hidden=true;localStorage.setItem('leafly-welcome','1')}});
 document.querySelectorAll('#tray i').forEach((i,n)=>{
   const d=[ICON.sprout,'<path d="M3 13h18l-2 7H5ZM8 13V9M16 13V9M8 9C5 9 4 7 4 5c3 0 4 1 4 4ZM16 9c3 0 4-2 4-4-3 0-4 1-4 4Z"/>','<path d="M9 8h6v11H9ZM5 22h14M12 2v6M9 12c-3 0-5-2-5-4 3 0 5 1 5 4ZM15 16c3 0 5-2 5-4-3 0-5 1-5 4Z"/>',ICON.water,'<path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 5v6M9 13v6"/>','<path d="M4 7h16M7 12h10M10 17h4"/>'][n];
   i.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e6d2a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`)}")`;
@@ -248,5 +255,5 @@ document.querySelectorAll('#tray i').forEach((i,n)=>{
     const rank=p=>{const i=FIRST.indexOf(p.id);return i>=0?i:isFlower(p)?1000:100};
     PLANTS=plants.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);
     rows();
-  }catch{$('list').innerHTML='<p id="none">Could not load the plants. Check the internet.</p>'}
+  }catch{$('list').innerHTML='<div id="none"><p>Couldn\'t load the plants</p><small>Check your connection and try again</small><button id="retry">Try again</button></div>';document.getElementById('retry')?.addEventListener('click',()=>location.reload())}
 })();
