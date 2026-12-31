@@ -211,6 +211,18 @@ $('details').addEventListener('touchend',e=>{
   if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
   if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy))turn(dx<0?1:-1);
 },{passive:true});
+/* swipe left on the main stage (outside any sheet) → home */
+let sx0=null,sy0=0;
+document.addEventListener('touchstart',e=>{
+  const anySheet=!$('details').hidden||!$('sort').hidden||!$('welcome').hidden;
+  sx0=(!anySheet&&e.touches.length===1)?e.touches[0].clientX:null;
+  sy0=e.touches[0]?.clientY||0;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(sx0===null)return;
+  const t=e.changedTouches[0],dx=t.clientX-sx0,dy=t.clientY-sy0;sx0=null;
+  if(dx<-65&&Math.abs(dx)>1.8*Math.abs(dy))location.href='home.html';
+},{passive:true});
 async function open_(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
   seen=id;
