@@ -1,6 +1,6 @@
 // Settings: the button on top of the card pages. Everything here stays on the phone.
 (()=>{
-const VERSION='1.108';
+const VERSION='1.109';
 document.body.insertAdjacentHTML('beforeend','<dialog id="prefs" aria-label="Settings"></dialog>');
 const box=document.getElementById('prefs'),get=k=>{try{return localStorage.getItem(k)}catch{return null}},json=(k,d)=>{try{return JSON.parse(get(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const KEEP=['leafly-towers','leafly-trays','leafly-still','leafly-kwh','leafly-lamps','leafly-mix']; // what a backup holds
