@@ -280,7 +280,7 @@ const FILES=/* FILES */{
 "data/sort.json": "646d0824b04a3f360d6b2f7b5500241c6a09c8dd0498bfd91e9f93586adacfd6",
 "data/sources.json": "a3824acb25a892f441bdb5bed170946b6bd729a00623a3a2aab76b06fd1af5b2",
 "feed.js": "87ed3c66c65de198efdfc50444d0952f204a54b7427baa59877bf5f23c140bfa",
-"home.html": "1501dfbcc5ebbd175ac8ef17c413039f37421b015a72933e88dfae6a10d34b32",
+"home.html": "e98dee3a3e22cc88b8082d1272e8ba7ef54a312157498b91b2660e3471e36f53",
 "images/earthworm.jpg": "b8514706d39cf22569b230a85911ddf4b7d2639b5b2051133b9caf80ba689702",
 "images/harvest.jpg": "dea7b2f6ea09dcf544e593b63bd4e63cc50fca2f645b7ff4ff90a1dc1259145c",
 "images/home.jpg": "870fd161b6f71b4ea7a5f9a1019aa83ca177c31edd3ff50a180fa68f34e944f4",
@@ -1034,13 +1034,13 @@ const FILES=/* FILES */{
 "offline.js": "43eaea3ea7c7178a7448e8cce4683c4d0b18418140fe833676de9c9c7704b520",
 "plant.html": "3dd1d984a70647edbf6d9a0f9635750b45866dde6264fcc90dbf601d6125a88d",
 "refresh.js": "e94d3b40b5ce3ccfa9beb6a3271275aa7c1880068c5f0bb0d55350736989b4df",
-"seeds.css": "5166dfd17698ad343032e4bd1ed357bc53d14c1abf66c667abfd94ab87e35d94",
-"seeds.html": "57ceb4f6065ae52537f21d046dcf463a075ea66ac3b0f5fc270440c87b9ac533",
-"seeds.js": "50351c237c2dd72b8494fbe5b373a9b73e1c7324f10286146d910148c136b232",
-"settings.js": "5bb341afc8e76b784c10e9c0d14d0ec549ccff1a388707107465221d020f7dab",
-"tower.html": "2b2bcd7da3b0ddd35b6b25da345adfa671c723d8940a9fcf2c17b37f32d8ad4d",
+"seeds.css": "372086a0e018fccfae958b25f6ba9991ab0ce28d7b4888d80cbf82da7e2c87ff",
+"seeds.html": "6fd686607af77edd211c951d9133e16ba50e113cf233c3164ffb834150a4a741",
+"seeds.js": "f4438dc476552cc6b18239fcce4aff557f5c278dce81ada319994f8d9e0ad397",
+"settings.js": "c515db9dc021d6d610be856c4b04f8678b172d7030589e757d964e25f8e025e3",
+"tower.html": "e11442b2139f2776b0af3f39310b4d40cdeb232dd3b5d02a53157ec69ea86b77",
 "towers.js": "87cf33d098ef41fe01b152d530a2d2b30e0763f127ab49cb8863906f6446ae75",
-"tray.html": "f6f90cbda17d0ae6f4574873bfb110ab9aa28effd3ab67bca25ef808b7ebee43",
+"tray.html": "4965c28806ee7acdaab4a0703ccc69f39545fcb1095bbbbb6064342cde4fe978",
 "trays.js": "087b0a871e119c5f98df7f4158bb454ead08a6c3675bff8ec228eb8fb080aa8d"
 }/* END */;
 const STORE='leafly-files',BASE=self.registration.scope;

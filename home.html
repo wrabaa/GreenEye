@@ -86,11 +86,20 @@ button:active svg{transform:scale(.85)}
 #menu button[aria-current] b{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.2))}
 #menu button[aria-current] span{opacity:1;transition-delay:.12s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* reminder toast */
+#remind{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 24px),400px);background:rgba(233,180,76,.12);border:1px solid rgba(233,180,76,.4);border-radius:16px;padding:10px 42px 10px 16px;font-size:13px;z-index:9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f6ddaa;line-height:1.5}
+#remind-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;font-size:20px;color:#c9ad7c;line-height:1;display:grid;place-items:center}
+/* empty state cards */
+.tw.empty{opacity:.6;pointer-events:none;border:1px dashed rgba(240,216,170,.22);background:none}
+.tw.empty .ph{background:none}.tw.empty .ph svg{width:52px;height:52px;stroke-width:1.2}
+/* photo thumbnail in tower/tray cards */
+.tw .ph img.photo{width:86px;height:98px;object-fit:cover;border-radius:14px}
 </style>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.classList.add('app')</script>
 <link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="look/gold.css"></head>
 <body>
 <div id="bg"></div>
+<div id="remind" hidden role="status"><span id="remind-text"></span><button id="remind-close" aria-label="Dismiss">&#10005;</button></div>
 <main id="track"></main>
 <button id="set" class="pill" aria-label="Settings"><svg viewBox="-12 -12 24 24" style="position:relative"><path d="M-9-5H1M7-5H9M-9 5H-7M-1 5H9"/><circle cx="4" cy="-5" r="2.8"/><circle cx="-4" cy="5" r="2.8"/></svg></button>
 <nav id="menu" aria-label="Pages"></nav>
@@ -143,10 +152,14 @@ const HT=views[3];HT.classList.add('scroll');HT.querySelector('p').remove();HT.i
 HT.querySelector('h1').insertAdjacentHTML('beforeend','<button id="more" aria-label="Add a tower"><svg viewBox="-12 -12 24 24"><path d="M0-7V7M-7 0H7"/></svg></button>');
 let towerPlants={};
 function towers(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  $('towers').innerHTML=T.load().map(t=>{const first=t.plants[0],p=first&&towerPlants[first.id];
+  const all=T.load();
+  if(!all.length){$('towers').innerHTML=`<div class="tw empty"><span class="ph"><svg viewBox="-12 -12 24 24" fill="none" stroke="#c9ad7c" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 1H8L6 9H-6ZM0 1V-4M0-3C-4-3-6-5-6-8-2-8 0-6 0-3ZM0-4C0-7 2-9 6-9.5 6-6 4-4 0-4Z"/></svg></span><span><b>No towers yet</b><small>Tap + to add your first hydroponic tower</small></span></div>`;return}
+  $('towers').innerHTML=all.map(t=>{const first=t.plants[0],p=first&&towerPlants[first.id];
     const names=[...new Set(t.plants.map(x=>(towerPlants[x.id]?.en||x.id).split(' (')[0]))],w=t.water,n=t.plants.reduce((s,x)=>s+(+x.n||0),0);
     const read=[w.ph&&'pH '+w.ph,w.ec&&'EC '+w.ec,w.temp&&w.temp+' °C'].filter(Boolean).join(' · '),j=T.next(t);
-    return `<a class="tw" href="tower.html#${t.id}"><span class="ph">${p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' plants':''):'Empty. Tap to plant'}</small>${read?`<small>${esc(read)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
+    const photo=localStorage.getItem('leafly-photo-tower-'+t.id);
+    const thumb=photo?`<img src="${photo}" alt="" class="photo">`:p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF;
+    return `<a class="tw" href="tower.html#${t.id}"><span class="ph">${thumb}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' plants':''):'Empty. Tap to plant'}</small>${read?`<small>${esc(read)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
 $('more').addEventListener('click',()=>{const a=T.load();let n=a.length+1;while(a.some(t=>t.name==='Tower '+n))n++;a.push(T.blank(n));if(T.save(a)){towers();$('towers').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}else alert('This phone did not save it.')});
 towers();addEventListener('pageshow',towers);
 Promise.all([get('plants'),get('sort').catch(()=>({}))]).then(([d])=>{d.forEach(p=>towerPlants[p.id]=p);towers()});
@@ -155,14 +168,30 @@ const ST=views[2];ST.classList.add('scroll');ST.querySelector('p').remove();ST.i
 ST.querySelector('h1').insertAdjacentHTML('beforeend','<button id="moreTray" class="plus" aria-label="Add a tray"><svg viewBox="-12 -12 24 24"><path d="M0-7V7M-7 0H7"/></svg></button>');
 let trayPages={};
 function trays(){const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  $('trays').innerHTML=R.load().map(t=>{const first=t.seeds[0],p=first&&towerPlants[first.id];
+  const all=R.load();
+  if(!all.length){$('trays').innerHTML=`<div class="tw empty"><span class="ph"><svg viewBox="-12 -12 24 24" fill="none" stroke="#c9ad7c" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-1H10L8 7H-8ZM-3.5-1V7M3.5-1V7M-6.5-1V-4M-6.5-4C-8.5-4-9.5-5-9.5-7-7.5-7-6.5-6-6.5-4ZM0-1V-6M0-5C0-7.5 1.5-8.5 4-8.5 4-6.5 2.5-5 0-5ZM6.5-1V-4M6.5-4C6.5-6 7.5-7 9.5-7 9.5-5 8.5-4 6.5-4Z"/></svg></span><span><b>No trays yet</b><small>Tap + to track your first seed tray</small></span></div>`;return}
+  $('trays').innerHTML=all.map(t=>{const first=t.seeds[0],p=first&&towerPlants[first.id];
     const names=[...new Set(t.seeds.map(x=>(towerPlants[x.id]?.en||x.id).split(' (')[0]))],n=t.seeds.reduce((s,x)=>s+(+x.n||0),0);
     const look=t.seeds.find(s=>R.state(trayPages[s.id],s).look),next=look?R.state(trayPages[look.id],look):first&&R.state(trayPages[first.id],first),j=R.jobs(t)[0];
-    return `<a class="tw" href="tray.html#${t.id}"><span class="ph">${p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' cells':''):'Empty. Tap to sow'}</small>${next?`<small>${esc(next.say)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
+    const photo=localStorage.getItem('leafly-photo-tray-'+t.id);
+    const thumb=photo?`<img src="${photo}" alt="" class="photo">`:p?.i?`<img src="images/plants/small/${first.id}.webp" alt="">`:LEAF;
+    return `<a class="tw" href="tray.html#${t.id}"><span class="ph">${thumb}</span><span><b>${esc(t.name)}</b><small>${names.length?esc(names.slice(0,2).join(', '))+(names.length>2?' +'+(names.length-2):'')+(n?' · '+n+' cells':''):'Empty. Tap to sow'}</small>${next?`<small>${esc(next.say)}</small>`:''}${j?`<em>${j.name}: ${j.say.toLowerCase()}</em>`:''}</span><svg viewBox="-12 -12 24 24"><path d="M-3-7 4 0-3 7"/></svg></a>`}).join('')}
 $('moreTray').addEventListener('click',()=>{const a=R.load();let n=a.length+1;while(a.some(t=>t.name==='Tray '+n))n++;a.push(R.blank(n));if(R.save(a)){trays();$('trays').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}else alert('This phone did not save it.')});
 async function trayData(){const d=await get('plants');d.forEach(p=>towerPlants[p.id]=p);
   await Promise.all([...new Set(R.load().flatMap(t=>t.seeds.map(s=>s.id)))].filter(id=>towerPlants[id]?.r&&!(id in trayPages)).map(async id=>{try{trayPages[id]=await get('details/'+id)}catch{}}));trays()}
 trays();trayData();addEventListener('pageshow',trayData);
+/* ---- Reminders: check for overdue tasks on open ---- */
+function checkReminders(){
+  const today=new Date().toISOString().slice(0,10);
+  if(localStorage.getItem('leafly-remind-'+today))return;
+  const due=[];
+  for(const t of T.load()){const j=T.JOBS.map(j=>T.job(t,j)).find(j=>j.left!==null&&j.left<=0);if(j)due.push(t.name+': '+j.name.toLowerCase())}
+  for(const t of R.load()){const j=R.jobs(t).find(j=>j.left<=0);if(j)due.push(t.name+': check seedlings')}
+  if(!due.length)return;
+  $('remind-text').textContent=due.slice(0,2).join(' · ')+(due.length>2?' +'+( due.length-2)+' more':'');
+  $('remind').hidden=false}
+$('remind-close').addEventListener('click',()=>{$('remind').hidden=true;try{localStorage.setItem('leafly-remind-'+new Date().toISOString().slice(0,10),'1')}catch{}});
+setTimeout(checkReminders,800);
 // after a refresh: the same page, the same search
 let stay=null;try{stay=sessionStorage.getItem('leafly-page');sessionStorage.removeItem('leafly-page')}catch{}
 const up=()=>views.forEach(v=>v.scrollTop=0);addEventListener('pageshow',up);document.addEventListener('visibilitychange',()=>document.hidden||up());

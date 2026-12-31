@@ -214,6 +214,7 @@ $('details').addEventListener('touchend',e=>{
 async function open_(id){
   const p=PLANTS.find(x=>x.id===id);if(!p)return;
   seen=id;
+  const sb=$('sharebtn');if(sb&&navigator.share){sb.hidden=false;sb.dataset.id=id}
   let h;
   try{if(!p.i)throw 0;h=`<img class="big" src="images/plants/${esc(id)}.webp" alt="">`+full(await plant(id))+`<a class="more" href="plant.html#${esc(id)}">Full plant page: sources and seed codes</a>`}
   catch{h=`<h2>${esc(p.en)}</h2><p class="note">No page yet</p>`}
@@ -247,6 +248,16 @@ document.querySelectorAll('#tray i').forEach((i,n)=>{
   i.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e6d2a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`)}")`;
 });
 
+/* ---------- share ---------- */
+if(navigator.share){$('sharebtn').hidden=false}
+$('sharebtn').addEventListener('click',()=>{
+  const p=PLANTS.find(x=>x.id===$('sharebtn').dataset.id);if(!p)return;
+  navigator.share({title:p.en,text:p.en+' — growing guide',url:location.origin+'/seeds.html#'+p.id}).catch(()=>{});
+});
+
+/* ---------- save & restore filter state across page visits ---------- */
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('leafly-seeds',JSON.stringify({filter,order,lang,words,scroll:$('list').scrollTop,pid:picked}))}catch{}});
+
 /* ---------- start ---------- */
 (async()=>{
   try{
@@ -254,6 +265,15 @@ document.querySelectorAll('#tray i').forEach((i,n)=>{
     SORT=sort;SRC=src;
     const rank=p=>{const i=FIRST.indexOf(p.id);return i>=0?i:isFlower(p)?1000:100};
     PLANTS=plants.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);
+    /* restore previous session filter */
+    const sv=()=>{try{return JSON.parse(sessionStorage.getItem('leafly-seeds')||'null')}catch{return null}}();
+    if(sv){filter=sv.filter||'all';order=sv.order||'ours';lang=sv.lang||lang;words=sv.words||'';
+      if(words)$('q').value=words;
+      for(const c of $('chips').children)c.classList.toggle('on',c.dataset.f===filter);
+      for(const c of $('order').children)c.classList.toggle('on',c.dataset.o===order);
+      for(const c of $('langrow').children)c.classList.toggle('on',c.dataset.l===lang);
+      sortDot()}
     rows();
+    if(sv?.scroll)setTimeout(()=>{$('list').scrollTop=sv.scroll;if(sv.pid)show(sv.pid)},80);
   }catch{$('list').innerHTML='<div id="none"><p>Couldn\'t load the plants</p><small>Check your connection and try again</small><button id="retry">Try again</button></div>';document.getElementById('retry')?.addEventListener('click',()=>location.reload())}
 })();

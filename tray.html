@@ -36,6 +36,8 @@ input[type=number],input[type=date],input[type=search]{min-width:0;height:40px;b
 p.say{margin:6px 4px 0;font-size:14px;color:#d6d0c4}
 p.say.late{color:var(--bad)}
 .src{font-size:13px;color:#c4bfb4;margin:26px 4px 0;line-height:1.6}.src a{color:var(--g6)}
+#cam{box-shadow:inset 0 0 0 1px rgba(240,216,170,.24);position:fixed;z-index:3;right:max(14px,calc(50vw - 201px));top:calc(env(safe-area-inset-top) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background-size:cover;background-position:center;overflow:hidden}
+.logadd{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:25px;background:var(--g6);color:var(--g1);font:inherit;cursor:pointer;border:0}
 dialog{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:82dvh;max-height:82dvh;margin:0 auto;border:0;padding:18px 18px 0;border-radius:32px 32px 0 0;background:#1c1b1f;color:var(--g6)}
 dialog::backdrop{background:rgba(10,9,8,.6)}
 dialog input{width:100%}
@@ -47,6 +49,8 @@ input[type=text],select{width:100%;height:40px;border:0;border-radius:12px;paddi
 #towersPick button{display:block;width:100%;min-height:56px;text-align:left;border-bottom:1px solid rgba(238,224,196,.12)}
 </style><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="look/gold.css"></head>
 <body>
+<input type="file" id="camInput" accept="image/*" capture="environment" style="display:none">
+<button id="cam" class="glass" aria-label="Take a photo of the tray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <a id="back" class="glass" href="home.html#trays" aria-label="Back" style="color:inherit" onclick="if(/home\.html|\/$/.test(document.referrer)&&history.length>1){event.preventDefault();history.back()}"><svg viewBox="-12 -12 24 24"><path d="M3-7-4 0 3 7"/></svg></a>
 <main id="page"></main>
 <dialog id="pick" aria-label="Add a seed"><input id="q" type="search" placeholder="What did you sow?" aria-label="Search a plant" autocomplete="off"><div id="found"></div></dialog>
@@ -68,6 +72,10 @@ const WATCH=[['Long, thin, pale stems','Not enough light. Lamp 12 to 16 hours, 5
 ['Going outside','Start 2 weeks before: a few hours in the shade first, then more sun each day.']];
 const CARE=[['Seeds in each cell','One. Two or more if the seeds are old'],['How deep','About twice the width of the seed'],['Warmth','Air above 16 °C. Warmth from below helps'],['Light','12 to 16 hours a day, lamp 5 to 10 cm up. Another Minnesota page: 16 to 18 hours, 10 to 15 cm'],['Water','Mist, or from below. Pour away the extra'],['Food','None until several true leaves. Then 1/4 strength, once a week'],['Before using the tray again','Soak 30 minutes in disinfectant, rinse']];
 let all=R.load(),t=all.find(x=>x.id===location.hash.slice(1)),plants=[],byId={},page={};
+function trayDiary(){const a=t.picks||[],m=T.today().slice(0,7),sum=x=>{const g=x.reduce((s,p)=>s+p.g,0);return g<1000?+g.toFixed(0)+' g':+(g/1000).toFixed(2)+' kg'};
+  const ids=[...new Set(t.seeds.map(s=>s.id))];
+  if(!ids.length&&!a.length)return'<h2>Harvest diary</h2><div class="box glass"><div class="row">Sow something first</div></div>';
+  return`<h2>Harvest diary</h2>${ids.length?`<div class="box glass"><div class="grid"><label style="grid-column:1/-1">Plant<select id="logPp">${ids.map(i=>`<option value="${i}">${esc(name(i))}</option>`).join('')}</select></label><label>Day<input type="date" id="logPd" value="${T.today()}"></label><label>Grams<input type="number" inputmode="numeric" id="logPg" min="1"></label></div><button class="logadd" data-act="pickadd">Add to the diary</button></div>`:''}${a.length?`<div class="box glass"><div class="row"><span>This month</span><b>${sum(a.filter(p=>p.d.startsWith(m)))}</b></div><div class="row"><span>All together</span><b>${sum(a)}</b></div>${a.map((p,i)=>[p,i]).sort((x,y)=>y[0].d.localeCompare(x[0].d)).slice(0,8).map(([p,i])=>`<div class="row"><span>${esc(name(p.id))}<small>${T.nice(p.d)}</small></span><b>${p.g} g</b><button class="btn" data-unpick="${i}" aria-label="Remove">×</button></div>`).join('')}</div>`:''}`}
 if(!t)location.replace('home.html#trays');
 const save=()=>{if(!R.save(all))alert('This phone did not save it.')};
 // name() and img() come from feed.js
@@ -88,6 +96,7 @@ function draw(){const y=$('page').scrollTop,jobs=R.jobs(t),used=t.seeds.reduce((
   ${L.html(t.power,'mat','Heat mat')}
   <h2>Watch for</h2><div class="box glass">${WATCH.map(([a,b])=>`<div class="row"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
   <p class="src">Saved on this phone only. Care from: <a href="${SRC.umn[1]}" target="_blank" rel="noopener">${SRC.umn[0]}</a>. Sprout days: see each plant's page.</p>
+  ${trayDiary()}
   <button class="wide ghost late" data-act="remove">Remove this tray</button>`;
   $('page').querySelector('.clip').append(film);play();$('page').scrollTop=y}
 $('page').addEventListener('change',e=>{const x=e.target,d=x.dataset;
@@ -103,6 +112,8 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else if(d.leaf!=null)t.seeds[d.leaf].leaves=T.today();
   else if(d.go!=null){moving=+d.go;$('towersPick').innerHTML=T.load().map(w=>`<button data-w="${w.id}">${esc(w.name)}</button>`).join('')||'<p>No tower yet. Add one first.</p>';$('move').showModal();return}
   else if(d.del!=null){if(!confirm('Take '+name(t.seeds[d.del].id)+' out of this tray?'))return;t.seeds.splice(d.del,1)}
+  else if(d.act==='pickadd'){const g=parseFloat($('logPg')?.value),day=$('logPd')?.value;if(!(g>0)||!day){alert('Type the grams and pick the day.');return}(t.picks||=[]).push({id:$('logPp').value,d:day,g})}
+  else if(d.unpick!=null){if(!confirm('Remove this from the diary?'))return;t.picks.splice(d.unpick,1)}
   else if(d.act==='add'){$('q').value='';find();$('pick').showModal();return}
   else if(d.act==='remove'){if(!confirm('Remove '+t.name+' and all it has?'))return;all=all.filter(x=>x!==t);save();location.replace('home.html#trays');return}
   else return;L.sync(t.power);save();draw()});
@@ -118,6 +129,12 @@ $('found').addEventListener('click',async e=>{const b=e.target.closest('[data-id
 for(const id of['pick','move'])$(id).addEventListener('click',e=>{if(e.target===$(id)&&e.clientY<$(id).getBoundingClientRect().top)$(id).close()});
 window.pullTarget=()=>$('page');
 if(t)get('plants').then(async d=>{plants=d;d.forEach(p=>byId[p.id]=p);await Promise.all(t.seeds.map(s=>need(s.id)));draw()});
+/* ---- Camera / photo for this tray ---- */
+const photoKey='leafly-photo-tray-'+t?.id;
+function applyPhoto(url){$('cam').style.backgroundImage=`url(${url})`;$('cam').querySelector('svg').style.opacity='0'}
+const ep=t&&localStorage.getItem(photoKey);if(ep)applyPhoto(ep);
+$('cam').addEventListener('click',()=>$('camInput').click());
+$('camInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,ratio=Math.min(s/img.width,s/img.height);c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.72);try{localStorage.setItem(photoKey,url)}catch{}applyPhoto(url)};img.src=ev.target.result};r.readAsDataURL(f);e.target.value=''});
 </script>
 <script>for(const n of['pageshow','visibilitychange'])(n==='pageshow'?window:document).addEventListener(n,()=>{if(!document.hidden)window.pullTarget?.()?.scrollTo(0,0)})</script>
 <script src="refresh.js"></script>
