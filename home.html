@@ -46,6 +46,7 @@ html.app,html.app body{height:100vh;overflow:visible}
 .top video{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .top video[src*=earthworm]{transform:translateY(-13%)} /* he walks low, under the title */
 h1{position:relative;margin:0;text-shadow:0 1px 12px rgba(18,17,19,.8);color:rgba(238,224,196,.86);font:400 44px/1.02 Heavy,system-ui,sans-serif;letter-spacing:-.5px;text-transform:uppercase} /* the same as LEAFLY in the intro */
+h1:has(#more,.plus){padding-right:54px} /* room for the + button so it never sits over a long title like Hydro Tower */
 section p{position:relative;margin:8px 0 0;font:300 15px/1.4 Tight,system-ui,sans-serif;letter-spacing:.04em;color:var(--g5)}
 .scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y}
 .scroll::-webkit-scrollbar{display:none}
