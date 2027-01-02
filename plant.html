@@ -123,14 +123,21 @@ const box=$('#plants'),dots=$('#dots'),get=f=>fetch(f).then(r=>{if(!r.ok)throw f
 async function fill(i){const el=box.children[i];if(!el||el.state)return;el.state=1;const p=P[i];
   try{let d=await get(`data/details/${p.id}.json`);if(d.crop){const c=await(crops[d.crop]??=get(`data/crops/${d.crop}.json`));d={...c,...d,steps:c.steps.map(s=>d.steps?.[s[0]]||s)}}if(!el.state)return;d.steps[0][2]={...d.steps[0][2]};d.steps[0][2].types=p.types;el.innerHTML=view({...d,id:p.id,f:p.f});stem(el)}
   catch{el.state=0;if(i===at)el.innerHTML='<p style="padding:42vh 40px 0;text-align:center">This plant did not open. Go back and try again.</p>'}}
-function seen(){const i=Math.round(box.scrollLeft/box.clientWidth);if(i===at)return;at=i;[i,i+1,i-1].forEach(fill);
+// force: the page to jump to, known good (from the URL). Without it, the scroll position decides —
+// but the box may not be laid out yet (width 0, e.g. while CSS/fonts are still loading on a slow
+// connection), so fall back to the page already showing rather than crash on a bad index.
+function seen(force){const i=force??(box.clientWidth?Math.round(box.scrollLeft/box.clientWidth):at);if(i===at||!P[i])return;at=i;[i,i+1,i-1].forEach(fill);
   [...box.children].forEach((el,k)=>{if(Math.abs(k-i)>2&&el.state){el.state=0;el.innerHTML=''}});[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));dots.style.opacity=1;
   history.replaceState(null,'','#'+P[i].id)}
 Promise.all([get('data/plants.json'),get('data/sources.json'),get('data/codes.json').catch(()=>({}))]).then(([all,src,codes])=>{SRC=src;CODES=codes;P=all.filter(p=>p.r);
   box.innerHTML=P.map(p=>`<article class="plant" aria-label="${p.en}"></article>`).join('');dots.innerHTML=P.length<15?P.map(()=>'<i></i>').join(''):'';
   const h=decodeURIComponent(location.hash);
   if(h&&!P.some(p=>'#'+p.id===h)){box.innerHTML='<p style="padding:42vh 40px 0;width:100%;text-align:center">This plant did not open. Go back and try again.</p>';dots.innerHTML='';return}
-  const i=h?P.findIndex(p=>'#'+p.id===h):0;if(i>0)box.scrollLeft=i*box.clientWidth;seen();box.addEventListener('scroll',seen,{passive:true})})
+  const i=h?P.findIndex(p=>'#'+p.id===h):0;
+  // box may have no width yet (e.g. CSS/fonts still loading on a slow connection): wait for
+  // layout before jumping to i, so the scroll position and the plant actually built agree.
+  const jump=()=>{if(i>0){if(!box.clientWidth){requestAnimationFrame(jump);return}box.scrollLeft=i*box.clientWidth}seen(i)};
+  jump();box.addEventListener('scroll',seen,{passive:true})})
   .catch(()=>{box.innerHTML='<p style="padding:42vh 40px 0;width:100%;text-align:center">The plants did not open. Go back and try again.</p>'});
 const dlg=$('#src');document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('h4',dlg).textContent=b.dataset.t;$('div',dlg).innerHTML=(b.dataset.n?`<p style="margin:0 0 12px;color:#d6d0c4">${b.dataset.n}</p>`:'')+b.dataset.s.split(',').map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('');dlg.showModal()}else if(e.target===dlg||e.target===$('button',dlg))dlg.close()});
 </script>
